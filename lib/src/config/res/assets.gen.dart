@@ -47,8 +47,26 @@ class $AssetsFontsGen {
       [sar, bold, extraLight, light, medium, regular, semiBold, thin];
 }
 
+class $AssetsIconsGen {
+  const $AssetsIconsGen();
+
+  /// File path: assets/icons/perosn_green.png
+  AssetGenImage get perosnGreen =>
+      const AssetGenImage('assets/icons/perosn_green.png');
+
+  /// File path: assets/icons/person_white.png
+  AssetGenImage get personWhite =>
+      const AssetGenImage('assets/icons/person_white.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [perosnGreen, personWhite];
+}
+
 class $AssetsImagesGen {
   const $AssetsImagesGen();
+
+  /// File path: assets/images/logo2.png
+  AssetGenImage get logo2 => const AssetGenImage('assets/images/logo2.png');
 
   /// File path: assets/images/map.png
   AssetGenImage get map => const AssetGenImage('assets/images/map.png');
@@ -57,7 +75,7 @@ class $AssetsImagesGen {
   AssetGenImage get waves2 => const AssetGenImage('assets/images/waves2.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [map, waves2];
+  List<AssetGenImage> get values => [logo2, map, waves2];
 }
 
 class $AssetsLottieGen {
@@ -119,8 +137,14 @@ class $AssetsLottieGen {
 class $AssetsSvgGen {
   const $AssetsSvgGen();
 
+  /// File path: assets/svg/arrow_back.svg
+  SvgGenImage get arrowBack => const SvgGenImage('assets/svg/arrow_back.svg');
+
   /// File path: assets/svg/camera.svg
   SvgGenImage get camera => const SvgGenImage('assets/svg/camera.svg');
+
+  /// File path: assets/svg/lang.svg
+  SvgGenImage get lang => const SvgGenImage('assets/svg/lang.svg');
 
   /// File path: assets/svg/real_state.svg
   SvgGenImage get realState => const SvgGenImage('assets/svg/real_state.svg');
@@ -142,8 +166,17 @@ class $AssetsSvgGen {
   SvgGenImage get waves => const SvgGenImage('assets/svg/waves.svg');
 
   /// List of all assets
-  List<SvgGenImage> get values =>
-      [camera, realState, rectangle, rectangle2, uploadImage, wasves3, waves];
+  List<SvgGenImage> get values => [
+        arrowBack,
+        camera,
+        lang,
+        realState,
+        rectangle,
+        rectangle2,
+        uploadImage,
+        wasves3,
+        waves
+      ];
 }
 
 class $AssetsTranslationsGen {
@@ -166,6 +199,7 @@ class AppAssets {
   const AppAssets._();
 
   static const $AssetsFontsGen fonts = $AssetsFontsGen();
+  static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
   static const $AssetsLottieGen lottie = $AssetsLottieGen();
   static const $AssetsSvgGen svg = $AssetsSvgGen();

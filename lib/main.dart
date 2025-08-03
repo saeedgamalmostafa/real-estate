@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_base/src/config/language/languages.dart';
+import 'package:flutter_base/src/config/res/color_manager.dart';
 import 'package:flutter_base/src/core/navigation/go.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +21,9 @@ void main() async {
   Bloc.observer = AppBlocObserver();
   WidgetsFlutterBinding.ensureInitialized();
   await Future.wait(
-    [EasyLocalization.ensureInitialized(), CacheStorage.init(),
+    [
+      EasyLocalization.ensureInitialized(),
+      CacheStorage.init(),
       ScreenUtil.ensureScreenSize()
     ],
   );
@@ -28,6 +31,11 @@ void main() async {
     [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown],
   );
 
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: AppColors.appBarBackground, // status bar color
+    statusBarBrightness: Brightness.light,
+    statusBarIconBrightness: Brightness.light,
+  ));
   setUpServiceLocator();
   BackendConfiguation.setBackendType(BackendType.php);
   PageRouterBuilder().initAppRouter(
@@ -46,6 +54,7 @@ void main() async {
   }
   runApp(
     EasyLocalization(
+      
       supportedLocales: Languages.suppoerLocales,
       path: 'assets/translations',
       saveLocale: true,

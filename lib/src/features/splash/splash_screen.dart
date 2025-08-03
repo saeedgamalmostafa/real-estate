@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_base/src/config/res/assets.gen.dart';
 import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
 import 'package:flutter_base/src/core/navigation/navigator.dart';
+import 'package:flutter_base/src/core/widgets/bottom_waves.dart';
+import 'package:flutter_base/src/features/auth/presentation/imports/presentaion_imports.dart';
 import 'package:flutter_base/src/features/home/presentation/imports/presentaion_imports.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -30,9 +32,9 @@ class _SplashScreenState extends State<SplashScreen> {
     // ); // TODO add notification navigator
     // await ConstantManager.serviceLocator<NotificationService>()
     //     .setupNotifications(); //TODO add notification service
-    // Future.delayed(const Duration(seconds: 3), () {
-    //   Go.offAll(const HomeScreen());
-    // });
+    Future.delayed(const Duration(seconds: 3), () {
+      Go.offAll(const LoginScreen());
+    });
   }
 
   @override
@@ -68,22 +70,6 @@ class _SplashScreenState extends State<SplashScreen> {
           ],
         ),
       ),
-    );
-  }
-}
-
-class BottomWaves extends StatelessWidget {
-  const BottomWaves({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        AppAssets.svg.wasves3.svg(),
-        AppAssets.images.waves2.image(),
-      ],
     );
   }
 }

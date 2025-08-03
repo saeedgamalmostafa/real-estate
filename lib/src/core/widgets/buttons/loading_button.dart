@@ -53,7 +53,7 @@ class LoadingButton extends StatelessWidget {
           onTap: onTap,
           width: width ?? MediaQuery.sizeOf(context).width,
           minWidth: AppSize.sW50,
-          height: 35.h,
+          height: 48.h,
           color: color ?? AppColors.primary,
           borderRadius: borderRadius ?? AppSize.sH10,
           disabledColor: color ?? AppColors.primary,

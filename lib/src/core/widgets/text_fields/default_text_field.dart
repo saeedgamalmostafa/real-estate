@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_base/src/config/res/app_sizes.dart';
 import 'package:flutter_base/src/config/res/constants_manager.dart';
+import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
 
 import '../../../config/res/color_manager.dart';
 
@@ -144,15 +145,13 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
         hintText: widget.title,
         label: isLabel ? Text(widget.label!) : null,
         labelStyle: isLabel ? const TextStyle(color: AppColors.primary) : null,
-        hintStyle: const TextStyle(
-          color: AppColors.primary,
-          fontWeight: FontWeight.w300,
-        ),
+        hintStyle:
+            const TextStyle(color: AppColors.primary, fontSize: 12).medium,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppCircular.r10),
           borderSide: widget.hasBorderColor == true
               ? BorderSide(
-                  color: widget.borderColor ?? AppColors.border,
+                  color: widget.borderColor ?? AppColors.darkGreen,
                 )
               : BorderSide.none,
         ),

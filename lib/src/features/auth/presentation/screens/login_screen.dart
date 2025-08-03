@@ -1,0 +1,168 @@
+part of '../imports/presentaion_imports.dart';
+
+class LoginScreen extends StatelessWidget {
+  const LoginScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    context.locale;
+    return Scaffold(
+      resizeToAvoidBottomInset: false,
+      backgroundColor: AppColors.scaffoldBackground,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Header(),
+                  SizedBox(height: 40.h),
+                  LoginForm(),
+                ],
+              ),
+            ),
+            const BottomWaves(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class Header extends StatelessWidget {
+  const Header({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    context.locale;
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          AppAssets.images.logo2.image(height: 40.h, width: 70.w),
+          PopupMenuButton<String>(
+            color: Colors.white,
+            position: PopupMenuPosition.under,
+            onSelected: (value) {
+              if (value == 'ar' && context.locale.languageCode != 'ar') {
+                Languages.setLocaleWithContext(context, Languages.arabic);
+              } else if (value == 'en' && context.locale.languageCode != 'en') {
+                Languages.setLocaleWithContext(context, Languages.english);
+              }
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                value: 'ar',
+                child: Text(
+                  'العربية',
+                  style: context.locale.languageCode == 'ar'
+                      ? const TextStyle(
+                          color: AppColors.primary, fontWeight: FontWeight.bold)
+                      : const TextStyle(color: Colors.grey),
+                ),
+              ),
+              PopupMenuItem(
+                value: 'en',
+                child: Text(
+                  'English',
+                  style: context.locale.languageCode == 'en'
+                      ? const TextStyle(
+                          color: AppColors.primary, fontWeight: FontWeight.bold)
+                      : const TextStyle(color: Colors.grey),
+                ),
+              ),
+            ],
+            child: Container(
+              padding: EdgeInsets.all(4.sp),
+              decoration: BoxDecoration(
+                color: AppColors.darkGreen,
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+              child: const Icon(
+                Icons.language,
+                size: 25,
+                color: AppColors.primary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class LoginForm extends StatelessWidget {
+  const LoginForm({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 24),
+      decoration: BoxDecoration(
+        color: const Color(0xFFE5F6EA),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white, width: 1),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            height: 50.h,
+            decoration: BoxDecoration(
+                border: Border.all(color: Colors.white, width: 1),
+                color: AppColors.lightGreen,
+                borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(12.r),
+                    topRight: Radius.circular(12.r))),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 6.sp,
+              children: [
+                Text(
+                  LocaleKeys.signIn.tr(),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                  ),
+                ),
+                AppAssets.icons.personWhite.image(height: 20.h, width: 20.w)
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Padding(
+            padding: EdgeInsets.all(12.sp),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 16.sp,
+              children: [
+                DefaultTextField(
+                  title: LocaleKeys.enterYourEmailOrMobileNumber,
+                  prefixIcon: AppAssets.icons.perosnGreen.image(scale: 4),
+                ),
+                Row(
+                  spacing: 6.sp,
+                  children: [
+                    Text(LocaleKeys.doNotHaveAnAccount.tr(),
+                        style: const TextStyle().setPrimaryColor.bold.s16),
+                    Text(
+                      LocaleKeys.createAccount.tr(),
+                      style: const TextStyle(
+                        color: Colors.grey,
+                        fontWeight: FontWeight.bold,
+                      ).underline,
+                    ),
+                  ],
+                ),
+                LoadingButton(title: LocaleKeys.log.tr(), onTap: () {})
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

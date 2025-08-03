@@ -77,5 +77,8 @@
     "New Password": "كلمة المرور الجديدة",
     "Confirm Password": "تأكيد كلمة المرور",
     "Do not have an account": "ليس لديك حساب؟",
-    "Create Account" : "انشاء حساب"
+    "Create Account" : "انشاء حساب",
+    "Enter your email or mobile number":"أدخل بريدك الإلكتروني أو رقم هاتفك المحمول",
+    "Log" : "تسجيل"
+
 }

@@ -238,4 +238,10 @@ abstract class LocaleKeys {
   static const String _createAccount = 'create_account';
   static String get createAccount => _createAccount.tr();
 
+  static const String _enterYourEmailOrMobileNumber = 'enter_your_email_or_mobile_number';
+  static String get enterYourEmailOrMobileNumber => _enterYourEmailOrMobileNumber.tr();
+
+  static const String _log = 'log';
+  static String get log => _log.tr();
+
 }

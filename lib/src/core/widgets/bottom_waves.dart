@@ -1,0 +1,21 @@
+
+
+
+import 'package:flutter/material.dart';
+import 'package:flutter_base/src/config/res/assets.gen.dart';
+
+class BottomWaves extends StatelessWidget {
+  const BottomWaves({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        AppAssets.svg.wasves3.svg(),
+        AppAssets.images.waves2.image(),
+      ],
+    );
+  }
+}

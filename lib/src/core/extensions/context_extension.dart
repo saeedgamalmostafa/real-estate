@@ -1,4 +1,6 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' as mat;
 import 'package:flutter_base/src/config/language/languages.dart';
 import 'package:flutter_base/src/config/res/constants_manager.dart';
 
@@ -21,7 +23,21 @@ extension ContextExtension on BuildContext {
       MediaQuery.of(this).viewInsets.bottom > ConstantManager.zero;
 
   bool get isPortrait => mediaQuery.orientation == Orientation.portrait;
-
+  bool get isArabic => locale.languageCode == 'ar'
+      ? true
+      :false;
+  mat.TextDirection get textDirection => locale.languageCode == 'ar'
+      ? mat.TextDirection.rtl
+      : mat.TextDirection.ltr;
+  mat.TextDirection get textDirectionReversed => locale.languageCode == 'ar'
+      ? mat.TextDirection.ltr
+      : mat.TextDirection.rtl;
+  Alignment get alignment => textDirection == mat.TextDirection.rtl
+      ? Alignment.centerRight
+      : Alignment.centerLeft;
+  Alignment get alignmentReversed => textDirection == mat.TextDirection.rtl
+      ? Alignment.centerLeft
+      : Alignment.centerRight;
   bool get isDark => theme.brightness == Brightness.dark;
 
   bool get isLight => theme.brightness == Brightness.light;
