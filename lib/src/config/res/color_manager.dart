@@ -15,8 +15,9 @@ class AppColors {
   static const Color scaffoldBackground = Color(0xFFE8FAED);
   static const Color darkGreen = Color.fromARGB(255, 208, 229, 233);
   static const Color lightGreen = Color(0xFF4CA351);
+  static const Color lightBlue = Color(0xFFAAC8E6);
 
-//#AAC2AC
+//##
   static const Color buttonText = Color(0xffFFFFFF);
   static const Color error = Colors.red;
 }

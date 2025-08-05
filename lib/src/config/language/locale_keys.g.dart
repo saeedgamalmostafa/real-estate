@@ -244,4 +244,10 @@ abstract class LocaleKeys {
   static const String _log = 'log';
   static String get log => _log.tr();
 
+  static const String _enterTheCode = 'enter_the_code';
+  static String get enterTheCode => _enterTheCode.tr();
+
+  static const String _enterThe4DigitCodeSentByMail = 'enter_the_4_digit_code_sent_by_mail';
+  static String get enterThe4DigitCodeSentByMail => _enterThe4DigitCodeSentByMail.tr();
+
 }

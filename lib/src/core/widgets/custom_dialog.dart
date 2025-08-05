@@ -11,6 +11,7 @@ Future showCustomDialog(BuildContext context,
     bool barrierDismissible = true,
     Color? color}) async {
   showGeneralDialog(
+    
     context: context,
     barrierLabel: ConstantManager.emptyText,
     barrierDismissible: barrierDismissible,

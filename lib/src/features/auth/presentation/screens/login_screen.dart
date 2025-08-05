@@ -121,7 +121,7 @@ class LoginForm extends StatelessWidget {
               spacing: 6.sp,
               children: [
                 Text(
-                  LocaleKeys.signIn.tr(),
+                  LocaleKeys.signIn,
                   style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
@@ -149,7 +149,7 @@ class LoginForm extends StatelessWidget {
                     Text(LocaleKeys.doNotHaveAnAccount.tr(),
                         style: const TextStyle().setPrimaryColor.bold.s16),
                     Text(
-                      LocaleKeys.createAccount.tr(),
+                      LocaleKeys.createAccount,
                       style: const TextStyle(
                         color: Colors.grey,
                         fontWeight: FontWeight.bold,
@@ -157,12 +157,112 @@ class LoginForm extends StatelessWidget {
                     ),
                   ],
                 ),
-                LoadingButton(title: LocaleKeys.log.tr(), onTap: () {})
+                LoadingButton(
+                    title: LocaleKeys.log,
+                    onTap: () {
+                      showCustomDialog(context,
+                          color: const Color(0xFFE2E5EF),
+                          padding: EdgeInsets.zero,
+                          borderRadius: BorderRadius.circular(12.r),
+                          child: const CheckCodeWidget());
+                    })
               ],
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class CheckCodeWidget extends StatelessWidget {
+  const CheckCodeWidget({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      spacing: 16.sp,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            color: AppColors.lightBlue,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(12.r),
+              topRight: Radius.circular(12.r),
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            spacing: 10.sp,
+            children: [
+              Container(
+                width: 30.w,
+                height: 30.h,
+                decoration: BoxDecoration(
+                  color: AppColors.lightGreen,
+                  borderRadius:
+                      BorderRadius.circular(4.r),
+                ),
+                child: AppAssets.icons.key
+                    .svg()
+                    .paddingAll(6.sp),
+              ),
+              Text(
+                LocaleKeys.enterTheCode,
+                style: const TextStyle(
+                    fontWeight: FontWeight.bold),
+              )
+            ],
+          ).paddingAll(8.sp),
+        ),
+        Text(
+          LocaleKeys.enterThe4DigitCodeSentByMail,
+          style: const TextStyle(
+            color: Colors.grey,
+          ).medium,
+        ),
+        Padding(
+          padding:  EdgeInsets.symmetric(horizontal: 20.w),
+          child: PinCodeTextField(
+            length: 4,
+            obscureText: false,
+            keyboardType: TextInputType.number,
+            animationType: AnimationType.fade,
+            pinTheme: PinTheme(
+              shape: PinCodeFieldShape.box,
+              borderRadius: BorderRadius.circular(12.r),
+              fieldHeight: 40.h,
+              fieldWidth: 50.w,
+              
+              inactiveFillColor: Colors.white,
+              inactiveColor: Colors.white,
+              activeFillColor: Colors.white,
+              selectedColor: Colors.white,
+              selectedFillColor: Colors.white,
+              activeColor: AppColors.lightGreen,
+            ),
+            animationDuration:
+                const Duration(milliseconds: 300),
+            enableActiveFill: true,
+            // errorAnimationController: errorController,
+            // controller: textEditingController,
+            onCompleted: (v) {
+              print("Completed");
+            },
+    
+            appContext: context,
+          ),
+        ),
+        LoadingButton(
+          onTap: () {},
+          title: LocaleKeys.send,
+        ),
+        AppSize.sH2.szH
+      ],
     );
   }
 }

@@ -146,7 +146,7 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
         label: isLabel ? Text(widget.label!) : null,
         labelStyle: isLabel ? const TextStyle(color: AppColors.primary) : null,
         hintStyle:
-            const TextStyle(color: AppColors.primary, fontSize: 12).medium,
+            const TextStyle(color: AppColors.hintText, fontSize: 12).medium,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppCircular.r10),
           borderSide: widget.hasBorderColor == true

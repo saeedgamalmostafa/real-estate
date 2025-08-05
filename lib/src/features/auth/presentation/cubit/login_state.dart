@@ -1,29 +1,29 @@
 part of '../imports/presentaion_imports.dart';
 
-final class HomeState extends Equatable {
+final class LoginState extends Equatable {
   final BaseStatus baseStatus;
   final List<PlayerEntity> players;
   final String errorMessage;
 
-  const HomeState({
+  const LoginState({
     required this.baseStatus,
     required this.players,
     this.errorMessage = ConstantManager.emptyText,
   });
 
-  factory HomeState.initial() {
-    return const HomeState(
+  factory LoginState.initial() {
+    return const LoginState(
       baseStatus: BaseStatus.initial,
       players: [],
     );
   }
 
-  HomeState copyWith({
+  LoginState copyWith({
     BaseStatus? baseStatus,
     List<PlayerEntity>? players,
     String? errorMessage,
   }) {
-    return HomeState(
+    return LoginState(
       baseStatus: baseStatus ?? this.baseStatus,
       players: players ?? this.players,
       errorMessage: errorMessage ?? this.errorMessage,

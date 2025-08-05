@@ -1,7 +1,7 @@
 part of '../imports/presentaion_imports.dart';
 
-class HomeCubit extends Cubit<HomeState> {
-  HomeCubit(this.fetchPlayersUseCase) : super(HomeState.initial());
+class LoginCubit extends Cubit<LoginState> {
+  LoginCubit(this.fetchPlayersUseCase) : super(LoginState.initial());
   final GetBooksUseCase fetchPlayersUseCase;
 
   void fetchPlayers([String? searchQuery]) async {

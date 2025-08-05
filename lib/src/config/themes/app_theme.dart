@@ -34,7 +34,7 @@ class AppTheme {
           ),
         ),
       ),
-      dialogTheme: const DialogTheme(
+      dialogTheme: const DialogThemeData(
         surfaceTintColor: Colors.transparent,
       ),
       textSelectionTheme: TextSelectionThemeData(
@@ -113,7 +113,7 @@ class AppTheme {
           ),
         ),
       ),
-      dialogTheme: const DialogTheme(
+      dialogTheme: const DialogThemeData(
         surfaceTintColor: Colors.transparent,
       ),
       appBarTheme: const AppBarTheme(

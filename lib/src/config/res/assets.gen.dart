@@ -50,6 +50,15 @@ class $AssetsFontsGen {
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/email.svg
+  SvgGenImage get email => const SvgGenImage('assets/icons/email.svg');
+
+  /// File path: assets/icons/flag.svg
+  SvgGenImage get flag => const SvgGenImage('assets/icons/flag.svg');
+
+  /// File path: assets/icons/key.svg
+  SvgGenImage get key => const SvgGenImage('assets/icons/key.svg');
+
   /// File path: assets/icons/perosn_green.png
   AssetGenImage get perosnGreen =>
       const AssetGenImage('assets/icons/perosn_green.png');
@@ -58,8 +67,12 @@ class $AssetsIconsGen {
   AssetGenImage get personWhite =>
       const AssetGenImage('assets/icons/person_white.png');
 
+  /// File path: assets/icons/phone.svg
+  SvgGenImage get phone => const SvgGenImage('assets/icons/phone.svg');
+
   /// List of all assets
-  List<AssetGenImage> get values => [perosnGreen, personWhite];
+  List<dynamic> get values =>
+      [email, flag, key, perosnGreen, personWhite, phone];
 }
 
 class $AssetsImagesGen {
