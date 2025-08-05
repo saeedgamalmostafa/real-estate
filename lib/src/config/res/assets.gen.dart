@@ -50,6 +50,16 @@ class $AssetsFontsGen {
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/check.svg
+  SvgGenImage get check => const SvgGenImage('assets/icons/check.svg');
+
+  /// File path: assets/icons/doc.svg
+  SvgGenImage get doc => const SvgGenImage('assets/icons/doc.svg');
+
+  /// File path: assets/icons/doubl_check.svg
+  SvgGenImage get doublCheck =>
+      const SvgGenImage('assets/icons/doubl_check.svg');
+
   /// File path: assets/icons/email.svg
   SvgGenImage get email => const SvgGenImage('assets/icons/email.svg');
 
@@ -70,9 +80,26 @@ class $AssetsIconsGen {
   /// File path: assets/icons/phone.svg
   SvgGenImage get phone => const SvgGenImage('assets/icons/phone.svg');
 
+  /// File path: assets/icons/price.svg
+  SvgGenImage get price => const SvgGenImage('assets/icons/price.svg');
+
+  /// File path: assets/icons/star.svg
+  SvgGenImage get star => const SvgGenImage('assets/icons/star.svg');
+
   /// List of all assets
-  List<dynamic> get values =>
-      [email, flag, key, perosnGreen, personWhite, phone];
+  List<dynamic> get values => [
+        check,
+        doc,
+        doublCheck,
+        email,
+        flag,
+        key,
+        perosnGreen,
+        personWhite,
+        phone,
+        price,
+        star
+      ];
 }
 
 class $AssetsImagesGen {
@@ -178,6 +205,12 @@ class $AssetsSvgGen {
   /// File path: assets/svg/waves.svg
   SvgGenImage get waves => const SvgGenImage('assets/svg/waves.svg');
 
+  /// File path: assets/svg/waves5.svg
+  SvgGenImage get waves5 => const SvgGenImage('assets/svg/waves5.svg');
+
+  /// File path: assets/svg/waves6.svg
+  SvgGenImage get waves6 => const SvgGenImage('assets/svg/waves6.svg');
+
   /// List of all assets
   List<SvgGenImage> get values => [
         arrowBack,
@@ -188,7 +221,9 @@ class $AssetsSvgGen {
         rectangle2,
         uploadImage,
         wasves3,
-        waves
+        waves,
+        waves5,
+        waves6
       ];
 }
 

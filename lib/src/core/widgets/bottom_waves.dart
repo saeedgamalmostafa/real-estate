@@ -19,3 +19,19 @@ class BottomWaves extends StatelessWidget {
     );
   }
 }
+
+class SecBottomWaves extends StatelessWidget {
+  const SecBottomWaves({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        AppAssets.svg.waves5.svg(),
+        AppAssets.svg.waves6.svg(),
+      ],
+    );
+  }
+}

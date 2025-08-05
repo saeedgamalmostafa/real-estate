@@ -41,7 +41,6 @@ class Header extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          AppAssets.images.logo2.image(height: 40.h, width: 70.w),
           PopupMenuButton<String>(
             color: Colors.white,
             position: PopupMenuPosition.under,
@@ -87,6 +86,7 @@ class Header extends StatelessWidget {
               ),
             ),
           ),
+          AppAssets.images.logo2.image(height: 40.h, width: 70.w),
         ],
       ),
     );
@@ -135,43 +135,54 @@ class LoginForm extends StatelessWidget {
           const SizedBox(height: 16),
           Padding(
             padding: EdgeInsets.all(12.sp),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 16.sp,
-              children: [
-                DefaultTextField(
-                  title: LocaleKeys.enterYourEmailOrMobileNumber,
-                  prefixIcon: AppAssets.icons.perosnGreen.image(scale: 4),
-                ),
-                Row(
-                  spacing: 6.sp,
-                  children: [
-                    Text(LocaleKeys.doNotHaveAnAccount.tr(),
-                        style: const TextStyle().setPrimaryColor.bold.s16),
-                    Text(
-                      LocaleKeys.createAccount,
-                      style: const TextStyle(
-                        color: Colors.grey,
-                        fontWeight: FontWeight.bold,
-                      ).underline,
-                    ),
-                  ],
-                ),
-                LoadingButton(
-                    title: LocaleKeys.log,
-                    onTap: () {
-                      showCustomDialog(context,
-                          color: const Color(0xFFE2E5EF),
-                          padding: EdgeInsets.zero,
-                          borderRadius: BorderRadius.circular(12.r),
-                          child: const CheckCodeWidget());
-                    })
-              ],
+            child: DefaultTextField(
+              title: LocaleKeys.enterYourEmailOrMobileNumber,
+              prefixIcon: AppAssets.icons.perosnGreen.image(scale: 4),
             ),
           ),
+          Actions(),
         ],
       ),
     );
+  }
+}
+
+class Actions extends StatelessWidget {
+  const Actions({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          spacing: 6.sp,
+          children: [
+            Text(LocaleKeys.doNotHaveAnAccount.tr(),
+                style: const TextStyle().setPrimaryColor.bold.s16),
+            Text(
+              LocaleKeys.createAccount,
+              style: const TextStyle(
+                color: Colors.grey,
+                fontWeight: FontWeight.bold,
+              ).underline,
+            ).onClick(() {
+              Go.to( SubscriptionScreen());
+            }),
+          ],
+        ),
+        LoadingButton(
+            title: LocaleKeys.log,
+            onTap: () {
+              showCustomDialog(context,
+                  color: const Color(0xFFE2E5EF),
+                  padding: EdgeInsets.zero,
+                  borderRadius: BorderRadius.circular(12.r),
+                  child: const CheckCodeWidget());
+            })
+      ],
+    ).padding(EdgeInsets.all(12.sp));
   }
 }
 
@@ -204,17 +215,13 @@ class CheckCodeWidget extends StatelessWidget {
                 height: 30.h,
                 decoration: BoxDecoration(
                   color: AppColors.lightGreen,
-                  borderRadius:
-                      BorderRadius.circular(4.r),
+                  borderRadius: BorderRadius.circular(4.r),
                 ),
-                child: AppAssets.icons.key
-                    .svg()
-                    .paddingAll(6.sp),
+                child: AppAssets.icons.key.svg().paddingAll(6.sp),
               ),
               Text(
                 LocaleKeys.enterTheCode,
-                style: const TextStyle(
-                    fontWeight: FontWeight.bold),
+                style: const TextStyle(fontWeight: FontWeight.bold),
               )
             ],
           ).paddingAll(8.sp),
@@ -226,7 +233,7 @@ class CheckCodeWidget extends StatelessWidget {
           ).medium,
         ),
         Padding(
-          padding:  EdgeInsets.symmetric(horizontal: 20.w),
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
           child: PinCodeTextField(
             length: 4,
             obscureText: false,
@@ -237,7 +244,6 @@ class CheckCodeWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(12.r),
               fieldHeight: 40.h,
               fieldWidth: 50.w,
-              
               inactiveFillColor: Colors.white,
               inactiveColor: Colors.white,
               activeFillColor: Colors.white,
@@ -245,15 +251,14 @@ class CheckCodeWidget extends StatelessWidget {
               selectedFillColor: Colors.white,
               activeColor: AppColors.lightGreen,
             ),
-            animationDuration:
-                const Duration(milliseconds: 300),
+            animationDuration: const Duration(milliseconds: 300),
             enableActiveFill: true,
             // errorAnimationController: errorController,
             // controller: textEditingController,
             onCompleted: (v) {
               print("Completed");
             },
-    
+
             appContext: context,
           ),
         ),

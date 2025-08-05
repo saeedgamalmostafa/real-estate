@@ -250,4 +250,7 @@ abstract class LocaleKeys {
   static const String _enterThe4DigitCodeSentByMail = 'enter_the_4_digit_code_sent_by_mail';
   static String get enterThe4DigitCodeSentByMail => _enterThe4DigitCodeSentByMail.tr();
 
+  static const String _subscribeNow = 'subscribe_now';
+  static String get subscribeNow => _subscribeNow.tr();
+
 }

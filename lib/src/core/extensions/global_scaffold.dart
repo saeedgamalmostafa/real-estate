@@ -171,14 +171,15 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CustomAppBar({super.key});
 
   @override
+
   Widget build(BuildContext context) {
     return Container(
       height: preferredSize.height,
-      decoration: const BoxDecoration(
+      decoration:  BoxDecoration(
         color: AppColors.appBarBackground, // light greenish background
         borderRadius: BorderRadius.only(
-          bottomRight: Radius.circular(30),
-          bottomLeft: Radius.circular(30),
+          bottomRight: Radius.circular(30.r),
+          bottomLeft: Radius.circular(30.r),
         ),
       ),
       child: const Header(),
@@ -196,14 +197,14 @@ class Header extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: 20.w,
+        horizontal: 30.w,
+        vertical: 4.h
       ),
       child: Align(
         alignment: Alignment.bottomCenter,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            AppAssets.images.logo2.image(height: 40.h, width: 70.w),
             Row(
               spacing: 6.sp,
               children: [
@@ -211,10 +212,12 @@ class Header extends StatelessWidget {
                     onTap: () {
                       Go.back();
                     },
-                    child:
-                        AppAssets.svg.arrowBack.svg(matchTextDirection: true)),
+                    child: Directionality(
+                        textDirection: context.textDirectionReversed,
+                        child: AppAssets.svg.arrowBack.svg(matchTextDirection: true))),
               ],
             ),
+            AppAssets.images.logo2.image(height: 40.h, width: 70.w),
           ],
         ),
       ),

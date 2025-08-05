@@ -33,3 +33,12 @@ extension TextWithIcon on Text {
     );
   }
 }
+
+extension MakeWidgetClickable on Widget {
+  Widget onClick(void Function()? onTap) {
+    return InkWell(
+      onTap: onTap,
+      child: this,
+    );
+  }
+}
