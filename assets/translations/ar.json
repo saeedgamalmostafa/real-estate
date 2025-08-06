@@ -71,7 +71,7 @@
   "phone_number_verification": "التحقق من رقم الهاتف",
   "please_enter_the_verification_code_sent_to_your_mobile_phone": "من فضلك قم بإدخال رمز التحقق المرسل لجوالك",
   "request_active_code": "طلب رمز التحقق",
-  "terms_and_conditions_for_users": "اتفاقية الشروط والأحكام الخاصة بالمستخدمين",
+  "terms_and_conditions": "الشروط والأحكام",
   "remaining_time": "الوقت المتبقي",
   "forgot_password": "نسيت كلمة المرور",
   "new_password": "كلمة المرور الجديدة",
@@ -82,5 +82,12 @@
   "log": "تسجيل",
   "enter_the_code": "ادخل الكود",
   "enter_the_4_digit_code_sent_by_mail": "ادخل رقم الكود المكون من 4 ارقام المرسل عبر البريد ",
-  "subscribe_now": "اشترك الان"
+  "subscribe_now": "اشترك الان",
+  "user_name": "اسم المستخدم",
+  "region": "المنطقة",
+  "city": "المدينة",
+  "entity_name": "اسم الكيان",
+  "files": "الملفات",
+  "attach_logo": "ارفاق الشعار",
+  "i_agree_to_the_terms_and_conditions": "أوافق على الشروط والاحكام"
 }

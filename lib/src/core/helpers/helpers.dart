@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_base/src/config/res/app_sizes.dart';
 import 'package:flutter_base/src/core/extensions/padding_extension.dart';
@@ -71,6 +72,32 @@ class Helpers {
         });
     return image;
   }
+
+    static Future<File?> getDocument() async {
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['pdf'],
+    );
+
+    if (result != null && result.files.single.path != null) {
+      return File(result.files.single.path!);
+    }
+    return null;
+  }
+
+  static Future<List<File>> getDocuments() async {
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      allowMultiple: true,
+      type: FileType.custom,
+      allowedExtensions: ['pdf'],
+    );
+
+    if (result != null) {
+      return result.paths.whereType<String>().map((path) => File(path)).toList();
+    }
+    return [];
+  }
+
 
   static void shareApp(url) {
     CustomLoading.showFullScreenLoading();

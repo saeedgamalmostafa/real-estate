@@ -12,12 +12,14 @@ class AppColors {
   static const Color shadow = Color(0xFF5B5B5B);
   static const Color border = Color(0xFF5B5B5B);
   static const Color appBarBackground = Color(0xFFE9F9ED);
-  static const Color scaffoldBackground = Color(0xFFE8FAED);
+  static const Color scaffoldBackground = Color(0xFFEEEEEE);
   static const Color darkGreen = Color.fromARGB(255, 208, 229, 233);
   static const Color lightGreen = Color(0xFF4CA351);
   static const Color lightBlue = Color(0xFFAAC8E6);
+    static const Color filesContainer = Color(0xFFBBBBBB);
 
-//##
+
+//#
   static const Color buttonText = Color(0xffFFFFFF);
   static const Color error = Colors.red;
 }

@@ -1,4 +1,4 @@
-part of '../imports/presentaion_imports.dart';
+part of '../../imports/presentaion_imports.dart';
 
 final class LoginState extends Equatable {
   final BaseStatus baseStatus;

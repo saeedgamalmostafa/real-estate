@@ -217,8 +217,8 @@ abstract class LocaleKeys {
   static const String _requestActiveCode = 'request_active_code';
   static String get requestActiveCode => _requestActiveCode.tr();
 
-  static const String _termsAndConditionsForUsers = 'terms_and_conditions_for_users';
-  static String get termsAndConditionsForUsers => _termsAndConditionsForUsers.tr();
+  static const String _termsAndConditions = 'terms_and_conditions';
+  static String get termsAndConditions => _termsAndConditions.tr();
 
   static const String _remainingTime = 'remaining_time';
   static String get remainingTime => _remainingTime.tr();
@@ -252,5 +252,26 @@ abstract class LocaleKeys {
 
   static const String _subscribeNow = 'subscribe_now';
   static String get subscribeNow => _subscribeNow.tr();
+
+  static const String _userName = 'user_name';
+  static String get userName => _userName.tr();
+
+  static const String _region = 'region';
+  static String get region => _region.tr();
+
+  static const String _city = 'city';
+  static String get city => _city.tr();
+
+  static const String _entityName = 'entity_name';
+  static String get entityName => _entityName.tr();
+
+  static const String _files = 'files';
+  static String get files => _files.tr();
+
+  static const String _attachLogo = 'attach_logo';
+  static String get attachLogo => _attachLogo.tr();
+
+  static const String _iAgreeToTheTermsAndConditions = 'i_agree_to_the_terms_and_conditions';
+  static String get iAgreeToTheTermsAndConditions => _iAgreeToTheTermsAndConditions.tr();
 
 }

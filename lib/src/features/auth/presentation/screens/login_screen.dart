@@ -6,9 +6,20 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.locale;
+    return  LoginBodyWidget();
+  }
+}
+
+class LoginBodyWidget extends StatelessWidget {
+  const LoginBodyWidget({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      backgroundColor: AppColors.scaffoldBackground,
+      backgroundColor: AppColors.appBarBackground,
       body: SafeArea(
         child: Column(
           children: [

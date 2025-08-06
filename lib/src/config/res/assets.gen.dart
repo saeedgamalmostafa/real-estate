@@ -183,6 +183,9 @@ class $AssetsSvgGen {
   /// File path: assets/svg/camera.svg
   SvgGenImage get camera => const SvgGenImage('assets/svg/camera.svg');
 
+  /// File path: assets/svg/house.svg
+  SvgGenImage get house => const SvgGenImage('assets/svg/house.svg');
+
   /// File path: assets/svg/lang.svg
   SvgGenImage get lang => const SvgGenImage('assets/svg/lang.svg');
 
@@ -194,6 +197,9 @@ class $AssetsSvgGen {
 
   /// File path: assets/svg/rectangle2.svg
   SvgGenImage get rectangle2 => const SvgGenImage('assets/svg/rectangle2.svg');
+
+  /// File path: assets/svg/terms_file.svg
+  SvgGenImage get termsFile => const SvgGenImage('assets/svg/terms_file.svg');
 
   /// File path: assets/svg/upload-image.svg
   SvgGenImage get uploadImage =>
@@ -215,10 +221,12 @@ class $AssetsSvgGen {
   List<SvgGenImage> get values => [
         arrowBack,
         camera,
+        house,
         lang,
         realState,
         rectangle,
         rectangle2,
+        termsFile,
         uploadImage,
         wasves3,
         waves,

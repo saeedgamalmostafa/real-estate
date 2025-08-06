@@ -71,7 +71,6 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const CustomAppBar(),
-      backgroundColor: Colors.grey[200],
       body: Stack(
         alignment: Alignment.bottomCenter,
         children: [
@@ -80,7 +79,6 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             child: Column(
               spacing: 10.sp,
               children: [
-                // Plan Tabs
                 ClipRRect(
                   borderRadius: BorderRadius.circular(20.r),
                   child: LayoutBuilder(
@@ -214,7 +212,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           width: 150.w,
                           title: LocaleKeys.subscribeNow,
                           color: getPlanColor(selectedPlan),
-                          onTap: () {}),
+                          onTap: () {
+                            Go.to(const SignUpScreen());
+                          }),
                     ],
                   ),
                 ),
@@ -237,8 +237,14 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
     return List.generate(
       features.length,
-      (index) => Padding(
+      (index) => Container(
         padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
+        margin: EdgeInsets.symmetric(vertical: 2.h, horizontal: 8.w),
+        height: 30.h,
+        decoration: BoxDecoration(
+          color: Colors.grey[200],
+          borderRadius: BorderRadius.circular(8.r),
+        ),
         child: Row(
           children: [
             Icon(Icons.check, color: getPlanColor(selectedPlan)),

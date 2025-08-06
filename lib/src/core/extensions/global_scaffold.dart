@@ -5,6 +5,7 @@ import 'package:flutter_base/src/config/res/app_sizes.dart';
 import 'package:flutter_base/src/config/res/assets.gen.dart';
 import 'package:flutter_base/src/config/res/color_manager.dart';
 import 'package:flutter_base/src/core/extensions/context_extension.dart';
+import 'package:flutter_base/src/core/extensions/padding_extension.dart';
 import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
 import 'package:flutter_base/src/core/navigation/navigator.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -171,11 +172,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CustomAppBar({super.key});
 
   @override
-
   Widget build(BuildContext context) {
     return Container(
       height: preferredSize.height,
-      decoration:  BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.appBarBackground, // light greenish background
         borderRadius: BorderRadius.only(
           bottomRight: Radius.circular(30.r),
@@ -196,10 +196,7 @@ class Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: 30.w,
-        vertical: 4.h
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 4.h),
       child: Align(
         alignment: Alignment.bottomCenter,
         child: Row(
@@ -208,13 +205,15 @@ class Header extends StatelessWidget {
             Row(
               spacing: 6.sp,
               children: [
-                GestureDetector(
+                InkWell(
                     onTap: () {
                       Go.back();
                     },
                     child: Directionality(
                         textDirection: context.textDirectionReversed,
-                        child: AppAssets.svg.arrowBack.svg(matchTextDirection: true))),
+                        child: AppAssets.svg.arrowBack
+                            .svg(matchTextDirection: true)
+                            .paddingSymmetric(horizontal: 10.w))),
               ],
             ),
             AppAssets.images.logo2.image(height: 40.h, width: 70.w),

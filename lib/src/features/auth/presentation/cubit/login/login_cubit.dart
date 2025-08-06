@@ -1,4 +1,4 @@
-part of '../imports/presentaion_imports.dart';
+part of '../../imports/presentaion_imports.dart';
 
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit(this.fetchPlayersUseCase) : super(LoginState.initial());
