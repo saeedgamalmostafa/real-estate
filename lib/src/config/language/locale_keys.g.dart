@@ -274,4 +274,28 @@ abstract class LocaleKeys {
   static const String _iAgreeToTheTermsAndConditions = 'i_agree_to_the_terms_and_conditions';
   static String get iAgreeToTheTermsAndConditions => _iAgreeToTheTermsAndConditions.tr();
 
+  static const String _details = 'details';
+  static String get details => _details.tr();
+
+  static const String _firstName = 'first_name';
+  static String get firstName => _firstName.tr();
+
+  static const String _price = 'price';
+  static String get price => _price.tr();
+
+  static const String _paymentMethod = 'payment_method';
+  static String get paymentMethod => _paymentMethod.tr();
+
+  static const String _creditCard = 'credit_card';
+  static String get creditCard => _creditCard.tr();
+
+  static const String _buyNow = 'buy_now';
+  static String get buyNow => _buyNow.tr();
+
+  static const String _cardNumber = 'card_number';
+  static String get cardNumber => _cardNumber.tr();
+
+  static const String _cardExpiryDate = 'card_expiry_date';
+  static String get cardExpiryDate => _cardExpiryDate.tr();
+
 }

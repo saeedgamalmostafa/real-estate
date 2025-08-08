@@ -48,10 +48,12 @@ class SignUpBodyWidget extends StatelessWidget {
               ),
               const TermsWidget(),
               LoadingButton(
-                  width: 150.w,
                   title: LocaleKeys.register,
                   color: AppColors.primary,
-                  onTap: () {
+                  onTap: () async {
+                    await Future.delayed(const Duration(seconds: 2), () {
+                      Go.to(const PaymentScreen());
+                    });
                   }),
             ],
           ),
@@ -160,8 +162,8 @@ class PickFilesWidget<T extends Cubit<U>, U> extends StatelessWidget {
                       color: const Color.fromARGB(255, 231, 229, 229),
                       borderRadius: BorderRadius.circular(6.r),
                       border: Border.all(
-                        width: 1.5,
-                        color: const Color.fromARGB(255, 130, 129, 129),
+                        width: 1,
+                        color: Colors.grey[400]!,
                       ),
                     ),
                     child: Text(buttonTitle,
@@ -170,8 +172,6 @@ class PickFilesWidget<T extends Cubit<U>, U> extends StatelessWidget {
                   ),
                 ],
               ),
-
-              // Divider if files exist
               if (files.isNotEmpty) ...[
                 const Divider(height: 16),
                 SizedBox(
@@ -182,34 +182,7 @@ class PickFilesWidget<T extends Cubit<U>, U> extends StatelessWidget {
                     separatorBuilder: (_, __) => const SizedBox(width: 12),
                     itemBuilder: (context, index) {
                       final file = files[index];
-                      return Container(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 10.w, vertical: 6.h),
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade200,
-                          borderRadius: BorderRadius.circular(6.r),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.insert_drive_file,
-                                color: Colors.grey),
-                            const SizedBox(width: 6),
-                            Text(
-                              file.path.split('/').last,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: 12.sp),
-                            ),
-                            if (onRemove != null)
-                              IconButton(
-                                icon: const Icon(Icons.close,
-                                    size: 18, color: Colors.red),
-                                padding: EdgeInsets.zero,
-                                constraints: const BoxConstraints(),
-                                onPressed: () => onRemove!(file),
-                              ),
-                          ],
-                        ),
-                      );
+                      return FilesWidget(file: file, onRemove: onRemove);
                     },
                   ),
                 ),
@@ -218,6 +191,46 @@ class PickFilesWidget<T extends Cubit<U>, U> extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class FilesWidget extends StatelessWidget {
+  const FilesWidget({
+    super.key,
+    required this.file,
+    required this.onRemove,
+  });
+
+  final File file;
+  final void Function(File file)? onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade200,
+        borderRadius: BorderRadius.circular(6.r),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.insert_drive_file, color: AppColors.primary),
+          const SizedBox(width: 6),
+          Text(
+            file.path.split('/').last,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 12.sp),
+          ),
+          if (onRemove != null)
+            IconButton(
+              icon: const Icon(Icons.close, size: 18, color: Colors.red),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(),
+              onPressed: () => onRemove!(file),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -321,7 +334,7 @@ class HeaderContinerWidget extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(6.h),
             decoration: BoxDecoration(
-              color: const Color.fromARGB(15, 0, 0, 0),
+              color: const Color.fromARGB(107, 208, 207, 207),
               borderRadius: BorderRadius.circular(4.r),
             ),
             child: icon,

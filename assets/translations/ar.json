@@ -89,5 +89,13 @@
   "entity_name": "اسم الكيان",
   "files": "الملفات",
   "attach_logo": "ارفاق الشعار",
-  "i_agree_to_the_terms_and_conditions": "أوافق على الشروط والاحكام"
+  "i_agree_to_the_terms_and_conditions": "أوافق على الشروط والاحكام",
+  "details": "التفاصيل",
+  "first_name": "الاسم الأول",
+  "price": "المبلغ",
+  "payment_method": "طريقة الدفع",
+  "credit_card": "بطاقة الائتمان",
+  "buy_now": "اشتري الان",
+  "card_number": "رقم البطاقه",
+  "card_expiry_date": "تاريخ البطاقه"
 }

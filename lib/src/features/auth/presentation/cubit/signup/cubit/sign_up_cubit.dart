@@ -2,10 +2,8 @@ import 'dart:io';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter_base/src/config/language/locale_keys.g.dart';
 import 'package:flutter_base/src/core/helpers/helpers.dart';
 import 'package:flutter_base/src/core/widgets/custom_messages.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:path/path.dart' as p;
 
 part 'sign_up_state.dart';
@@ -37,3 +35,4 @@ class SignUpCubit extends Cubit<SignUpState> {
     emit(state.copyWith(files: updatedList));
   }
 }
+

@@ -87,9 +87,11 @@ class CachedImage extends StatelessWidget {
           shape: boxShape ?? BoxShape.rectangle,
           color: bgColor ?? AppColors.primary.withValues(alpha: .5),
         ),
-        child: SpinKitFadingCircle(
-          color: AppColors.primary,
-          size: AppSize.sH30,
+        child: Center(
+          child: SpinKitFadingCircle(
+            color: AppColors.white,
+            size: AppSize.sH10,
+          ),
         ),
       ),
       errorWidget: (context, url, error) => Container(

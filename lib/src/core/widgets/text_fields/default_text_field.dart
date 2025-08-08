@@ -88,87 +88,104 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
   @override
   Widget build(BuildContext context) {
     bool isLabel = widget.label != null;
-    return TextFormField(
-      controller: widget.controller,
-      onChanged: widget.onChanged,
-      inputFormatters: widget.inputFormatters,
-      obscureText: widget.isPassword == true ? _isSecure : widget.secure,
-      onTap: widget.onTap,
-      onTapOutside: (event) {
-        if (widget.closeWhenTapOutSide == true) {
-          FocusScope.of(context).unfocus();
-        }
-      },
-      keyboardType: widget.inputType,
-      autofillHints: _getAutoFillHints(widget.inputType),
-      validator: widget.validator,
-      maxLength: widget.maxLength,
-      readOnly: widget.onTap != null ? true : widget.readOnly,
-      textAlign: widget.textAlign!,
-      maxLines: widget.inputType == TextInputType.multiline
-          ? widget.maxLines ?? 7
-          : 1,
-      style: widget.style,
-      onFieldSubmitted: widget.onSubmitted,
-      textInputAction: widget.action,
-      enableSuggestions: false,
-      autocorrect: false,
-      autofocus: widget.autoFocus,
-      focusNode: widget.autoFocus == true ? widget.focusNode : null,
-      cursorColor: AppColors.primary,
-      decoration: InputDecoration(
-        isDense: true,
-        contentPadding: widget.contentPadding,
-        counterText: ConstantManager.emptyText,
-        filled: widget.filled,
-        suffixText: widget.suffixText,
-        prefixIcon: widget.isPassword == true
-            ? const Icon(Icons.lock_outline, color: AppColors.hintText)
-            : widget.prefixIcon,
-        suffixIcon: widget.isPassword == true
-            ? IconButton(
-                onPressed: () {
-                  setState(() {
-                    _isSecure = !_isSecure;
-                  });
-                },
-                icon: Icon(
-                  _isSecure
-                      ? Icons.visibility_outlined
-                      : Icons.visibility_off_outlined,
-                  color: AppColors.hintText,
-                ),
-              )
-            : widget.suffixIcon,
-        prefix: widget.prefixWidget,
-        fillColor: widget.fillColor ?? Colors.white,
-        hintText: widget.title,
-        label: isLabel ? Text(widget.label!) : null,
-        labelStyle: isLabel ? const TextStyle(color: AppColors.primary) : null,
-        hintStyle:
-            const TextStyle(color: AppColors.hintText, fontSize: 12).medium,
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppCircular.r10),
-          borderSide: widget.hasBorderColor == true
-              ? BorderSide(
-                  color: widget.borderColor ?? AppColors.darkGreen,
-                )
-              : BorderSide.none,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppCircular.r10),
-          borderSide: const BorderSide(color: AppColors.primary),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppCircular.r10),
-          borderSide: const BorderSide(color: Colors.red),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppCircular.r10),
-          borderSide: const BorderSide(color: Colors.red),
-        ),
-      ),
-    );
+    return Column(
+        spacing: AppSize.sH8,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (isLabel)
+            RichText(
+              text: TextSpan(
+                children: [
+                  TextSpan(
+                    text: widget.label,
+                    style: const TextStyle().medium.s12.setBlackColor,
+                  ),
+                ],
+              ),
+            ),
+          TextFormField(
+            controller: widget.controller,
+            onChanged: widget.onChanged,
+            inputFormatters: widget.inputFormatters,
+            obscureText: widget.isPassword == true ? _isSecure : widget.secure,
+            onTap: widget.onTap,
+            onTapOutside: (event) {
+              if (widget.closeWhenTapOutSide == true) {
+                FocusScope.of(context).unfocus();
+              }
+            },
+            keyboardType: widget.inputType,
+            autofillHints: _getAutoFillHints(widget.inputType),
+            validator: widget.validator,
+            maxLength: widget.maxLength,
+            readOnly: widget.onTap != null ? true : widget.readOnly,
+            textAlign: widget.textAlign!,
+            maxLines: widget.inputType == TextInputType.multiline
+                ? widget.maxLines ?? 7
+                : 1,
+            style: widget.style,
+            onFieldSubmitted: widget.onSubmitted,
+            textInputAction: widget.action,
+            enableSuggestions: false,
+            autocorrect: false,
+            autofocus: widget.autoFocus,
+            focusNode: widget.autoFocus == true ? widget.focusNode : null,
+            cursorColor: AppColors.primary,
+            decoration: InputDecoration(
+              isDense: true,
+              contentPadding: widget.contentPadding,
+              counterText: ConstantManager.emptyText,
+              filled: widget.filled,
+              suffixText: widget.suffixText,
+              prefixIcon: widget.isPassword == true
+                  ? const Icon(Icons.lock_outline, color: AppColors.hintText)
+                  : widget.prefixIcon,
+              suffixIcon: widget.isPassword == true
+                  ? IconButton(
+                      onPressed: () {
+                        setState(() {
+                          _isSecure = !_isSecure;
+                        });
+                      },
+                      icon: Icon(
+                        _isSecure
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                        color: AppColors.hintText,
+                      ),
+                    )
+                  : widget.suffixIcon,
+              prefix: widget.prefixWidget,
+              fillColor: widget.fillColor ?? Colors.white,
+              hintText: widget.title,
+              labelStyle:
+                  isLabel ? const TextStyle(color: AppColors.primary) : null,
+              hintStyle:
+                  const TextStyle(color: AppColors.hintText, fontSize: 12)
+                      .medium,
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(AppCircular.r10),
+                borderSide: widget.hasBorderColor == true
+                    ? BorderSide(
+                        color: widget.borderColor ?? AppColors.darkGreen,
+                      )
+                    : BorderSide.none,
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(AppCircular.r10),
+                borderSide: const BorderSide(color: AppColors.primary),
+              ),
+              errorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(AppCircular.r10),
+                borderSide: const BorderSide(color: Colors.red),
+              ),
+              focusedErrorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(AppCircular.r10),
+                borderSide: const BorderSide(color: Colors.red),
+              ),
+            ),
+          )
+        ]);
   }
 }
 

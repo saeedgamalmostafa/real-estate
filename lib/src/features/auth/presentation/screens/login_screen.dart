@@ -6,7 +6,7 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.locale;
-    return  LoginBodyWidget();
+    return LoginBodyWidget();
   }
 }
 
@@ -172,15 +172,22 @@ class Actions extends StatelessWidget {
           children: [
             Text(LocaleKeys.doNotHaveAnAccount.tr(),
                 style: const TextStyle().setPrimaryColor.bold.s16),
-            Text(
-              LocaleKeys.createAccount,
-              style: const TextStyle(
-                color: Colors.grey,
-                fontWeight: FontWeight.bold,
-              ).underline,
-            ).onClick(() {
-              Go.to( SubscriptionScreen());
+            UnderLineTextWidget(
+                    text: LocaleKeys.createAccount,
+                    lineColor: Colors.grey,
+                    textColor: Colors.grey)
+                .onClick(() {
+              Go.to(const SubscriptionScreen());
             }),
+            // Text(
+            //   LocaleKeys.createAccount,
+            //   style: const TextStyle(
+            //     color: Colors.grey,
+            //     fontWeight: FontWeight.bold,
+            //   ).underline,
+            // ).onClick(() {
+            //   Go.to(SubscriptionScreen());
+            // }),
           ],
         ),
         LoadingButton(
