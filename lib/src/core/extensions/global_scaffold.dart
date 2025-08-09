@@ -8,6 +8,7 @@ import 'package:flutter_base/src/core/extensions/context_extension.dart';
 import 'package:flutter_base/src/core/extensions/padding_extension.dart';
 import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
 import 'package:flutter_base/src/core/navigation/navigator.dart';
+import 'package:flutter_base/src/core/widgets/image_widgets/cached_image.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class GeneralScaffold extends StatelessWidget {
@@ -182,7 +183,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           bottomLeft: Radius.circular(30.r),
         ),
       ),
-      child: const Header(),
+      child: const CustomAppBarBody(),
     );
   }
 
@@ -190,8 +191,32 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => Size.fromHeight(100.h);
 }
 
-class Header extends StatelessWidget {
-  const Header({super.key});
+class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final String? title;
+  final String? userImage;
+  const MainAppBar({super.key, this.title, this.userImage});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: preferredSize.height,
+      decoration: BoxDecoration(
+        color: AppColors.appBarBackground, // light greenish background
+        borderRadius: BorderRadius.only(
+          bottomRight: Radius.circular(30.r),
+          bottomLeft: Radius.circular(30.r),
+        ),
+      ),
+      child: MainAppBarBody(title: title, userImage: userImage),
+    );
+  }
+
+  @override
+  Size get preferredSize => Size.fromHeight(90.h);
+}
+
+class CustomAppBarBody extends StatelessWidget {
+  const CustomAppBarBody({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -217,6 +242,53 @@ class Header extends StatelessWidget {
               ],
             ),
             AppAssets.images.logo2.image(height: 40.h, width: 70.w),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class MainAppBarBody extends StatelessWidget {
+  final String? title;
+  final String? userImage;
+
+  const MainAppBarBody({
+    super.key,
+    this.title,
+    this.userImage,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 4.h),
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            AppAssets.images.logo2.image(height: 40.h, width: 70.w),
+            if (title != null)
+              Text(
+                title!,
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                ),
+              ),
+            if (userImage != null)
+              CircleAvatar(
+                radius: 25.r,
+                child: CachedImage(
+                  borderColor: AppColors.primary,
+                  borderWidth: 2,
+                  borderRadius: BorderRadius.circular(30.r),
+                  url: userImage!,
+                  fit: BoxFit.cover,
+                ),
+              ),
           ],
         ),
       ),

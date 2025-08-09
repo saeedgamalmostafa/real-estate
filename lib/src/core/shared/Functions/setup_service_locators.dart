@@ -5,10 +5,12 @@ import 'package:flutter_base/src/core/shared/cubits/user_cubit/user_cubit.dart';
 
 import '../../../config/res/constants_manager.dart';
 import '../../../features/home/di/home_di.dart';
+import '../../../features/more/di/di.dart';
 
 void setUpServiceLocator() {
   setUpHomeDependencies();
   setUpGeneralDependencies();
+  setUpMoreDependencies();
 }
 
 void setUpGeneralDependencies() {
