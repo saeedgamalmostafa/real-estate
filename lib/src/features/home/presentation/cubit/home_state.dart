@@ -2,38 +2,38 @@ part of '../imports/presentaion_imports.dart';
 
 final class HomeState extends Equatable {
   final BaseStatus baseStatus;
-  final List<PlayerEntity> players;
   final String errorMessage;
+  final int index;
 
   const HomeState({
     required this.baseStatus,
-    required this.players,
+    this.index = 0,
     this.errorMessage = ConstantManager.emptyText,
   });
 
-  factory HomeState.initial() {
-    return const HomeState(
+  factory HomeState.initial(int? index) {
+    return HomeState(
       baseStatus: BaseStatus.initial,
-      players: [],
+      index: index ?? 0,
     );
   }
 
   HomeState copyWith({
     BaseStatus? baseStatus,
-    List<PlayerEntity>? players,
     String? errorMessage,
+    int? index,
   }) {
     return HomeState(
       baseStatus: baseStatus ?? this.baseStatus,
-      players: players ?? this.players,
       errorMessage: errorMessage ?? this.errorMessage,
+      index: index ?? this.index,
     );
   }
 
   @override
   List<Object> get props => [
         baseStatus,
-        players,
         errorMessage,
-  ];
+        index,
+      ];
 }

@@ -97,5 +97,10 @@
   "credit_card": "بطاقة الائتمان",
   "buy_now": "اشتري الان",
   "card_number": "رقم البطاقه",
-  "card_expiry_date": "تاريخ البطاقه"
+  "card_expiry_date": "تاريخ البطاقه",
+  "real_estate": "العقارات",
+  "add_property": "اضافة عقار",
+  "map": "خريطة",
+  "reports": "التقارير",
+  "my_account": "حسابي"
 }

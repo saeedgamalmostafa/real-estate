@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   static const Color primary = Color(0xFF095C3E);
-  static const Color secondary = Color(0xFF7EA259);
+  static const Color secondary = Color(0xFFEEAF25);
   static const Color third = Color(0xFF7EA259);
   static const Color white = Color(0xffFFFFFF);
   static const Color black = Color(0xFF1F201F);
@@ -16,10 +16,9 @@ class AppColors {
   static const Color darkGreen = Color.fromARGB(255, 208, 229, 233);
   static const Color lightGreen = Color(0xFF4CA351);
   static const Color lightBlue = Color(0xFFAAC8E6);
-    static const Color filesContainer = Color(0xFFBBBBBB);
+  static const Color filesContainer = Color(0xFFBBBBBB);
 
-
-//#
+//##EEAF25
   static const Color buttonText = Color(0xffFFFFFF);
   static const Color error = Colors.red;
 }

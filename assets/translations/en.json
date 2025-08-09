@@ -97,5 +97,10 @@
   "credit_card": "Credit Card",
   "buy_now": "Buy Now",
   "card_number": "Card Number",
-  "card_expiry_date": "Card Expiry Date"
+  "card_expiry_date": "Card Expiry Date",
+  "real_estate": "Real Estate",
+  "add_property": "Add Property",
+  "map": "Map",
+  "reports": "Reports",
+  "my_account": "My Account"
 }

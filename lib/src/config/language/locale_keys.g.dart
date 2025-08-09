@@ -298,4 +298,19 @@ abstract class LocaleKeys {
   static const String _cardExpiryDate = 'card_expiry_date';
   static String get cardExpiryDate => _cardExpiryDate.tr();
 
+  static const String _realEstate = 'real_estate';
+  static String get realEstate => _realEstate.tr();
+
+  static const String _addProperty = 'add_property';
+  static String get addProperty => _addProperty.tr();
+
+  static const String _map = 'map';
+  static String get map => _map.tr();
+
+  static const String _reports = 'reports';
+  static String get reports => _reports.tr();
+
+  static const String _myAccount = 'my_account';
+  static String get myAccount => _myAccount.tr();
+
 }

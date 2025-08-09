@@ -69,6 +69,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/key.svg
   SvgGenImage get key => const SvgGenImage('assets/icons/key.svg');
 
+  /// File path: assets/icons/notfy.png
+  AssetGenImage get notfy => const AssetGenImage('assets/icons/notfy.png');
+
   /// File path: assets/icons/perosn_green.png
   AssetGenImage get perosnGreen =>
       const AssetGenImage('assets/icons/perosn_green.png');
@@ -94,6 +97,7 @@ class $AssetsIconsGen {
         email,
         flag,
         key,
+        notfy,
         perosnGreen,
         personWhite,
         phone,
@@ -177,6 +181,12 @@ class $AssetsLottieGen {
 class $AssetsSvgGen {
   const $AssetsSvgGen();
 
+  /// File path: assets/svg/add.svg
+  SvgGenImage get add => const SvgGenImage('assets/svg/add.svg');
+
+  /// File path: assets/svg/add_bold.svg
+  SvgGenImage get addBold => const SvgGenImage('assets/svg/add_bold.svg');
+
   /// File path: assets/svg/arrow_back.svg
   SvgGenImage get arrowBack => const SvgGenImage('assets/svg/arrow_back.svg');
 
@@ -189,8 +199,18 @@ class $AssetsSvgGen {
   /// File path: assets/svg/lang.svg
   SvgGenImage get lang => const SvgGenImage('assets/svg/lang.svg');
 
+  /// File path: assets/svg/map.svg
+  SvgGenImage get map => const SvgGenImage('assets/svg/map.svg');
+
+  /// File path: assets/svg/perosn_white.svg
+  SvgGenImage get perosnWhite =>
+      const SvgGenImage('assets/svg/perosn_white.svg');
+
   /// File path: assets/svg/real_state.svg
   SvgGenImage get realState => const SvgGenImage('assets/svg/real_state.svg');
+
+  /// File path: assets/svg/real_state2.svg
+  SvgGenImage get realState2 => const SvgGenImage('assets/svg/real_state2.svg');
 
   /// File path: assets/svg/rectangle.svg
   SvgGenImage get rectangle => const SvgGenImage('assets/svg/rectangle.svg');
@@ -219,11 +239,16 @@ class $AssetsSvgGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [
+        add,
+        addBold,
         arrowBack,
         camera,
         house,
         lang,
+        map,
+        perosnWhite,
         realState,
+        realState2,
         rectangle,
         rectangle2,
         termsFile,

@@ -27,7 +27,7 @@ class LoginBodyWidget extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Header(),
+                  LangWidget(),
                   SizedBox(height: 40.h),
                   LoginForm(),
                 ],
@@ -41,8 +41,8 @@ class LoginBodyWidget extends StatelessWidget {
   }
 }
 
-class Header extends StatelessWidget {
-  const Header({super.key});
+class LangWidget extends StatelessWidget {
+  const LangWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -123,7 +123,7 @@ class LoginForm extends StatelessWidget {
             height: 50.h,
             decoration: BoxDecoration(
                 border: Border.all(color: Colors.white, width: 1),
-                color: AppColors.lightGreen,
+                color: AppColors.primary,
                 borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(12.r),
                     topRight: Radius.circular(12.r))),
@@ -179,15 +179,6 @@ class Actions extends StatelessWidget {
                 .onClick(() {
               Go.to(const SubscriptionScreen());
             }),
-            // Text(
-            //   LocaleKeys.createAccount,
-            //   style: const TextStyle(
-            //     color: Colors.grey,
-            //     fontWeight: FontWeight.bold,
-            //   ).underline,
-            // ).onClick(() {
-            //   Go.to(SubscriptionScreen());
-            // }),
           ],
         ),
         LoadingButton(
@@ -232,7 +223,7 @@ class CheckCodeWidget extends StatelessWidget {
                 width: 30.w,
                 height: 30.h,
                 decoration: BoxDecoration(
-                  color: AppColors.lightGreen,
+                  color: Colors.grey.withOpacity(0.4),
                   borderRadius: BorderRadius.circular(4.r),
                 ),
                 child: AppAssets.icons.key.svg().paddingAll(6.sp),
@@ -267,7 +258,7 @@ class CheckCodeWidget extends StatelessWidget {
               activeFillColor: Colors.white,
               selectedColor: Colors.white,
               selectedFillColor: Colors.white,
-              activeColor: AppColors.lightGreen,
+              activeColor: AppColors.primary,
             ),
             animationDuration: const Duration(milliseconds: 300),
             enableActiveFill: true,

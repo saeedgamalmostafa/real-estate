@@ -24,7 +24,8 @@ class _OfflineWidgetState extends State<OfflineWidget> {
       Widget item,
     ) {
       log('test $connectivity');
-      final bool notConnected = connectivity.contains(ConnectivityResult.none);
+      final bool notConnected =
+          connectivity.contains(ConnectivityResult.mobile);
       return Stack(
         fit: StackFit.expand,
         children: [

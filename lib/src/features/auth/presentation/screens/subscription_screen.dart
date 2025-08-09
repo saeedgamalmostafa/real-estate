@@ -15,7 +15,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   Color getPlanColor(PlanType type) {
     switch (type) {
       case PlanType.free:
-        return Colors.green;
+        return AppColors.primary;
       case PlanType.monthly:
         return const Color(0xFF83A1E4);
       case PlanType.premium:

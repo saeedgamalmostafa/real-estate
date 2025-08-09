@@ -1,24 +1,79 @@
 part of '../imports/presentaion_imports.dart';
 
 class HomeCubit extends Cubit<HomeState> {
-  HomeCubit(this.fetchPlayersUseCase) : super(HomeState.initial());
-  final GetBooksUseCase fetchPlayersUseCase;
+  final int? index;
 
-  void fetchPlayers([String? searchQuery]) async {
-    final result = await fetchPlayersUseCase.call(searchQuery);
-    result.when(
-      (success) => emit(
-        state.copyWith(
-          baseStatus: BaseStatus.success,
-          players: success.data,
-        ),
-      ),
-      (error) => emit(
-        state.copyWith(
-          baseStatus: BaseStatus.error,
-          errorMessage: error.message,
-        ),
-      ),
-    );
+  HomeCubit({required TickerProvider vsync, this.index})
+      : tabController =
+            TabController(length: 5, vsync: vsync, initialIndex: index ?? 0),
+        super(HomeState.initial(index));
+
+  late TabController tabController;
+
+  void updateIndex(int index, BuildContext context) {
+    final isUserLoggedIn = UserCubit.instance.isUserLoggedIn;
+    // if (!isUserLoggedIn) {
+    //   switch (index) {
+    //     case 1:
+    //       showCustomDialog(context, child: const VisitorLoginDialogWidget());
+    //       break;
+    //     case 2:
+    //       showCustomDialog(context, child: const VisitorLoginDialogWidget());
+    //   }
+    // }
+    tabController.animateTo(index);
+    emit(state.copyWith(index: index));
   }
+
+  List<NavBarItemModel> get items => [
+        NavBarItemModel(
+          activeIcon: AppAssets.svg.realState2.svg(
+            width: AppSize.sH20,
+            height: AppSize.sH20,
+            color: state.index == 0 ? AppColors.secondary : AppColors.white,
+          ),
+          title: LocaleKeys.realEstate,
+          page: Container(),
+        ),
+        NavBarItemModel(
+          activeIcon: AppAssets.svg.add.svg(
+            width: AppSize.sH20,
+            height: AppSize.sH20,
+            color: state.index == 1 ? AppColors.secondary : AppColors.white,
+          ),
+          title: LocaleKeys.addProperty,
+          page: Container(),
+        ),
+        NavBarItemModel(page: Container()),
+        NavBarItemModel(
+          activeIcon: AppAssets.svg.termsFile.svg(
+            width: AppSize.sH20,
+            height: AppSize.sH20,
+            color: state.index == 3 ? AppColors.secondary : AppColors.white,
+          ),
+          title: LocaleKeys.reports,
+          page: Container(),
+        ),
+        NavBarItemModel(
+          activeIcon: AppAssets.icons.perosnGreen.image(
+            width: AppSize.sH20,
+            height: AppSize.sH20,
+            color: state.index == 4 ? AppColors.secondary : AppColors.white,
+          ),
+          title: LocaleKeys.myAccount,
+          page: Container(),
+        ),
+      ];
+}
+
+class NavBarItemModel {
+  final String? title;
+  final Widget? activeIcon;
+  final Widget? page;
+
+  NavBarItemModel({
+    this.title,
+    this.activeIcon,
+    this.page,
+  });
 }

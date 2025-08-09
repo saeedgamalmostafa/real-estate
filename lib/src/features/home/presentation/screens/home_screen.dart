@@ -1,14 +1,22 @@
 part of '../imports/presentaion_imports.dart';
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+class HomeScreen extends StatefulWidget {
+  final int index;
+  const HomeScreen({
+    super.key,
+    this.index = 0,
+  });
 
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen>
+    with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => HomeCubit(
-        sl<GetBooksUseCase>(),
-      )..fetchPlayers(),
+      create: (context) => HomeCubit(vsync: this, index: widget.index),
       child: const _HomeView(),
     );
   }
