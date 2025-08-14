@@ -4,14 +4,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../config/res/color_manager.dart';
 import '../../config/res/constants_manager.dart';
 
-
 extension TextStyleEx on TextStyle {
   TextStyle get bold => copyWith(fontWeight: FontWeight.bold).setFontFamily;
   TextStyle get semiBold => copyWith(fontWeight: FontWeight.w600).setFontFamily;
   TextStyle get medium => copyWith(fontWeight: FontWeight.w500).setFontFamily;
-  TextStyle get regular => copyWith(fontWeight: FontWeight.w500, height: 1.8).setFontFamily;
+  TextStyle get regular =>
+      copyWith(fontWeight: FontWeight.w500, height: 1.8).setFontFamily;
   TextStyle get light => copyWith(fontWeight: FontWeight.w300).setFontFamily;
-  TextStyle get extraLight => copyWith(fontWeight: FontWeight.w200).setFontFamily;
+  TextStyle get extraLight =>
+      copyWith(fontWeight: FontWeight.w200).setFontFamily;
   TextStyle get thin => copyWith(fontWeight: FontWeight.w100).setFontFamily;
 
   TextStyle get italic => copyWith(fontStyle: FontStyle.italic);
@@ -37,8 +38,9 @@ extension TextStyleEx on TextStyle {
   TextStyle get overline => copyWith(decoration: TextDecoration.overline);
 
   TextStyle get ellipsis => copyWith(overflow: TextOverflow.ellipsis);
+  TextStyle get clip => copyWith(overflow: TextOverflow.clip);
 
-  TextStyle get setMainTextColor => copyWith(color:  AppColors.primary);
+  TextStyle get setMainTextColor => copyWith(color: AppColors.primary);
   TextStyle get setPrimaryColor => copyWith(color: AppColors.primary);
   TextStyle get setHintColor => copyWith(color: AppColors.primary);
   TextStyle get setBlackColor => copyWith(color: AppColors.black);

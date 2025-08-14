@@ -9,6 +9,7 @@ class HomeBody extends StatelessWidget {
 
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
+        context.locale;
         return Scaffold(
           floatingActionButton: FloatingActionButton(
             elevation: 0,

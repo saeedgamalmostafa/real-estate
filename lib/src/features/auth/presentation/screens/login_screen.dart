@@ -177,7 +177,9 @@ class Actions extends StatelessWidget {
                     lineColor: Colors.grey,
                     textColor: Colors.grey)
                 .onClick(() {
-              Go.to(const SubscriptionScreen());
+              Go.to(const SubscriptionScreen(
+                comingFrom: ComingFrom.signUp,
+              ));
             }),
           ],
         ),

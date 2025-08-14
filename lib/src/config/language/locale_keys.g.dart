@@ -313,4 +313,37 @@ abstract class LocaleKeys {
   static const String _myAccount = 'my_account';
   static String get myAccount => _myAccount.tr();
 
+  static const String _settings = 'settings';
+  static String get settings => _settings.tr();
+
+  static const String _subscriptions = 'subscriptions';
+  static String get subscriptions => _subscriptions.tr();
+
+  static const String _profile = 'profile';
+  static String get profile => _profile.tr();
+
+  static const String _addAdmin = 'add_admin';
+  static String get addAdmin => _addAdmin.tr();
+
+  static const String _aboutUs = 'about_us';
+  static String get aboutUs => _aboutUs.tr();
+
+  static const String _privacyPolicy = 'privacy_policy';
+  static String get privacyPolicy => _privacyPolicy.tr();
+
+  static const String _logout = 'logout';
+  static String get logout => _logout.tr();
+
+  static const String _firstAdmin = 'first_admin';
+  static String get firstAdmin => _firstAdmin.tr();
+
+  static const String _secondAdmin = 'second_admin';
+  static String get secondAdmin => _secondAdmin.tr();
+
+  static const String _thirdAdmin = 'third_admin';
+  static String get thirdAdmin => _thirdAdmin.tr();
+
+  static const String _save = 'save';
+  static String get save => _save.tr();
+
 }

@@ -1,31 +1,45 @@
 part of '../imports/presentaion_imports.dart';
 
 class PaymentScreen extends StatelessWidget {
-  const PaymentScreen({super.key});
+  final ComingFrom comingFrom;
+  const PaymentScreen({super.key, required this.comingFrom});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CustomAppBar(),
-      body: PaymentBody(),
+      appBar: comingFrom == ComingFrom.signUp
+          ? const CustomAppBar()
+          : const MainAppBar(),
+      body: PaymentBody(
+        comingFrom: comingFrom,
+      ),
     );
   }
 }
 
 class PaymentBody extends StatelessWidget {
-  const PaymentBody({super.key});
+  final ComingFrom comingFrom;
+  const PaymentBody({super.key, required this.comingFrom});
 
   @override
   Widget build(BuildContext context) {
+    context.locale;
+
     return Column(
       children: [
         Expanded(
           child: SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
-            child: Column(spacing: 10.sp, children: const [
-              _HeaderWidget(),
-              PaymentForm(),
+            child: Column(spacing: 10.sp, children: [
+              Visibility(
+                  visible: comingFrom == ComingFrom.settings,
+                  child: SettingContainerWidget(
+                    showLine: true,
+                    subTitle: LocaleKeys.paymentMethod,
+                  )),
+              const _HeaderWidget(),
+              const PaymentForm(),
             ]),
           ),
         ),
@@ -96,9 +110,11 @@ class UnderLineTextWidget extends StatelessWidget {
   final String text;
   final Color textColor;
   final Color lineColor;
+  final bool showLine;
   const UnderLineTextWidget(
       {super.key,
       required this.text,
+      this.showLine = true,
       this.textColor = AppColors.primary,
       this.lineColor = AppColors.primary});
 
@@ -127,11 +143,13 @@ class UnderLineTextWidget extends StatelessWidget {
               textDirection: context.textDirection,
             )..layout();
 
-            return Container(
-              width: textPainter.width,
-              height: 1.h,
-              color: lineColor,
-            );
+            return showLine
+                ? Container(
+                    width: textPainter.width,
+                    height: 1.h,
+                    color: lineColor,
+                  )
+                : const SizedBox.shrink();
           },
         ),
       ],
@@ -146,6 +164,8 @@ class PaymentFormWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.locale;
+
     return Container(
       padding: EdgeInsets.all(12.sp),
       width: double.infinity,
@@ -270,6 +290,8 @@ class PriceWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.locale;
+
     return Container(
       height: 40.h,
       width: double.infinity,

@@ -192,9 +192,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 }
 
 class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final String? title;
-  final String? userImage;
-  const MainAppBar({super.key, this.title, this.userImage});
+  const MainAppBar({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -207,7 +205,7 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
           bottomLeft: Radius.circular(30.r),
         ),
       ),
-      child: MainAppBarBody(title: title, userImage: userImage),
+      child: const MainAppBarBody(),
     );
   }
 
@@ -250,13 +248,8 @@ class CustomAppBarBody extends StatelessWidget {
 }
 
 class MainAppBarBody extends StatelessWidget {
-  final String? title;
-  final String? userImage;
-
   const MainAppBarBody({
     super.key,
-    this.title,
-    this.userImage,
   });
 
   @override
@@ -269,26 +262,32 @@ class MainAppBarBody extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             AppAssets.images.logo2.image(height: 40.h, width: 70.w),
-            if (title != null)
-              Text(
-                title!,
-                style: TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 14.w),
+                child: Text(
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  'Abdo',
+                  style: TextStyle(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primary,
+                  ).clip,
                 ),
               ),
-            if (userImage != null)
-              CircleAvatar(
-                radius: 25.r,
-                child: CachedImage(
-                  borderColor: AppColors.primary,
-                  borderWidth: 2,
-                  borderRadius: BorderRadius.circular(30.r),
-                  url: userImage!,
-                  fit: BoxFit.cover,
-                ),
+            ),
+            CircleAvatar(
+              radius: 25.r,
+              child: CachedImage(
+                borderColor: AppColors.primary,
+                borderWidth: 2,
+                borderRadius: BorderRadius.circular(30.r),
+                url:
+                    'https://t3.ftcdn.net/jpg/02/99/04/20/360_F_299042079_vGBD7wIlSeNl7vOevWHiL93G4koMM967.jpg',
+                fit: BoxFit.cover,
               ),
+            ),
           ],
         ),
       ),

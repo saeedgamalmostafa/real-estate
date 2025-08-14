@@ -102,5 +102,17 @@
   "add_property": "اضافة عقار",
   "map": "خريطة",
   "reports": "التقارير",
-  "my_account": "حسابي"
+  "my_account": "حسابي",
+  "settings": "الإعدادات",
+  "subscriptions": "الاشتراكات",
+  "profile": "الملف الشخصى",
+  "add_admin": "اضافة مسؤول",
+  "about_us": "من نحن",
+  "contact_us": "اتصل بنا",
+  "privacy_policy": "سياسة الخصوصية",
+  "logout": "خروج",
+  "first_admin": "المسؤول الأول",
+  "second_admin": "المسؤول الثاني",
+  "third_admin": "المسؤول الثالث",
+  "save": "حفظ"
 }

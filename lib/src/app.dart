@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_base/src/config/res/app_sizes.dart';
 import 'package:flutter_base/src/config/res/constants_manager.dart';
+import 'package:flutter_base/src/core/shared/lang_cubit/lang_cubit.dart';
 import 'package:flutter_base/src/core/widgets/offline_widget.dart';
 import 'package:flutter_base/src/features/splash/splash_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,8 +25,13 @@ class App extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (ctx, child) {
-        return BlocProvider(
-          create: (context) => sl<UserCubit>(),
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider(
+                create: (_) =>
+                    LangCubit()..updateLang(context.locale.languageCode)),
+            BlocProvider(create: (_) => sl<UserCubit>()),
+          ],
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
             title: ConstantManager.projectName,

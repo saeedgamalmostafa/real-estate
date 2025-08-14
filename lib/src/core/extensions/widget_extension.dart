@@ -37,6 +37,7 @@ extension TextWithIcon on Text {
 extension MakeWidgetClickable on Widget {
   Widget onClick(void Function()? onTap) {
     return InkWell(
+      splashColor: Colors.transparent,
       onTap: onTap,
       child: this,
     );

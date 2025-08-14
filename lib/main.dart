@@ -54,7 +54,6 @@ void main() async {
   }
   runApp(
     EasyLocalization(
-      
       supportedLocales: Languages.suppoerLocales,
       path: 'assets/translations',
       saveLocale: true,

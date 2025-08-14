@@ -102,5 +102,17 @@
   "add_property": "Add Property",
   "map": "Map",
   "reports": "Reports",
-  "my_account": "My Account"
+  "my_account": "My Account",
+  "settings": "Settings",
+  "subscriptions": "Subscriptions",
+  "profile": "Profile",
+  "add_admin": "Add Admin",
+  "about_us": "About Us",
+  "contact_us": "Contact Us",
+  "privacy_policy": "Privacy Policy",
+  "logout": "Logout",
+  "first_admin": "First Admin",
+  "second_admin": "Second Admin",
+  "third_admin": "Third Admin",
+  "save": "Save"
 }

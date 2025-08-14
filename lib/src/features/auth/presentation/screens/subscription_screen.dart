@@ -1,7 +1,10 @@
 part of '../imports/presentaion_imports.dart';
 
+enum ComingFrom { signUp, settings }
+
 class SubscriptionScreen extends StatefulWidget {
-  const SubscriptionScreen({super.key});
+  final ComingFrom comingFrom;
+  const SubscriptionScreen({super.key, required this.comingFrom});
 
   @override
   State<SubscriptionScreen> createState() => _SubscriptionScreenState();
@@ -69,8 +72,12 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    context.locale;
+
     return Scaffold(
-      appBar: const CustomAppBar(),
+      appBar: widget.comingFrom == ComingFrom.signUp
+          ? const CustomAppBar()
+          : const MainAppBar(),
       body: Stack(
         alignment: Alignment.bottomCenter,
         children: [
@@ -79,6 +86,12 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             child: Column(
               spacing: 10.sp,
               children: [
+                Visibility(
+                    visible: widget.comingFrom == ComingFrom.settings,
+                    child: SettingContainerWidget(
+                      showLine: true,
+                      subTitle: LocaleKeys.subscriptions,
+                    )),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(20.r),
                   child: LayoutBuilder(
@@ -213,7 +226,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           title: LocaleKeys.subscribeNow,
                           color: getPlanColor(selectedPlan),
                           onTap: () {
-                            Go.to(const SignUpScreen());
+                            Go.to(PaymentScreen(
+                              comingFrom: widget.comingFrom,
+                            ));
                           }),
                     ],
                   ),

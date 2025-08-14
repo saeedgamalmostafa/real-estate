@@ -181,11 +181,17 @@ class $AssetsLottieGen {
 class $AssetsSvgGen {
   const $AssetsSvgGen();
 
+  /// File path: assets/svg/about.svg
+  SvgGenImage get about => const SvgGenImage('assets/svg/about.svg');
+
   /// File path: assets/svg/add.svg
   SvgGenImage get add => const SvgGenImage('assets/svg/add.svg');
 
   /// File path: assets/svg/add_bold.svg
   SvgGenImage get addBold => const SvgGenImage('assets/svg/add_bold.svg');
+
+  /// File path: assets/svg/add_person.svg
+  SvgGenImage get addPerson => const SvgGenImage('assets/svg/add_person.svg');
 
   /// File path: assets/svg/arrow_back.svg
   SvgGenImage get arrowBack => const SvgGenImage('assets/svg/arrow_back.svg');
@@ -193,14 +199,27 @@ class $AssetsSvgGen {
   /// File path: assets/svg/camera.svg
   SvgGenImage get camera => const SvgGenImage('assets/svg/camera.svg');
 
+  /// File path: assets/svg/cart.svg
+  SvgGenImage get cart => const SvgGenImage('assets/svg/cart.svg');
+
   /// File path: assets/svg/house.svg
   SvgGenImage get house => const SvgGenImage('assets/svg/house.svg');
 
   /// File path: assets/svg/lang.svg
   SvgGenImage get lang => const SvgGenImage('assets/svg/lang.svg');
 
+  /// File path: assets/svg/lock.svg
+  SvgGenImage get lock => const SvgGenImage('assets/svg/lock.svg');
+
+  /// File path: assets/svg/loug_out.svg
+  SvgGenImage get lougOut => const SvgGenImage('assets/svg/loug_out.svg');
+
   /// File path: assets/svg/map.svg
   SvgGenImage get map => const SvgGenImage('assets/svg/map.svg');
+
+  /// File path: assets/svg/perosn_white.svg
+  SvgGenImage get perosnWhite =>
+      const SvgGenImage('assets/svg/perosn_white.svg');
 
   /// File path: assets/svg/real_state.svg
   SvgGenImage get realState => const SvgGenImage('assets/svg/real_state.svg');
@@ -213,6 +232,9 @@ class $AssetsSvgGen {
 
   /// File path: assets/svg/rectangle2.svg
   SvgGenImage get rectangle2 => const SvgGenImage('assets/svg/rectangle2.svg');
+
+  /// File path: assets/svg/terms.svg
+  SvgGenImage get terms => const SvgGenImage('assets/svg/terms.svg');
 
   /// File path: assets/svg/terms_file.svg
   SvgGenImage get termsFile => const SvgGenImage('assets/svg/terms_file.svg');
@@ -235,17 +257,24 @@ class $AssetsSvgGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [
+        about,
         add,
         addBold,
+        addPerson,
         arrowBack,
         camera,
+        cart,
         house,
         lang,
+        lock,
+        lougOut,
         map,
+        perosnWhite,
         realState,
         realState2,
         rectangle,
         rectangle2,
+        terms,
         termsFile,
         uploadImage,
         wasves3,

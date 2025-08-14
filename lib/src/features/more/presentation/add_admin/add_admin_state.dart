@@ -1,29 +1,29 @@
 part of '../imports/presentaion_imports.dart';
 
-final class HomeState extends Equatable {
+final class AddAdminState extends Equatable {
   final BaseStatus baseStatus;
   final List<PlayerEntity> players;
   final String errorMessage;
 
-  const HomeState({
+  const AddAdminState({
     required this.baseStatus,
     required this.players,
     this.errorMessage = ConstantManager.emptyText,
   });
 
-  factory HomeState.initial() {
-    return const HomeState(
+  factory AddAdminState.initial() {
+    return const AddAdminState(
       baseStatus: BaseStatus.initial,
       players: [],
     );
   }
 
-  HomeState copyWith({
+  AddAdminState copyWith({
     BaseStatus? baseStatus,
     List<PlayerEntity>? players,
     String? errorMessage,
   }) {
-    return HomeState(
+    return AddAdminState(
       baseStatus: baseStatus ?? this.baseStatus,
       players: players ?? this.players,
       errorMessage: errorMessage ?? this.errorMessage,
@@ -35,5 +35,5 @@ final class HomeState extends Equatable {
         baseStatus,
         players,
         errorMessage,
-  ];
+      ];
 }

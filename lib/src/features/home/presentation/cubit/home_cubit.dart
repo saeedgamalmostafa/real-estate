@@ -60,7 +60,7 @@ class HomeCubit extends Cubit<HomeState> {
             height: AppSize.sH20,
             color: state.index == 4 ? AppColors.secondary : AppColors.white,
           ),
-          title: LocaleKeys.myAccount,
+          title: LocaleKeys.myAccount.tr(),
           page: const MoreScreen(),
         ),
       ];

@@ -52,7 +52,7 @@ class SignUpBodyWidget extends StatelessWidget {
                   color: AppColors.primary,
                   onTap: () async {
                     await Future.delayed(const Duration(seconds: 2), () {
-                      Go.to(const PaymentScreen());
+                      Go.to(const HomeScreen());
                     });
                   }),
             ],
@@ -317,6 +317,7 @@ class HeaderContinerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.locale;
     return Container(
       width: double.infinity,
       height: 40.h,
