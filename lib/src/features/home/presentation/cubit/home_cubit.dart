@@ -44,7 +44,7 @@ class HomeCubit extends Cubit<HomeState> {
           title: LocaleKeys.addProperty,
           page: Container(),
         ),
-        NavBarItemModel(page: Container()),
+        NavBarItemModel(page: const MapScreen()),
         NavBarItemModel(
           activeIcon: AppAssets.svg.termsFile.svg(
             width: AppSize.sH20,

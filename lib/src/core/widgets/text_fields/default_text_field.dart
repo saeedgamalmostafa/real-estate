@@ -32,6 +32,7 @@ class DefaultTextField extends StatefulWidget {
   final bool? isPassword;
   final int? maxLines;
   final bool? hasBorderColor;
+  final bool? hasBorderRadius;
   final Color? borderColor;
   final void Function(String?)? onChanged;
   final bool closeWhenTapOutSide;
@@ -48,6 +49,7 @@ class DefaultTextField extends StatefulWidget {
     this.contentPadding,
     this.closeWhenTapOutSide = true,
     this.hasBorderColor = true,
+    this.hasBorderRadius = true,
     this.validator,
     this.label,
     this.onSubmitted,
@@ -172,8 +174,14 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
                     : BorderSide.none,
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppCircular.r10),
-                borderSide: const BorderSide(color: AppColors.primary),
+                borderRadius: widget.hasBorderRadius == true
+                    ? BorderRadius.circular(AppCircular.r10)
+                    : BorderRadius.zero,
+                borderSide: widget.hasBorderRadius == true
+                    ? const BorderSide(
+                        color: AppColors.primary,
+                      )
+                    : BorderSide.none,
               ),
               errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(AppCircular.r10),
@@ -181,7 +189,11 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
               ),
               focusedErrorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(AppCircular.r10),
-                borderSide: const BorderSide(color: Colors.red),
+                borderSide: widget.hasBorderRadius == true
+                    ? const BorderSide(
+                        color: AppColors.primary,
+                      )
+                    : BorderSide.none,
               ),
             ),
           )

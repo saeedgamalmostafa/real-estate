@@ -11,6 +11,7 @@ class HomeBody extends StatelessWidget {
       builder: (context, state) {
         context.locale;
         return Scaffold(
+          backgroundColor: Colors.transparent,
           floatingActionButton: FloatingActionButton(
             elevation: 0,
             backgroundColor: state.index == 2
@@ -49,32 +50,35 @@ class HomeBody extends StatelessWidget {
           ),
           floatingActionButtonLocation:
               FloatingActionButtonLocation.centerDocked,
-          bottomNavigationBar: ClipRRect(
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(25.r),
-              topRight: Radius.circular(25.r),
-            ),
-            child: BottomAppBar(
-              shape: const CircularNotchedRectangle(),
-              notchMargin: 10.0,
-              color: AppColors.primary,
-              child: TabBar(
-                controller: homeCubit.tabController,
-                labelPadding: EdgeInsets.symmetric(
-                  vertical: AppPadding.pH2,
+          bottomNavigationBar: Container(
+            color: Colors.transparent,
+            child: ClipRRect(
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(25.r),
+                topRight: Radius.circular(25.r),
+              ),
+              child: BottomAppBar(
+                shape: const CircularNotchedRectangle(),
+                notchMargin: 10.0,
+                color: AppColors.primary,
+                child: TabBar(
+                  controller: homeCubit.tabController,
+                  labelPadding: EdgeInsets.symmetric(
+                    vertical: AppPadding.pH2,
+                  ),
+                  dividerColor: Colors.transparent,
+                  indicatorColor: Colors.transparent, // Removes the underline
+                  onTap: (index) => homeCubit.updateIndex(index, context),
+                  tabs: homeCubit.items.indexed
+                      .map(
+                        (item) => NavBarItemWidget(
+                          item: item.$2, // item
+                          index: item.$1, // index
+                          currentIndex: state.index,
+                        ),
+                      )
+                      .toList(),
                 ),
-                dividerColor: Colors.transparent,
-                indicatorColor: Colors.transparent, // Removes the underline
-                onTap: (index) => homeCubit.updateIndex(index, context),
-                tabs: homeCubit.items.indexed
-                    .map(
-                      (item) => NavBarItemWidget(
-                        item: item.$2, // item
-                        index: item.$1, // index
-                        currentIndex: state.index,
-                      ),
-                    )
-                    .toList(),
               ),
             ),
           ),

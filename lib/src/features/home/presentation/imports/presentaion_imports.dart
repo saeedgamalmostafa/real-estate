@@ -9,6 +9,7 @@ import 'package:flutter_base/src/config/res/constants_manager.dart';
 import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
 import 'package:flutter_base/src/core/shared/base_state.dart';
 import 'package:flutter_base/src/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:flutter_base/src/features/map/presentation/imports/presentaion_imports.dart';
 import 'package:flutter_base/src/features/more/presentation/imports/presentaion_imports.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

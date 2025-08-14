@@ -4,7 +4,7 @@ class HomeScreen extends StatefulWidget {
   final int index;
   const HomeScreen({
     super.key,
-    this.index = 0,
+    this.index = 2,
   });
 
   @override

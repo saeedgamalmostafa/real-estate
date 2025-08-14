@@ -9,7 +9,9 @@ import 'package:flutter_base/src/core/extensions/padding_extension.dart';
 import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
 import 'package:flutter_base/src/core/navigation/navigator.dart';
 import 'package:flutter_base/src/core/widgets/image_widgets/cached_image.dart';
+import 'package:flutter_base/src/core/widgets/text_fields/default_text_field.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter/material.dart' as mat;
 
 class GeneralScaffold extends StatelessWidget {
   final String? title;

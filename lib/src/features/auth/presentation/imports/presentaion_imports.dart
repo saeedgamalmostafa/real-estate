@@ -36,7 +36,6 @@ import '../../domain/imports/domain_imports.dart';
 part '../cubit/login/login_cubit.dart';
 part '../cubit/login/login_state.dart';
 part '../screens/login_screen.dart';
-part '../widgets/home_body.dart';
 part '../screens/sign_up_screen.dart';
 part '../screens/subscription_screen.dart';
 part '../screens/payment_screen.dart';

@@ -16,9 +16,9 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
       ),
       scrollbarTheme: ScrollbarThemeData(
-        thickness: MaterialStateProperty.all(7),
-        trackColor: MaterialStateProperty.all(AppColors.grey.withAlpha(50)),
-        thumbColor: MaterialStateProperty.all(AppColors.primary),
+        thickness: WidgetStateProperty.all(7),
+        trackColor: WidgetStateProperty.all(AppColors.grey.withAlpha(50)),
+        thumbColor: WidgetStateProperty.all(AppColors.primary),
       ),
       scaffoldBackgroundColor: AppColors.scaffoldBackground,
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
