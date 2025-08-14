@@ -202,10 +202,6 @@ class $AssetsSvgGen {
   /// File path: assets/svg/map.svg
   SvgGenImage get map => const SvgGenImage('assets/svg/map.svg');
 
-  /// File path: assets/svg/perosn_white.svg
-  SvgGenImage get perosnWhite =>
-      const SvgGenImage('assets/svg/perosn_white.svg');
-
   /// File path: assets/svg/real_state.svg
   SvgGenImage get realState => const SvgGenImage('assets/svg/real_state.svg');
 
@@ -246,7 +242,6 @@ class $AssetsSvgGen {
         house,
         lang,
         map,
-        perosnWhite,
         realState,
         realState2,
         rectangle,
