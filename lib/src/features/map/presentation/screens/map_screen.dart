@@ -369,7 +369,7 @@ class _FilterChipsBarState extends State<FilterChipsBar> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 40.h,
+      height: 34.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: filters.length,
@@ -388,7 +388,7 @@ class _FilterChipsBarState extends State<FilterChipsBar> {
               decoration: BoxDecoration(
                 color: isSelected ? AppColors.primary : Colors.white,
                 border: Border.all(color: AppColors.primary),
-                borderRadius: BorderRadius.circular(20.r),
+                borderRadius: BorderRadius.circular(10.r),
               ),
               child: Center(
                 child: Text(

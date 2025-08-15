@@ -30,10 +30,11 @@ class HomeCubit extends Cubit<HomeState> {
           activeIcon: AppAssets.svg.realState2.svg(
             width: AppSize.sH20,
             height: AppSize.sH20,
+            // ignore: deprecated_member_use_from_same_package
             color: state.index == 0 ? AppColors.secondary : AppColors.white,
           ),
           title: LocaleKeys.realEstate,
-          page: Container(),
+          page: const RealEstateScreen(),
         ),
         NavBarItemModel(
           activeIcon: AppAssets.svg.add.svg(
