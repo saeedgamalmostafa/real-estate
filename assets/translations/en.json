@@ -114,5 +114,6 @@
   "first_admin": "First Admin",
   "second_admin": "Second Admin",
   "third_admin": "Third Admin",
-  "save": "Save"
+  "save": "Save",
+  "message": "Message"
 }

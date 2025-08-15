@@ -193,7 +193,7 @@ class MoreItemsList extends StatelessWidget {
         icon: AppAssets.svg.about.svg(),
       ),
       MoreItem(
-        onTap: () {},
+        onTap: () => Go.to(const ContactUsScreen()),
         title: LocaleKeys.contactUs,
         icon: AppAssets.icons.phone.svg(),
       ),
@@ -242,7 +242,9 @@ class MoreActions extends StatelessWidget {
                       style: const TextStyle(color: AppColors.white).medium),
                 ],
               ),
-              onTap: () {}),
+              onTap: () {
+                Go.offAll(const LoginScreen());
+              }),
         ),
         Visibility(
           visible: !UserCubit.instance.isUserLoggedIn,
@@ -256,7 +258,9 @@ class MoreActions extends StatelessWidget {
                       style: const TextStyle(color: AppColors.white).medium),
                 ],
               ),
-              onTap: () {}),
+              onTap: () {
+                Go.offAll(const LoginScreen());
+              }),
         )
       ],
     );

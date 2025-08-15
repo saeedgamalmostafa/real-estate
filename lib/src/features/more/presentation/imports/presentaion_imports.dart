@@ -33,3 +33,4 @@ part '../widgets/more_body.dart';
 part '../screens/profile_screen.dart';
 part '../screens/added_admin_screen.dart';
 part '../screens/terms_screen.dart';
+part '../screens/contact_us_screen.dart';

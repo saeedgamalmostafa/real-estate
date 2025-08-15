@@ -346,4 +346,7 @@ abstract class LocaleKeys {
   static const String _save = 'save';
   static String get save => _save.tr();
 
+  static const String _message = 'message';
+  static String get message => _message.tr();
+
 }

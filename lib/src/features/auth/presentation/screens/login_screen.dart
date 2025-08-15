@@ -6,7 +6,7 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.locale;
-    return LoginBodyWidget();
+    return const LoginBodyWidget();
   }
 }
 
@@ -17,6 +17,8 @@ class LoginBodyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.locale;
+
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: AppColors.appBarBackground,
@@ -27,9 +29,9 @@ class LoginBodyWidget extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  LangWidget(),
+                  const LangWidget(),
                   SizedBox(height: 40.h),
-                  LoginForm(),
+                  const LoginForm(),
                 ],
               ),
             ),
@@ -109,6 +111,7 @@ class LoginForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.locale;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 24),
       decoration: BoxDecoration(
@@ -151,7 +154,7 @@ class LoginForm extends StatelessWidget {
               prefixIcon: AppAssets.icons.perosnGreen.image(scale: 4),
             ),
           ),
-          Actions(),
+          const Actions(),
         ],
       ),
     );
@@ -165,6 +168,8 @@ class Actions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.locale;
+
     return Column(
       children: [
         Row(
@@ -177,9 +182,7 @@ class Actions extends StatelessWidget {
                     lineColor: Colors.grey,
                     textColor: Colors.grey)
                 .onClick(() {
-              Go.to(const SubscriptionScreen(
-                comingFrom: ComingFrom.signUp,
-              ));
+              Go.to(const SignUpScreen());
             }),
           ],
         ),
@@ -204,6 +207,8 @@ class CheckCodeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.locale;
+
     return Column(
       spacing: 16.sp,
       crossAxisAlignment: CrossAxisAlignment.center,
