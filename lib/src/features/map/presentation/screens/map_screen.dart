@@ -1,26 +1,7 @@
 part of '../imports/presentaion_imports.dart';
 
-class MapScreen extends StatefulWidget {
+class MapScreen extends StatelessWidget {
   const MapScreen({super.key});
-
-  @override
-  State<MapScreen> createState() => _MapScreenState();
-}
-
-class _MapScreenState extends State<MapScreen> {
-  GoogleMapController? _controller;
-
-  static const _initialCamera = CameraPosition(
-    target: LatLng(21.543333, 39.172779), // Jeddah-ish
-    zoom: 8,
-  );
-
-  @override
-  void initState() {
-    super.initState();
-
-    // Kick off loading once
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,19 +12,22 @@ class _MapScreenState extends State<MapScreen> {
         appBar: const MapAppBar(),
         body: BlocBuilder<MapCubit, MapState>(
           builder: (context, state) {
+            final cubit = context.read<MapCubit>();
             return Stack(
               children: [
                 GoogleMap(
-                  initialCameraPosition: _initialCamera,
+                  initialCameraPosition: cubit.initialCamera,
                   myLocationEnabled: false,
                   myLocationButtonEnabled: false,
                   zoomControlsEnabled: false,
-                  onMapCreated: (c) => _controller = c,
+                  onMapCreated: (c) => cubit.controller = c,
                   markers: state.markers,
                 ),
-                const LeftDock(
-                    // Hook actions here if needed
-                    ),
+                LeftDock(
+                  onCalculator: () {
+                    LauncherHelper.openWebCalculator(context);
+                  },
+                ),
               ],
             );
           },
@@ -54,66 +38,124 @@ class _MapScreenState extends State<MapScreen> {
 }
 
 /// Generate a custom speech-bubble price marker as bytes for BitmapDescriptor.
+
 Future<Uint8List> buildPriceMarkerBitmap({
   required int price,
-  required Color color,
-  required IconData icon,
-  String pricePrefix = '',
-  bool rtl = false,
+  required Color color, // fill (green)
+  required IconData icon, // e.g. Icons.weekend_rounded
+  Color borderColor = const Color(0xFF2C3E99), // dark blue stroke
+  String pricePrefix = '﷼',
 }) async {
-  const double padding = 16;
-  const double textSize = 40; // bigger text
-  const double iconSize = 40; // bigger icon
-  const double radius = 12;
+  // ---- Layout constants (tweak if you want it bigger/smaller) ----
+  const double fontSize = 38;
+  const double iconSize = 40;
+  const double padX = 24;
+  const double padY = 14;
+  const double gap = 16;
+  const double radius = 18;
+  const double tailWidth = 26;
+  const double tailHeight = 22;
+  const double strokeWidth = 3;
 
+  // Price text
   final textPainter = TextPainter(
-    textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
     text: TextSpan(
       text: '$pricePrefix $price',
-      style: TextStyle(
-        fontSize: textSize,
-        fontWeight: FontWeight.bold,
+      style: const TextStyle(
+        fontSize: fontSize,
+        fontWeight: FontWeight.w700,
         color: Colors.white,
       ),
     ),
+    textDirection: TextDirection.ltr,
+    maxLines: 1,
   )..layout();
 
-  final double width = textPainter.width + iconSize + (padding * 2);
-  final double height = textPainter.height + (padding * 1.5);
+  // Size of the bubble (without tail)
+  final double contentWidth = textPainter.width + gap + iconSize;
+  final double bubbleWidth = contentWidth + padX * 2;
+  final double bubbleHeight = textPainter.height + padY * 2;
+
+  // Canvas size (include tail)
+  final double w = bubbleWidth + strokeWidth; // a bit of room for the stroke
+  final double h = bubbleHeight + tailHeight + strokeWidth;
 
   final recorder = ui.PictureRecorder();
-  final canvas = Canvas(recorder);
+  final canvas = Canvas(recorder, Rect.fromLTWH(0, 0, w, h));
 
-  // Draw bubble background
-  final paint = Paint()..color = color;
-  final rRect = RRect.fromRectAndRadius(
-    Rect.fromLTWH(0, 0, width, height),
-    Radius.circular(radius),
+  // Bubble rect (leave half stroke inside)
+  final Rect bubbleRect = Rect.fromLTWH(
+    strokeWidth / 2,
+    strokeWidth / 2,
+    bubbleWidth,
+    bubbleHeight,
   );
-  canvas.drawRRect(rRect, paint);
 
-  // Draw price text
-  textPainter.paint(canvas, Offset(padding, (height - textPainter.height) / 2));
+  // Path = rounded bubble + tail
+  final path = Path()
+    ..addRRect(
+        RRect.fromRectAndRadius(bubbleRect, const Radius.circular(radius)));
 
-  // Draw icon
+  // Tail centered a bit to the left (like screenshot)
+  final double tailCenterX =
+      bubbleRect.left + 70; // move this if you want the tail elsewhere
+  path
+    ..moveTo(tailCenterX - tailWidth / 2, bubbleRect.bottom)
+    ..lineTo(tailCenterX, bubbleRect.bottom + tailHeight)
+    ..lineTo(tailCenterX + tailWidth / 2, bubbleRect.bottom)
+    ..close();
+
+  // Fill
+  final fill = Paint()
+    ..isAntiAlias = true
+    ..color = color;
+  canvas.drawPath(path, fill);
+
+  // Stroke/outline
+  final stroke = Paint()
+    ..isAntiAlias = true
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = strokeWidth
+    ..color = borderColor
+    ..strokeJoin = StrokeJoin.round;
+  canvas.drawPath(path, stroke);
+
+  // ---- Content: price (left) + icon (right) ----
+  final double contentStartX = bubbleRect.left + padX;
+  final double centerY = bubbleRect.top + bubbleHeight / 2;
+
+  // Price
+  final priceOffset = Offset(
+    contentStartX,
+    centerY - textPainter.height / 2,
+  );
+  textPainter.paint(canvas, priceOffset);
+
+  // Icon
   final iconPainter = TextPainter(
-    textDirection: TextDirection.ltr,
     text: TextSpan(
       text: String.fromCharCode(icon.codePoint),
       style: TextStyle(
         fontSize: iconSize,
         fontFamily: icon.fontFamily,
+        package: icon.fontPackage,
         color: Colors.white,
       ),
     ),
+    textDirection: TextDirection.ltr,
   )..layout();
-  iconPainter.paint(
-      canvas, Offset(width - iconSize - padding / 2, (height - iconSize) / 2));
 
+  final iconOffset = Offset(
+    contentStartX + textPainter.width + gap,
+    centerY - iconPainter.height / 2,
+  );
+  iconPainter.paint(canvas, iconOffset);
+
+  // Finish
   final picture = recorder.endRecording();
-  final img = await picture.toImage(width.toInt(), height.toInt());
-  final byteData = await img.toByteData(format: ui.ImageByteFormat.png);
-  return byteData!.buffer.asUint8List();
+  final image = await picture.toImage(w.ceil(), h.ceil());
+  final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+  return bytes!.buffer.asUint8List();
 }
 
 class LeftDock extends StatelessWidget {
@@ -133,11 +175,11 @@ class LeftDock extends StatelessWidget {
     return Align(
       alignment: Alignment.centerLeft,
       child: Container(
-        margin: const EdgeInsets.only(left: 8, top: 24, bottom: 24),
-        width: 46,
+        margin: const EdgeInsets.only(left: 0, top: 0, bottom: 24),
+        width: 46.w,
         decoration: BoxDecoration(
-          color: const Color(0xFF193A7A),
-          borderRadius: BorderRadius.circular(12),
+          color: AppColors.primary,
+          borderRadius: BorderRadius.circular(12.r),
           boxShadow: const [
             BoxShadow(
               color: Colors.black26,
@@ -150,11 +192,11 @@ class LeftDock extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const SizedBox(height: 12),
-            _dockBtn(Icons.add, onAdd),
+            _dockBtn(AppAssets.svg.add.svg(), onAdd),
             const SizedBox(height: 12),
-            _dockBtn(Icons.notifications, onBell),
+            _dockBtn(AppAssets.icons.notfy.image(), onBell),
             const SizedBox(height: 12),
-            _dockBtn(Icons.calculate, onCalculator),
+            _dockBtn(AppAssets.svg.calc.svg(), onCalculator),
             const SizedBox(height: 12),
           ],
         ),
@@ -162,18 +204,14 @@ class LeftDock extends StatelessWidget {
     );
   }
 
-  Widget _dockBtn(IconData icon, VoidCallback? onTap) {
+  Widget _dockBtn(Widget icon, VoidCallback? onTap) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(10),
-      child: Container(
-        height: 36,
-        width: 36,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Icon(icon, color: const Color(0xFF193A7A), size: 20),
+      child: SizedBox(
+        height: 30.h,
+        width: 36.w,
+        child: icon,
       ),
     );
   }

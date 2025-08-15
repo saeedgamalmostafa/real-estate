@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_base/src/core/extensions/context_extension.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../config/language/locale_keys.g.dart';
@@ -48,6 +49,21 @@ class LauncherHelper {
       } else {
         throw 'Could not launch $url';
       }
+    }
+  }
+
+  static Future<void> openWebCalculator(BuildContext context) async {
+    final Uri url = Uri.parse(
+      context.isArabic
+          ? 'https://www.google.com/search?q=%D8%A2%D9%84%D8%A9+%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9'
+          : 'https://www.google.com/search?q=calculator',
+    );
+
+    // Try opening in the system browser
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      // Fallback to a pure web calculator
+      final fallback = Uri.parse('https://www.desmos.com/scientific');
+      await launchUrl(fallback, mode: LaunchMode.externalApplication);
     }
   }
 

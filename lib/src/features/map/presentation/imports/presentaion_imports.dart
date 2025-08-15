@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:android_intent_plus/android_intent.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_base/src/config/language/locale_keys.g.dart';
@@ -9,6 +10,7 @@ import 'package:flutter_base/src/config/res/color_manager.dart';
 import 'package:flutter_base/src/core/extensions/sized_box_helper.dart';
 
 import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
+import 'package:flutter_base/src/core/helpers/lancher_helper.dart';
 import 'package:flutter_base/src/core/shared/base_state.dart';
 import 'package:flutter_base/src/core/widgets/image_widgets/cached_image.dart';
 import 'package:flutter_base/src/core/widgets/text_fields/default_text_field.dart';

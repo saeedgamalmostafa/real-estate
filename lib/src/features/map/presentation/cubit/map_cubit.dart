@@ -5,6 +5,13 @@ class MapCubit extends Cubit<MapState> {
     load();
   }
 
+  GoogleMapController? controller;
+
+  final initialCamera = const CameraPosition(
+    target: LatLng(21.543333, 39.172779), // Jeddah-ish
+    zoom: 8,
+  );
+
   Future<void> load() async {
     emit(state.copyWith(status: BaseStatus.loading));
 
@@ -51,15 +58,14 @@ class MapCubit extends Cubit<MapState> {
           price: item.price,
           color: item.color,
           icon: item.icon,
-          // use Arabic currency shape & RTL text if you want:
           pricePrefix: '﷼', // SAR sign (or 'ر.س')
-          rtl: true,
         );
 
         markers.add(
           Marker(
             markerId: MarkerId(item.id),
             position: LatLng(item.lat, item.lng),
+            // ignore: deprecated_member_use
             icon: BitmapDescriptor.fromBytes(bmp),
             anchor: const Offset(0.5, 1.0), // tip of bubble points to LatLng
             onTap: () {

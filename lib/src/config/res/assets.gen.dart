@@ -196,6 +196,9 @@ class $AssetsSvgGen {
   /// File path: assets/svg/arrow_back.svg
   SvgGenImage get arrowBack => const SvgGenImage('assets/svg/arrow_back.svg');
 
+  /// File path: assets/svg/calc.svg
+  SvgGenImage get calc => const SvgGenImage('assets/svg/calc.svg');
+
   /// File path: assets/svg/camera.svg
   SvgGenImage get camera => const SvgGenImage('assets/svg/camera.svg');
 
@@ -262,6 +265,7 @@ class $AssetsSvgGen {
         addBold,
         addPerson,
         arrowBack,
+        calc,
         camera,
         cart,
         house,
