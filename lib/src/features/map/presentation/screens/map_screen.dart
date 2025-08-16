@@ -24,6 +24,14 @@ class MapScreen extends StatelessWidget {
                   markers: state.markers,
                 ),
                 LeftDock(
+                  onBell: () {
+                    Go.to(const NotificationScreen());
+                  },
+                  onAdd: () {
+                    context.showSheet(
+                        backgroundColor: AppColors.darkGreen,
+                        child: const AddPropertyBottomSheet());
+                  },
                   onCalculator: () {
                     LauncherHelper.openWebCalculator(context);
                   },

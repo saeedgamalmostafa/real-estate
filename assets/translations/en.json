@@ -144,5 +144,8 @@
   "attach_the_file": "Attach the file",
   "attach": "Attach",
   "attach_the_images": "Attach the images",
-  "attach_files": "Attach Files"
+  "attach_files": "Attach Files",
+  "paste_link": "Paste link",
+  "manual_addition": "Manual addition",
+  "redirected_link": "Redirected link"
 }

@@ -205,6 +205,9 @@ class $AssetsSvgGen {
   /// File path: assets/svg/cart.svg
   SvgGenImage get cart => const SvgGenImage('assets/svg/cart.svg');
 
+  /// File path: assets/svg/copy.svg
+  SvgGenImage get copy => const SvgGenImage('assets/svg/copy.svg');
+
   /// File path: assets/svg/house.svg
   SvgGenImage get house => const SvgGenImage('assets/svg/house.svg');
 
@@ -224,6 +227,9 @@ class $AssetsSvgGen {
   SvgGenImage get perosnWhite =>
       const SvgGenImage('assets/svg/perosn_white.svg');
 
+  /// File path: assets/svg/phone.svg
+  SvgGenImage get phone => const SvgGenImage('assets/svg/phone.svg');
+
   /// File path: assets/svg/real_state.svg
   SvgGenImage get realState => const SvgGenImage('assets/svg/real_state.svg');
 
@@ -235,6 +241,9 @@ class $AssetsSvgGen {
 
   /// File path: assets/svg/rectangle2.svg
   SvgGenImage get rectangle2 => const SvgGenImage('assets/svg/rectangle2.svg');
+
+  /// File path: assets/svg/share.svg
+  SvgGenImage get share => const SvgGenImage('assets/svg/share.svg');
 
   /// File path: assets/svg/terms.svg
   SvgGenImage get terms => const SvgGenImage('assets/svg/terms.svg');
@@ -268,16 +277,19 @@ class $AssetsSvgGen {
         calc,
         camera,
         cart,
+        copy,
         house,
         lang,
         lock,
         lougOut,
         map,
         perosnWhite,
+        phone,
         realState,
         realState2,
         rectangle,
         rectangle2,
+        share,
         terms,
         termsFile,
         uploadImage,

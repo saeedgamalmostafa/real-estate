@@ -33,7 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
     // await ConstantManager.serviceLocator<NotificationService>()
     //     .setupNotifications(); //TODO add notification service
     Future.delayed(const Duration(seconds: 3), () {
-      Go.offAll(const HomeScreen());
+      Go.offAll(const LoginScreen());
     });
   }
 

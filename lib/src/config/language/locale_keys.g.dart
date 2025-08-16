@@ -433,4 +433,13 @@ abstract class LocaleKeys {
   static const String _attachFiles = 'attach_files';
   static String get attachFiles => _attachFiles.tr();
 
+  static const String _pasteLink = 'paste_link';
+  static String get pasteLink => _pasteLink.tr();
+
+  static const String _manualAddition = 'manual_addition';
+  static String get manualAddition => _manualAddition.tr();
+
+  static const String _redirectedLink = 'redirected_link';
+  static String get redirectedLink => _redirectedLink.tr();
+
 }

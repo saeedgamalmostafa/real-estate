@@ -1,4 +1,4 @@
-part of '../imports/presentaion_imports.dart';
+part of '../../imports/presentaion_imports.dart';
 
 class RealEstateState extends Equatable {
   final BaseStatus status;

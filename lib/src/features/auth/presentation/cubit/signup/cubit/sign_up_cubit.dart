@@ -11,6 +11,10 @@ part 'sign_up_state.dart';
 class SignUpCubit extends Cubit<SignUpState> {
   SignUpCubit() : super(const SignUpState());
 
+  void updateCheckTerms(bool val) {
+    emit(state.copyWith(aggredToTerms: val));
+  }
+
   Future<void> pickFiles() async {
     final pickedFiles = await Helpers.getDocuments(); // List<File>
 

@@ -21,6 +21,14 @@ class HomeCubit extends Cubit<HomeState> {
     //       showCustomDialog(context, child: const VisitorLoginDialogWidget());
     //   }
     // }
+    if (index == 1) {
+      context.showSheet(
+          backgroundColor: AppColors.darkGreen,
+          child: const AddPropertyBottomSheet());
+      return;
+    } else if (index == 3) {
+      return;
+    }
     tabController.animateTo(index);
     emit(state.copyWith(index: index));
   }
@@ -43,7 +51,6 @@ class HomeCubit extends Cubit<HomeState> {
             color: state.index == 1 ? AppColors.secondary : AppColors.white,
           ),
           title: LocaleKeys.addProperty,
-          page: Container(),
         ),
         NavBarItemModel(page: const MapScreen()),
         NavBarItemModel(

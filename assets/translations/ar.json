@@ -144,5 +144,8 @@
   "attach_the_file": "ارفاق الملف",
   "attach": "ارفاق",
   "attach_the_images": "ارفاق الصور",
-  "attach_files": "ارفاق الملفات"
+  "attach_files": "ارفاق الملفات",
+  "paste_link": "لصق الرابط",
+  "manual_addition": "الاضافة اليدويه ",
+  "redirected_link": "الرابط المحول"
 }

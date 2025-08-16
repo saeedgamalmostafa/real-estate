@@ -99,8 +99,10 @@ class TermsWidget extends StatelessWidget {
                 child: CupertinoCheckbox(
                   activeColor: AppColors.primary,
                   side: BorderSide(color: AppColors.primary, width: 0.5.w),
-                  value: true,
-                  onChanged: (val) {},
+                  value: context.watch<SignUpCubit>().state.aggredToTerms,
+                  onChanged: (val) {
+                    context.read<SignUpCubit>().updateCheckTerms(val ?? false);
+                  },
                 ),
               ),
               Expanded(

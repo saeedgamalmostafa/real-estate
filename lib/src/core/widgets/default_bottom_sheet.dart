@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 Future showDefaultBottomSheet({BuildContext? context, required Widget child}) {
   return showModalBottomSheet(
       isScrollControlled: true,
+      showDragHandle: false,
       context: context ?? Go.context,
       builder: (context) => DefaultSheetBody(
             child: child,
