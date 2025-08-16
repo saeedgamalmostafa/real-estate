@@ -358,4 +358,79 @@ abstract class LocaleKeys {
   static const String _watchImages = 'watch_images';
   static String get watchImages => _watchImages.tr();
 
+  static const String _propertyName = 'property_name';
+  static String get propertyName => _propertyName.tr();
+
+  static const String _district = 'district';
+  static String get district => _district.tr();
+
+  static const String _propertyType = 'property_type';
+  static String get propertyType => _propertyType.tr();
+
+  static const String _area = 'area';
+  static String get area => _area.tr();
+
+  static const String _squareMeter = 'square_meter';
+  static String get squareMeter => _squareMeter.tr();
+
+  static const String _propertyFacing = 'property_facing';
+  static String get propertyFacing => _propertyFacing.tr();
+
+  static const String _entryStatus = 'entry_status';
+  static String get entryStatus => _entryStatus.tr();
+
+  static const String _numberOfStreets = 'number_of_streets';
+  static String get numberOfStreets => _numberOfStreets.tr();
+
+  static const String _streetWidth = 'street_width';
+  static String get streetWidth => _streetWidth.tr();
+
+  static const String _annualIncome = 'annual_income';
+  static String get annualIncome => _annualIncome.tr();
+
+  static const String _propertyPrice = 'property_price';
+  static String get propertyPrice => _propertyPrice.tr();
+
+  static const String _description = 'description';
+  static String get description => _description.tr();
+
+  static const String _propertyImages = 'property_images';
+  static String get propertyImages => _propertyImages.tr();
+
+  static const String _attachImages = 'attach_images';
+  static String get attachImages => _attachImages.tr();
+
+  static const String _approvedPlan = 'approved_plan';
+  static String get approvedPlan => _approvedPlan.tr();
+
+  static const String _propertyMap = 'property_map';
+  static String get propertyMap => _propertyMap.tr();
+
+  static const String _aerialPhoto = 'aerial_photo';
+  static String get aerialPhoto => _aerialPhoto.tr();
+
+  static const String _otherAttachments = 'other_attachments';
+  static String get otherAttachments => _otherAttachments.tr();
+
+  static const String _ownershipType = 'ownership_type';
+  static String get ownershipType => _ownershipType.tr();
+
+  static const String _propertyInformation = 'property_information';
+  static String get propertyInformation => _propertyInformation.tr();
+
+  static const String _attachments = 'attachments';
+  static String get attachments => _attachments.tr();
+
+  static const String _attachTheFile = 'attach_the_file';
+  static String get attachTheFile => _attachTheFile.tr();
+
+  static const String _attach = 'attach';
+  static String get attach => _attach.tr();
+
+  static const String _attachTheImages = 'attach_the_images';
+  static String get attachTheImages => _attachTheImages.tr();
+
+  static const String _attachFiles = 'attach_files';
+  static String get attachFiles => _attachFiles.tr();
+
 }

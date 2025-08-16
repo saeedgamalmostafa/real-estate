@@ -25,7 +25,8 @@ class SignUpCubit extends Cubit<SignUpState> {
     if (newFiles.isNotEmpty) {
       emit(state.copyWith(files: [...state.files, ...newFiles]));
     } else {
-      MessageUtils.showSnackBar('This file was already selected.');
+      AppSnackBar.show('This file was already selected.',
+          kind: SnackKind.error);
     }
   }
 
@@ -35,4 +36,3 @@ class SignUpCubit extends Cubit<SignUpState> {
     emit(state.copyWith(files: updatedList));
   }
 }
-

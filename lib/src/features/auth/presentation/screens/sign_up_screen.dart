@@ -39,11 +39,12 @@ class SignUpBodyWidget extends StatelessWidget {
               ),
               const SignUpForm(),
               PickFilesWidget<SignUpCubit, SignUpState>(
+                margin: EdgeInsets.symmetric(horizontal: 18.sp),
                 title: LocaleKeys.files,
-                buttonTitle: 'Add files',
-                selector: (state) => state.files,
+                buttonTitle: LocaleKeys.attachFiles,
+                multiFileSelector: (state) => state.files,
                 onTap: () => context.read<SignUpCubit>().pickFiles(),
-                onRemove: (file) =>
+                onRemoveFile: (file) =>
                     context.read<SignUpCubit>().removeFile(file),
               ),
               const TermsWidget(),
@@ -110,125 +111,6 @@ class TermsWidget extends StatelessWidget {
               ),
             ],
           ).padding(EdgeInsets.symmetric(horizontal: 16.sp))
-        ],
-      ),
-    );
-  }
-}
-
-class PickFilesWidget<T extends Cubit<U>, U> extends StatelessWidget {
-  final String title;
-  final String buttonTitle;
-  final List<File> Function(U state) selector;
-  final VoidCallback onTap;
-  final void Function(File file)? onRemove;
-
-  const PickFilesWidget({
-    super.key,
-    required this.title,
-    required this.buttonTitle,
-    required this.onTap,
-    required this.selector,
-    this.onRemove,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<T, U>(
-      builder: (context, state) {
-        final files = selector(state);
-
-        return Container(
-          margin: EdgeInsets.symmetric(horizontal: 20.w),
-          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(8.r),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle().setPrimaryColor.medium,
-                  ),
-                  const Spacer(),
-                  Container(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
-                    decoration: BoxDecoration(
-                      color: const Color.fromARGB(255, 231, 229, 229),
-                      borderRadius: BorderRadius.circular(6.r),
-                      border: Border.all(
-                        width: 1,
-                        color: Colors.grey[400]!,
-                      ),
-                    ),
-                    child: Text(buttonTitle,
-                            style: const TextStyle().setBlackColor.medium)
-                        .onClick(onTap),
-                  ),
-                ],
-              ),
-              if (files.isNotEmpty) ...[
-                const Divider(height: 16),
-                SizedBox(
-                  height: 50.h,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: files.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 12),
-                    itemBuilder: (context, index) {
-                      final file = files[index];
-                      return FilesWidget(file: file, onRemove: onRemove);
-                    },
-                  ),
-                ),
-              ],
-            ],
-          ),
-        );
-      },
-    );
-  }
-}
-
-class FilesWidget extends StatelessWidget {
-  const FilesWidget({
-    super.key,
-    required this.file,
-    required this.onRemove,
-  });
-
-  final File file;
-  final void Function(File file)? onRemove;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade200,
-        borderRadius: BorderRadius.circular(6.r),
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.insert_drive_file, color: AppColors.primary),
-          const SizedBox(width: 6),
-          Text(
-            file.path.split('/').last,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 12.sp),
-          ),
-          if (onRemove != null)
-            IconButton(
-              icon: const Icon(Icons.close, size: 18, color: Colors.red),
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(),
-              onPressed: () => onRemove!(file),
-            ),
         ],
       ),
     );

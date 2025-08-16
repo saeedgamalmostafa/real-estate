@@ -100,7 +100,7 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
                 children: [
                   TextSpan(
                     text: widget.label,
-                    style: const TextStyle().medium.s12.setBlackColor,
+                    style: const TextStyle(color: AppColors.primary).bold.s12,
                   ),
                 ],
               ),
@@ -169,7 +169,7 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
                 borderRadius: BorderRadius.circular(AppCircular.r10),
                 borderSide: widget.hasBorderColor == true
                     ? BorderSide(
-                        color: widget.borderColor ?? AppColors.darkGreen,
+                        color: widget.borderColor ?? Colors.grey.shade300,
                       )
                     : BorderSide.none,
               ),

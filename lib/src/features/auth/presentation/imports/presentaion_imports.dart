@@ -22,6 +22,7 @@ import 'package:flutter_base/src/core/widgets/bottom_waves.dart';
 import 'package:flutter_base/src/core/widgets/buttons/loading_button.dart';
 import 'package:flutter_base/src/core/widgets/custom_dialog.dart';
 import 'package:flutter_base/src/core/widgets/image_widgets/cached_image.dart';
+import 'package:flutter_base/src/core/widgets/pick_files_widget.dart';
 import 'package:flutter_base/src/core/widgets/text_fields/default_text_field.dart';
 import 'package:flutter_base/src/features/auth/presentation/cubit/signup/cubit/sign_up_cubit.dart';
 import 'package:flutter_base/src/features/home/presentation/imports/presentaion_imports.dart';

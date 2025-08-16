@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:android_intent_plus/android_intent.dart';
@@ -13,12 +14,17 @@ import 'package:flutter_base/src/core/extensions/sized_box_helper.dart';
 
 import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
 import 'package:flutter_base/src/core/extensions/widget_extension.dart';
+import 'package:flutter_base/src/core/helpers/helpers.dart';
 import 'package:flutter_base/src/core/helpers/lancher_helper.dart';
+import 'package:flutter_base/src/core/helpers/validators.dart';
 import 'package:flutter_base/src/core/navigation/navigator.dart';
 import 'package:flutter_base/src/core/shared/base_state.dart';
 import 'package:flutter_base/src/core/widgets/buttons/loading_button.dart';
+import 'package:flutter_base/src/core/widgets/drop_down_button.dart';
 import 'package:flutter_base/src/core/widgets/image_widgets/cached_image.dart';
+import 'package:flutter_base/src/core/widgets/pick_files_widget.dart';
 import 'package:flutter_base/src/core/widgets/text_fields/default_text_field.dart';
+import 'package:flutter_base/src/features/auth/presentation/imports/presentaion_imports.dart';
 import 'package:flutter_base/src/features/map/presentation/imports/presentaion_imports.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -29,6 +35,11 @@ import 'package:flutter/material.dart' as mat;
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
 import '../../domain/imports/domain_imports.dart';
+import 'package:bloc/bloc.dart';
+import 'package:equatable/equatable.dart';
+import 'package:flutter_base/src/core/helpers/helpers.dart';
+import 'package:flutter_base/src/core/widgets/custom_messages.dart';
+import 'package:path/path.dart' as p;
 
 part '../cubit/real_esate_cubit.dart';
 part '../cubit/real_esate_state.dart';
@@ -36,3 +47,4 @@ part '../widgets/real_esate_body.dart';
 part '../screens/real_esate_screen.dart';
 part '../screens/real_esate_details_screen.dart';
 part '../screens/share_images_screen.dart';
+part '../widgets/real_esate_details_body.dart';

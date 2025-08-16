@@ -6,6 +6,7 @@ import 'package:flutter_base/src/config/res/color_manager.dart';
 import 'package:flutter_base/src/core/extensions/context_extension.dart';
 import 'package:flutter_base/src/core/extensions/padding_extension.dart';
 import 'package:flutter_base/src/core/extensions/sized_box_helper.dart';
+import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
 import 'package:flutter_base/src/core/widgets/app_text.dart';
 import 'package:flutter_base/src/core/widgets/image_widgets/cached_image.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -66,7 +67,7 @@ class DefaultDropDownField<T> extends StatelessWidget {
                 title: Text(itemAsString(item),
                     style: TextStyle(
                       color: isSelected ? AppColors.primary : AppColors.black,
-                    )),
+                    ).medium),
                 leading: isSelected
                     ? const Icon(
                         Icons.check,
@@ -77,6 +78,15 @@ class DefaultDropDownField<T> extends StatelessWidget {
             },
             searchFieldProps: TextFieldProps(
                 decoration: InputDecoration(
+              enabledBorder: const UnderlineInputBorder(
+                borderSide: BorderSide(color: Colors.grey),
+              ),
+              focusedBorder: const UnderlineInputBorder(
+                borderSide: BorderSide(color: AppColors.primary, width: 2),
+              ),
+              border: const UnderlineInputBorder(
+                borderSide: BorderSide(color: Colors.grey),
+              ),
               hintText: LocaleKeys.search,
               prefixIcon: const Icon(Icons.search),
             )),
@@ -143,9 +153,9 @@ class DefaultDropDownField<T> extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (label != null)
-          AppText(
+          Text(
             label!,
-            fontSize: 14,
+            style: const TextStyle(color: AppColors.primary).bold.s12,
           ),
         5.szH,
         Theme(
@@ -163,24 +173,25 @@ class DefaultDropDownField<T> extends StatelessWidget {
                   padding: EdgeInsets.all(0),
                   alignment: Alignment.centerLeft),
               dropdownDecoratorProps: DropDownDecoratorProps(
-                  baseStyle: const TextStyle(color: Colors.black),
+                  baseStyle: const TextStyle(color: Colors.black).medium,
                   dropdownSearchDecoration: InputDecoration(
                     prefixIcon: prefixIcon,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 10.w, vertical: 14.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 10.w),
                     hintText: hint,
-                    hintStyle: const TextStyle(color: AppColors.border),
+                    hintStyle:
+                        const TextStyle(color: AppColors.hintText, fontSize: 12)
+                            .medium,
                     enabledBorder: OutlineInputBorder(
-                      borderSide: const BorderSide(color: AppColors.border),
-                      borderRadius: borderRadius ?? BorderRadius.circular(24),
+                      borderSide: BorderSide(color: Colors.grey.shade200),
+                      borderRadius: borderRadius ?? BorderRadius.circular(12),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderSide: const BorderSide(color: AppColors.primary),
-                      borderRadius: borderRadius ?? BorderRadius.circular(24),
+                      borderRadius: borderRadius ?? BorderRadius.circular(12),
                     ),
                     border: OutlineInputBorder(
                       borderSide: const BorderSide(color: AppColors.primary),
-                      borderRadius: borderRadius ?? BorderRadius.circular(24),
+                      borderRadius: borderRadius ?? BorderRadius.circular(12),
                     ),
                   )),
               dropdownBuilder: dropdownBuilder,

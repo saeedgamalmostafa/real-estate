@@ -73,10 +73,13 @@ class Helpers {
     return image;
   }
 
-    static Future<File?> getDocument() async {
+  static Future<File?> getDocument() async {
     FilePickerResult? result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['pdf'],
+
+      withData: true, // <= gives bytes even when path is null
+      withReadStream: true, // <= for large files
     );
 
     if (result != null && result.files.single.path != null) {
@@ -93,11 +96,13 @@ class Helpers {
     );
 
     if (result != null) {
-      return result.paths.whereType<String>().map((path) => File(path)).toList();
+      return result.paths
+          .whereType<String>()
+          .map((path) => File(path))
+          .toList();
     }
     return [];
   }
-
 
   static void shareApp(url) {
     CustomLoading.showFullScreenLoading();
