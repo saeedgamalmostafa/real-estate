@@ -115,5 +115,9 @@
   "second_admin": "المسؤول الثاني",
   "third_admin": "المسؤول الثالث",
   "save": "حفظ",
-  "message": "الرساله"
+  "message": "الرساله",
+  "selecet": "تحديد",
+  "cancel": "الغاء",
+  "share": "مشاركه",
+  "watch_images": "شاهد الصور"
 }

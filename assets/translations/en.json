@@ -115,5 +115,9 @@
   "second_admin": "Second Admin",
   "third_admin": "Third Admin",
   "save": "Save",
-  "message": "Message"
+  "message": "Message",
+  "selecet": "Selecet",
+  "cancel": "Cancel",
+  "share": "Share",
+  "watch_images": "Watch images"
 }

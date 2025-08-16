@@ -139,7 +139,9 @@ class PropertyCardWidget extends StatelessWidget {
                       borderRadius: 20.r,
                       height: 35.h,
                       width: 100.w,
-                      onTap: () {},
+                      onTap: () {
+                        Go.to(const RealEsateDetailsScreen());
+                      },
                       title: LocaleKeys.details,
                     ),
                     Expanded(

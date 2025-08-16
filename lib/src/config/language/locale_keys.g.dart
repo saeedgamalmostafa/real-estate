@@ -349,4 +349,13 @@ abstract class LocaleKeys {
   static const String _message = 'message';
   static String get message => _message.tr();
 
+  static const String _selecet = 'selecet';
+  static String get selecet => _selecet.tr();
+
+  static const String _share = 'share';
+  static String get share => _share.tr();
+
+  static const String _watchImages = 'watch_images';
+  static String get watchImages => _watchImages.tr();
+
 }
