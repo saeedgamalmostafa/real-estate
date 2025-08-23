@@ -1,75 +1,75 @@
 class UserModel {
-  final String id;
-  final String fullName;
-  final String phoneNumber;
+  final int status;
+  final int id;
+  final String name;
   final String email;
-  final String city;
-  final int userType;
-  final bool allowNotify;
-  final String? token;
+  final String phoneNumber;
+  final String companyName;
+  final int cityId;
+  final String imgUrl;
+  final List<int> roleIds;
+  final String accessToken;
 
   UserModel({
+    required this.status,
     required this.id,
-    required this.fullName,
-    required this.phoneNumber,
+    required this.name,
     required this.email,
-    required this.city,
-    required this.userType,
-    required this.allowNotify,
-    required this.token,
+    required this.phoneNumber,
+    required this.companyName,
+    required this.cityId,
+    required this.imgUrl,
+    required this.roleIds,
+    required this.accessToken,
   });
 
-  factory UserModel.initial() => UserModel(
-        id: '',
-        fullName: '',
-        phoneNumber: '',
-        email: '',
-        city: '',
-        userType: 0,
-        allowNotify: false,
-        token: '',
-      );
-
-  UserModel copyWith({
-    String? id,
-    String? fullName,
-    String? phoneNumber,
-    String? email,
-    String? city,
-    int? userType,
-    bool? allowNotify,
-    String? token,
-  }) {
+  /// ---- JSON Factory ----
+  factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
-      id: id ?? this.id,
-      fullName: fullName ?? this.fullName,
-      phoneNumber: phoneNumber ?? this.phoneNumber,
-      email: email ?? this.email,
-      city: city ?? this.city,
-      userType: userType ?? this.userType,
-      allowNotify: allowNotify ?? this.allowNotify,
-      token: token ?? this.token,
+      status: json['status'] ?? 0,
+      id: json['id'] ?? 0,
+      name: json['name'] ?? '',
+      email: json['email'] ?? '',
+      phoneNumber: json['phoneNumber'] ?? '',
+      companyName: json['companyName'] ?? '',
+      cityId: json['cityId'] ?? 0,
+      imgUrl: json['imgUrl'] ?? '',
+      roleIds: (json['roleIds'] as List<dynamic>? ?? [])
+          .map((e) => e as int)
+          .toList(),
+      accessToken: json['accessToken'] ?? '',
     );
   }
 
-  factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
-        id: json["id"],
-        fullName: json["fullName"],
-        phoneNumber: json["phoneNumber"],
-        email: json["email"],
-        city: json["city"],
-        userType: json["userType"],
-        allowNotify: json["allowNotify"],
-        token: json["token"],
-      );
+  /// ---- To JSON ----
+  Map<String, dynamic> toJson() {
+    return {
+      'status': status,
+      'id': id,
+      'name': name,
+      'email': email,
+      'phoneNumber': phoneNumber,
+      'companyName': companyName,
+      'cityId': cityId,
+      'imgUrl': imgUrl,
+      'roleIds': roleIds,
+      'accessToken': accessToken,
+    };
+  }
 
-  Map<String, dynamic> toJson() => {
-        "id": id,
-        "fullName": fullName,
-        "phoneNumber": phoneNumber,
-        "email": email,
-        "city": city,
-        "userType": userType,
-        "allowNotify": allowNotify,
-      };
+  /// ---- Empty Safe Model ----
+  factory UserModel.empty() {
+    return UserModel(
+      status: 0,
+      id: 0,
+      name: '',
+      email: '',
+      phoneNumber: '',
+      companyName: '',
+      cityId: 0,
+      imgUrl: '',
+      roleIds: const [],
+      accessToken: '',
+    );
+  }
 }

@@ -18,9 +18,18 @@ class Validators {
     return null;
   }
 
+  static String? validateCode(String? value, {String? message}) {
+    if (value?.trim().isEmpty ?? true) {
+      return message ?? LocaleKeys.fillField.tr();
+    } else if (value!.length < 5) {
+      return message ?? LocaleKeys.enterThe4DigitCodeSentByMail.tr();
+    }
+    return null;
+  }
+
   static String? validateEmail(String? value, {String? message}) {
     if (value?.trim().isEmpty ?? true) {
-      return message ?? LocaleKeys.mailValidation.tr();
+      return message ?? LocaleKeys.fillField.tr();
     } else if (!RegExp(
             r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.["
             r"a-zA-Z]+")

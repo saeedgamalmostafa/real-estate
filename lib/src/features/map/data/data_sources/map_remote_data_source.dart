@@ -13,9 +13,8 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
       method: RequestMethod.get,
       queryParameters: {'search': searchQuery},
     );
-    return await sl<NetworkService>().callApi(networkRequest,
-        mapper: ((json) => (json as List)
-            .map((e) => PlayerModel.fromJson(e as Map<String, dynamic>))
-            .toList()));
+    return await sl<NetworkService>().callApi(
+      networkRequest,
+    );
   }
 }

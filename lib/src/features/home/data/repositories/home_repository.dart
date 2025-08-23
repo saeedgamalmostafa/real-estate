@@ -1,8 +1,8 @@
 part of '../imports/data_imports.dart';
 
 abstract class HomeRepository {
-  Future<Result<BaseModel<List<PlayerEntity>>, Failure>> fetchPlayers(
-      [String? searchQuery]);
+  // Future<Result<BaseModel<List<PlayerEntity>>, Failure>> fetchPlayers(
+  //     [String? searchQuery]);
 }
 
 class HomeRepositoryImpl implements HomeRepository {
@@ -11,11 +11,9 @@ class HomeRepositoryImpl implements HomeRepository {
   HomeRepositoryImpl({
     required this.remoteDataSource,
   });
-  @override
-  Future<Result<BaseModel<List<PlayerEntity>>, Failure>> fetchPlayers(
-      [String? searchQuery]) async {
-    return await remoteDataSource
-        .fetchPlayers(searchQuery)
-        .handleCallbackWithFailure();
-  }
+  // @override
+  // Future<Result<BaseModel<List<PlayerEntity>>, Failure>> fetchPlayers(
+  //     [String? searchQuery]) async {
+  //   return null;
+  // }
 }

@@ -9,9 +9,9 @@ class ConstantManager {
   static const String token = "token";
   static const String projectName = "";
   static const int splashTimer = 4;
-  static const String baseUrl = "";
+  static const String baseUrl = "https://estate.dars360.com/";
   static const String emptyText = "";
-static const String fakeText = """
+  static const String fakeText = """
 مرحبًا بك في تطبيقنا. قبل استخدامك لخدماتنا، يُرجى قراءة الشروط والأحكام التالية بعناية:
 
 1. الموافقة على الشروط  

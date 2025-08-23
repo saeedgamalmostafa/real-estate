@@ -1,8 +1,7 @@
 part of '../imports/data_imports.dart';
 
 abstract class AuthRepository {
-  Future<Result<BaseModel<List<PlayerEntity>>, Failure>> fetchPlayers(
-      [String? searchQuery]);
+  Future<Result<BaseModel<UserModel>, Failure>> login(LoginParams param);
 }
 
 class AuthRepositoryImpl implements AuthRepository {
@@ -11,11 +10,20 @@ class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl({
     required this.remoteDataSource,
   });
+
   @override
-  Future<Result<BaseModel<List<PlayerEntity>>, Failure>> fetchPlayers(
-      [String? searchQuery]) async {
-    return await remoteDataSource
-        .fetchPlayers(searchQuery)
-        .handleCallbackWithFailure();
+  Future<Result<BaseModel<UserModel>, Failure>> login(
+      LoginParams params) async {
+    final res =
+        await remoteDataSource.login(params).handleCallbackWithFailure();
+
+    res.whenSuccess((success) {
+      final data = success.data;
+      if (success.data == null) return;
+
+      UserCubit.instance.setUserLoggedIn(user: data!, token: data.accessToken);
+    });
+
+    return res;
   }
 }

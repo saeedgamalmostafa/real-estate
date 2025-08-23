@@ -16,11 +16,14 @@ import 'package:flutter_base/src/core/extensions/padding_extension.dart';
 import 'package:flutter_base/src/core/extensions/sized_box_helper.dart';
 import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
 import 'package:flutter_base/src/core/extensions/widget_extension.dart';
+import 'package:flutter_base/src/core/helpers/validators.dart';
 import 'package:flutter_base/src/core/navigation/navigator.dart';
 import 'package:flutter_base/src/core/shared/base_state.dart';
+import 'package:flutter_base/src/core/shared/models/user_model.dart';
 import 'package:flutter_base/src/core/widgets/bottom_waves.dart';
 import 'package:flutter_base/src/core/widgets/buttons/loading_button.dart';
 import 'package:flutter_base/src/core/widgets/custom_dialog.dart';
+import 'package:flutter_base/src/core/widgets/custom_messages.dart';
 import 'package:flutter_base/src/core/widgets/image_widgets/cached_image.dart';
 import 'package:flutter_base/src/core/widgets/pick_files_widget.dart';
 import 'package:flutter_base/src/core/widgets/text_fields/default_text_field.dart';
@@ -28,6 +31,7 @@ import 'package:flutter_base/src/features/auth/presentation/cubit/signup/cubit/s
 import 'package:flutter_base/src/features/home/presentation/imports/presentaion_imports.dart';
 import 'package:flutter_base/src/features/more/presentation/imports/presentaion_imports.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 

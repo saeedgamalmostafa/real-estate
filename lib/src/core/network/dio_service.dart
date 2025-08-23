@@ -32,7 +32,7 @@ class DioService implements NetworkService {
       )
       ..options.responseType = ResponseType.json;
 
-    if (BackendConfiguation.type.isPhp) {
+    if (BackendConfiguation.type.isAsp) {
       _dio.interceptors.add(ConfigurationInterceptor());
     }
     if (kDebugMode) {
@@ -51,7 +51,7 @@ class DioService implements NetworkService {
   }
 
   @override
-  Future<BaseModel<Model>> callApi<Model>(NetworkRequest networkRequest,
+  Future<Model> callApi<Model>(NetworkRequest networkRequest,
       {Model Function(dynamic json)? mapper}) async {
     try {
       await networkRequest.prepareRequestData();
@@ -72,9 +72,9 @@ class DioService implements NetworkService {
               method: networkRequest.asString(),
               headers: networkRequest.headers));
       if (mapper != null) {
-        return BaseModel.fromJson(response.data, jsonToModel: mapper);
+        return mapper(response.data);
       } else {
-        return BaseModel.fromJson(response.data);
+        return response.data;
       }
     } on DioException catch (e) {
       return _handleError(e);
@@ -91,25 +91,27 @@ class DioService implements NetworkService {
         switch (error.response!.statusCode) {
           case HttpStatus.badRequest:
             throw BadRequestException(
-              error.response?.data['message'] ?? LocaleKeys.badRequest,
+              error.response?.data['responseMessage'] ?? LocaleKeys.badRequest,
             );
           case HttpStatus.unauthorized:
             throw UnauthorizedException(
-              error.response?.data['message'] ?? LocaleKeys.unauthorized,
+              error.response?.data['responseMessage'] ??
+                  LocaleKeys.unauthorized,
             );
           case HttpStatus.locked:
             throw BlockedException(
-              error.response?.data['message'] ?? LocaleKeys.unauthorized,
+              error.response?.data['responseMessage'] ??
+                  LocaleKeys.unauthorized,
             );
           case HttpStatus.notFound:
             throw NotFoundException(LocaleKeys.notFound);
           case HttpStatus.conflict:
             throw ConflictException(
-              error.response?.data['message'] ?? LocaleKeys.serverError,
+              error.response?.data['responseMessage'] ?? LocaleKeys.serverError,
             );
           case HttpStatus.internalServerError:
             throw InternalServerErrorException(
-              error.response?.data['message'] ?? LocaleKeys.serverError,
+              error.response?.data['responseMessage'] ?? LocaleKeys.serverError,
             );
           default:
             throw ServerException(LocaleKeys.serverError);
@@ -118,11 +120,11 @@ class DioService implements NetworkService {
         throw ServerException(LocaleKeys.intenetWeakness);
       case DioExceptionType.unknown:
         throw ServerException(
-          error.response?.data['message'] ?? LocaleKeys.exceptionError,
+          error.response?.data['responseMessage'] ?? LocaleKeys.exceptionError,
         );
       default:
         throw ServerException(
-          error.response?.data['message'] ?? LocaleKeys.exceptionError,
+          error.response?.data['responseMessage'] ?? LocaleKeys.exceptionError,
         );
     }
   }

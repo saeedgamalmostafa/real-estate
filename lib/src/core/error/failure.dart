@@ -1,16 +1,16 @@
 import 'package:equatable/equatable.dart';
 
 class Failure extends Equatable {
-  final String message;
+  final String responseMessage;
 
-  const Failure(this.message);
+  const Failure(this.responseMessage);
   @override
-  List<Object> get props => [message];
+  List<Object> get props => [responseMessage];
 }
 
 class ServerFailure extends Failure {
-  const ServerFailure(super.message);
+  const ServerFailure(super.responseMessage);
 
   @override
-  List<Object> get props => [message];
+  List<Object> get props => [responseMessage];
 }

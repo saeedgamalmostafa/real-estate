@@ -12,7 +12,7 @@ class AppSnackBar {
     String message, {
     BuildContext? context,
     SnackKind kind = SnackKind.info,
-    SnackPosition position = SnackPosition.bottom,
+    SnackPosition position = SnackPosition.top,
     String? actionLabel,
     VoidCallback? onAction,
     Duration? duration,
@@ -74,8 +74,16 @@ class AppSnackBar {
           : null,
       duration: duration ??
           Duration(milliseconds: message.length <= 40 ? 3000 : 5000),
+
       behavior: SnackBarBehavior.floating,
-      margin: margin,
+
+      /// 👇 Make sure it stays at the top
+      margin: EdgeInsets.fromLTRB(
+        16,
+        MediaQuery.of(ctx).padding.top + 16, // below status bar
+        16,
+        MediaQuery.of(ctx).size.height - (MediaQuery.of(ctx).padding.top + 90),
+      ),
       elevation: 2,
       dismissDirection: DismissDirection.horizontal,
       backgroundColor: bg,

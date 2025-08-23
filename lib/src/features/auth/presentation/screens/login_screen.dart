@@ -6,7 +6,10 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.locale;
-    return const LoginBodyWidget();
+    return BlocProvider(
+      create: (context) => sl<LoginCubit>(),
+      child: const LoginBodyWidget(),
+    );
   }
 }
 
@@ -18,7 +21,6 @@ class LoginBodyWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.locale;
-
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: AppColors.appBarBackground,
@@ -149,9 +151,14 @@ class LoginForm extends StatelessWidget {
           const SizedBox(height: 16),
           Padding(
             padding: EdgeInsets.all(12.sp),
-            child: DefaultTextField(
-              title: LocaleKeys.enterYourEmailOrMobileNumber,
-              prefixIcon: AppAssets.icons.perosnGreen.image(scale: 4),
+            child: Form(
+              key: context.read<LoginCubit>().formKey,
+              child: DefaultTextField(
+                controller: context.read<LoginCubit>().emailOrPhoneController,
+                title: LocaleKeys.enterYourEmailOrMobileNumber,
+                prefixIcon: AppAssets.icons.perosnGreen.image(scale: 4),
+                validator: (val) => Validators.validateEmail(val),
+              ),
             ),
           ),
           const Actions(),
@@ -188,27 +195,44 @@ class Actions extends StatelessWidget {
         ),
         LoadingButton(
             title: LocaleKeys.log,
-            onTap: () {
+            onTap: () async {
+              if (!context.read<LoginCubit>().formKey.currentState!.validate())
+                return;
+
               showCustomDialog(context,
                   color: const Color(0xFFE2E5EF),
                   padding: EdgeInsets.zero,
                   borderRadius: BorderRadius.circular(12.r),
-                  child: const CheckCodeWidget());
+                  child: BlocProvider.value(
+                    value: context.read<LoginCubit>(),
+                    child: const CheckCodeWidget(),
+                  ));
             })
       ],
     ).padding(EdgeInsets.all(12.sp));
   }
 }
 
-class CheckCodeWidget extends StatelessWidget {
-  const CheckCodeWidget({
-    super.key,
-  });
+class CheckCodeWidget extends StatefulWidget {
+  const CheckCodeWidget({super.key});
+
+  @override
+  State<CheckCodeWidget> createState() => _CheckCodeWidgetState();
+}
+
+class _CheckCodeWidgetState extends State<CheckCodeWidget> {
+  late final TextEditingController _codeCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _codeCtrl = TextEditingController(); // local, not from Cubit
+  }
 
   @override
   Widget build(BuildContext context) {
     context.locale;
-
+    final cubit = context.read<LoginCubit>();
     return Column(
       spacing: 16.sp,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -250,36 +274,45 @@ class CheckCodeWidget extends StatelessWidget {
         ),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 20.w),
-          child: PinCodeTextField(
-            length: 4,
-            obscureText: false,
-            keyboardType: TextInputType.number,
-            animationType: AnimationType.fade,
-            pinTheme: PinTheme(
-              shape: PinCodeFieldShape.box,
-              borderRadius: BorderRadius.circular(12.r),
-              fieldHeight: 40.h,
-              fieldWidth: 50.w,
-              inactiveFillColor: Colors.white,
-              inactiveColor: Colors.white,
-              activeFillColor: Colors.white,
-              selectedColor: Colors.white,
-              selectedFillColor: Colors.white,
-              activeColor: AppColors.primary,
-            ),
-            animationDuration: const Duration(milliseconds: 300),
-            enableActiveFill: true,
-            // errorAnimationController: errorController,
-            // controller: textEditingController,
-            onCompleted: (v) {
-              print("Completed");
-            },
+          child: Form(
+            key: cubit.codeFormKey,
+            child: PinCodeTextField(
+              length: 5,
+              obscureText: false,
+              keyboardType: TextInputType.number,
+              animationType: AnimationType.fade,
+              pinTheme: PinTheme(
+                shape: PinCodeFieldShape.box,
+                borderRadius: BorderRadius.circular(12.r),
+                fieldHeight: 40.h,
+                fieldWidth: 50.w,
+                inactiveFillColor: Colors.white,
+                inactiveColor: Colors.white,
+                activeFillColor: Colors.white,
+                selectedColor: Colors.white,
+                selectedFillColor: Colors.white,
+                activeColor: AppColors.primary,
+              ),
+              validator: (v) => Validators.validateCode(v),
+              animationDuration: const Duration(milliseconds: 300),
+              enableActiveFill: true,
+              // errorAnimationController: errorController,
+              controller: _codeCtrl,
+              onCompleted: (v) {
+                print("Completed");
+              },
 
-            appContext: context,
+              appContext: context,
+            ),
           ),
         ),
         LoadingButton(
-          onTap: () {},
+          onTap: () async {
+            await context.read<LoginCubit>().login(
+                  emailOrPhone: cubit.emailOrPhoneController.text,
+                  code: _codeCtrl.text,
+                );
+          },
           title: LocaleKeys.send,
         ),
         AppSize.sH2.szH
