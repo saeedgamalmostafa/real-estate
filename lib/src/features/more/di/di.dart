@@ -1,12 +1,12 @@
+import 'package:flutter_base/src/features/auth/domain/imports/domain_imports.dart';
+import 'package:flutter_base/src/features/more/presentation/cubit/more/cubit/more_cubit.dart';
+import 'package:flutter_base/src/features/more/presentation/cubit/profile/cubit/profile_cubit.dart';
+
 import '../../../config/res/constants_manager.dart';
 import '../data/imports/data_imports.dart';
 import '../domain/imports/domain_imports.dart';
 
 void setUpMoreDependencies() {
-  sl.registerLazySingleton<GetBooksUseCase>(
-    () => GetBooksUseCase(homeRepo: sl<MoreRepository>()),
-  );
-
   sl.registerLazySingleton<MoreRepository>(
     () => MoreRepositoryImpl(
       remoteDataSource: sl<MoreRemoteDataSource>(),
@@ -16,4 +16,18 @@ void setUpMoreDependencies() {
   sl.registerLazySingleton<MoreRemoteDataSource>(
     () => MoreRemoteDataSourceImpl(),
   );
+
+// use case
+
+  sl.registerLazySingleton<EditProifleUseCase>(
+    () => EditProifleUseCase(moreRep: sl<MoreRepository>()),
+  );
+
+// cubit
+  sl.registerFactory<MoreCubit>(
+      () => MoreCubit(getTermsUseCase: sl<GetTermsUseCase>()));
+
+  sl.registerFactory<ProfileCubit>(() => ProfileCubit(
+      getCitiesUseCase: sl<GetCitiesUseCase>(),
+      editProfileUseCase: sl<EditProifleUseCase>()));
 }

@@ -62,6 +62,8 @@ class SignUpParams {
     required this.files,
   });
 
+// to edit profile pass user id
+
   Map<String, dynamic> toJson() {
     return {
       'RoleId': 1,

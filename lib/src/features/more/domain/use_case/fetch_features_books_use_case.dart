@@ -11,3 +11,14 @@ class GetBooksUseCase
     return await homeRepo.fetchPlayers(param);
   }
 }
+
+class EditProifleUseCase
+    implements UseCase<BaseModel<UserModel>, SignUpParams> {
+  final MoreRepository moreRep;
+  EditProifleUseCase({required this.moreRep});
+
+  @override
+  Future<Result<BaseModel<UserModel>, Failure>> call(parmas) async {
+    return await moreRep.editProfile(parmas);
+  }
+}

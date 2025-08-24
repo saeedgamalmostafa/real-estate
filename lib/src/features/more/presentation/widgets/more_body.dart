@@ -243,6 +243,7 @@ class MoreActions extends StatelessWidget {
                 ],
               ),
               onTap: () {
+                UserCubit.instance.logout();
                 Go.offAll(const LoginScreen());
               }),
         ),
@@ -259,7 +260,6 @@ class MoreActions extends StatelessWidget {
                 ],
               ),
               onTap: () {
-                UserCubit.instance.logout();
                 Go.offAll(const LoginScreen());
               }),
         )
