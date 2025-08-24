@@ -73,7 +73,8 @@ class StatusBuilder<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return status.when(
-      onLoading: () => circularLoading ? _buildCircularLoading() : _buildShimmerLoading(),
+      onLoading: () =>
+          circularLoading ? _buildCircularLoading() : _buildShimmerLoading(),
       onSuccess: () => isEmpty
           ? !isSliver!
               ? Center(
@@ -105,6 +106,8 @@ class StatusBuilder<T> extends StatelessWidget {
       onError: () => isSliver!
           ? const SliverFillRemaining(child: ExceptionView())
           : const Expanded(child: ExceptionView()),
+      partialyLoading: () =>
+          circularLoading ? _buildCircularLoading() : _buildShimmerLoading(),
     );
   }
 }

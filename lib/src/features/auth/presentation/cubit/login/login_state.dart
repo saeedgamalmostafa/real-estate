@@ -17,7 +17,6 @@ final class LoginState extends Equatable {
 
   LoginState copyWith({
     BaseStatus? baseStatus,
-    List<PlayerEntity>? players,
     String? errorMessage,
   }) {
     return LoginState(

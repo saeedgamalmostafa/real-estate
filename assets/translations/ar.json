@@ -147,5 +147,7 @@
   "attach_files": "ارفاق الملفات",
   "paste_link": "لصق الرابط",
   "manual_addition": "الاضافة اليدويه ",
-  "redirected_link": "الرابط المحول"
+  "redirected_link": "الرابط المحول",
+  "agree_to_terms_and_conditions_first": "الموافقة على الشروط والأحكام أولا",
+  "sdf": "sdf"
 }

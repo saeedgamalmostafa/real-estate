@@ -240,7 +240,7 @@ class _CheckCodeWidgetState extends State<CheckCodeWidget> {
       children: [
         Container(
           decoration: BoxDecoration(
-            color: AppColors.lightBlue,
+            color: AppColors.primary,
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(12.r),
               topRight: Radius.circular(12.r),
@@ -261,7 +261,8 @@ class _CheckCodeWidgetState extends State<CheckCodeWidget> {
               ),
               Text(
                 LocaleKeys.enterTheCode,
-                style: const TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                    fontWeight: FontWeight.bold, color: Colors.white),
               )
             ],
           ).paddingAll(8.sp),

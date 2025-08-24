@@ -18,10 +18,9 @@ class BaseModel<T> {
     this.exception,
     this.data,
   });
-
   factory BaseModel.fromJson(
     Map<String, dynamic> json, {
-    T Function(Map<String, dynamic> json)? jsonToModel,
+    required T Function(dynamic rawData) jsonToModel,
   }) {
     final rawData = json['responseData'];
 
@@ -33,11 +32,7 @@ class BaseModel<T> {
       responseCode: json['responseCode'] ?? 0,
       responseMessage: json['responseMessage'] ?? '',
       exception: json['exception'],
-      data: (rawData != null &&
-              jsonToModel != null &&
-              rawData is Map<String, dynamic>)
-          ? jsonToModel(rawData)
-          : null,
+      data: rawData != null ? jsonToModel(rawData) : null,
     );
   }
 }

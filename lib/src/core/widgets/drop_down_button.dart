@@ -160,8 +160,8 @@ class DefaultDropDownField<T> extends StatelessWidget {
         5.szH,
         Theme(
           data: context.theme.copyWith(
-            highlightColor: Colors.transparent,
-            splashColor: Colors.transparent,
+            highlightColor: Colors.white,
+            splashColor: Colors.white,
           ),
           child: DropdownSearch<T>(
               validator: validator ?? Validators.validateDropDown,
@@ -175,6 +175,8 @@ class DefaultDropDownField<T> extends StatelessWidget {
               dropdownDecoratorProps: DropDownDecoratorProps(
                   baseStyle: const TextStyle(color: Colors.black).medium,
                   dropdownSearchDecoration: InputDecoration(
+                    filled: true,
+                    fillColor: Colors.white,
                     prefixIcon: prefixIcon,
                     contentPadding: EdgeInsets.symmetric(horizontal: 10.w),
                     hintText: hint,

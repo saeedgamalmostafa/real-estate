@@ -442,4 +442,10 @@ abstract class LocaleKeys {
   static const String _redirectedLink = 'redirected_link';
   static String get redirectedLink => _redirectedLink.tr();
 
+  static const String _agreeToTermsAndConditionsFirst = 'agree_to_terms_and_conditions_first';
+  static String get agreeToTermsAndConditionsFirst => _agreeToTermsAndConditionsFirst.tr();
+
+  static const String _sdf = 'sdf';
+  static String get sdf => _sdf.tr();
+
 }

@@ -2,6 +2,9 @@ part of '../imports/data_imports.dart';
 
 abstract class AuthRemoteDataSource {
   Future<BaseModel<UserModel>> login(LoginParams params);
+  Future<BaseModel<List<CityModel>>> getCities();
+  Future<BaseModel<TermsModel>> getTerms(int id);
+  Future<BaseModel> signUp(SignUpParams params);
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -17,6 +20,51 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       ),
       mapper: (json) => BaseModel<UserModel>.fromJson(json,
           jsonToModel: (data) => UserModel.fromJson(data)),
+    );
+  }
+
+  @override
+  Future<BaseModel<List<CityModel>>> getCities() async {
+    return _dioService.callApi<BaseModel<List<CityModel>>>(
+      NetworkRequest(
+        path: ApiConstants.getCities,
+        method: RequestMethod.get,
+        queryParameters: {'id': 1},
+      ),
+      mapper: (json) => BaseModel<List<CityModel>>.fromJson(
+        json,
+        jsonToModel: (raw) {
+          final list = raw as List<dynamic>;
+          return list.map((e) => CityModel.fromJson(e)).toList();
+        },
+      ),
+    );
+  }
+
+  @override
+  Future<BaseModel<TermsModel>> getTerms(int id) async {
+    return _dioService.callApi<BaseModel<TermsModel>>(
+        NetworkRequest(
+          path: ApiConstants.getTerms,
+          method: RequestMethod.get,
+          queryParameters: {'id': id},
+        ),
+        mapper: (json) => BaseModel<TermsModel>.fromJson(
+              json,
+              jsonToModel: (raw) => TermsModel.fromJson(raw),
+            ));
+  }
+
+  @override
+  Future<BaseModel> signUp(SignUpParams params) async {
+    return _dioService.callApi<BaseModel>(
+      NetworkRequest(
+        path: ApiConstants.register,
+        method: RequestMethod.post,
+        isFormData: true,
+        body: params.toJson(),
+      ),
+      mapper: (json) => BaseModel.fromJson(json, jsonToModel: (rawData) {}),
     );
   }
 }

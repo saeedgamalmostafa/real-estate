@@ -3,9 +3,13 @@ enum BaseStatus {
 
   loading,
 
+  loadingMore,
+
   success,
 
   error,
+
+  partialyLoading,
 }
 
 extension BasseStatusExt on BaseStatus {
@@ -17,21 +21,27 @@ extension BasseStatusExt on BaseStatus {
 
   bool get isError => this == BaseStatus.error;
 
+  bool get isLoadingMore => this == BaseStatus.loadingMore;
+
   T when<T>({
     T Function()? onInitial,
     required T Function() onSuccess,
     required T Function() onLoading,
     required T Function() onError,
+    required T Function() partialyLoading,
   }) {
     switch (this) {
       case BaseStatus.initial:
         return onInitial?.call() ?? onLoading();
       case BaseStatus.loading:
         return onLoading();
+      case BaseStatus.loadingMore:
       case BaseStatus.success:
         return onSuccess();
       case BaseStatus.error:
         return onError();
+      case BaseStatus.partialyLoading:
+        return partialyLoading();
     }
   }
 }

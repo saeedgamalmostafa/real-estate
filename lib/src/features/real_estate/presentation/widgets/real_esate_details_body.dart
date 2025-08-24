@@ -54,7 +54,7 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                       selectedItem: _selectedType,
                       onChanged: (v) => setState(() => _selectedType = v),
                       itemAsString: (v) => v ?? '',
-                      asyncItems: _loadTypes,
+                      asyncItems: (f) => _loadTypes(f),
                       suffixIcon: const Icon(
                         Icons.arrow_drop_down,
                         color: AppColors.primary,

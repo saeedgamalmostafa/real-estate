@@ -147,5 +147,7 @@
   "attach_files": "Attach Files",
   "paste_link": "Paste link",
   "manual_addition": "Manual addition",
-  "redirected_link": "Redirected link"
+  "redirected_link": "Redirected link",
+  "agree_to_terms_and_conditions_first": "Agree to terms and conditions first",
+  "sdf": "sdf"
 }

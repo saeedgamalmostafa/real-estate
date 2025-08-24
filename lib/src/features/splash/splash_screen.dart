@@ -37,7 +37,7 @@ class _SplashScreenState extends State<SplashScreen> {
     await sl<UserCubit>().init();
     if (sl<UserCubit>().isUserLoggedIn) {
       Future.delayed(const Duration(seconds: 3), () {
-        Go.offAll(const LoginScreen());
+        Go.offAll(const HomeScreen());
       });
     } else {
       Future.delayed(const Duration(seconds: 3), () {

@@ -6,8 +6,11 @@ class SignUpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => SignUpCubit(),
-      child: const SignUpBodyWidget(),
+      create: (context) => sl<SignUpCubit>(),
+      child: const Scaffold(
+          appBar: CustomAppBar(),
+          backgroundColor: AppColors.scaffoldBackground,
+          body: SignUpBodyWidget()),
     );
   }
 }
@@ -19,47 +22,53 @@ class SignUpBodyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const CustomAppBar(),
-      backgroundColor: AppColors.scaffoldBackground,
-      body: Container(
-        margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
-        decoration: BoxDecoration(
-          color: AppColors.appBarBackground,
-          borderRadius: BorderRadius.circular(16.r),
-        ),
-        child: SingleChildScrollView(
-          child: Column(
-            spacing: 10.sp,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              HeaderContinerWidget(
-                icon: AppAssets.icons.key.svg(),
-                title: LocaleKeys.createAccount,
-              ),
-              const SignUpForm(),
-              PickFilesWidget<SignUpCubit, SignUpState>(
-                margin: EdgeInsets.symmetric(horizontal: 18.sp),
-                title: LocaleKeys.files,
-                buttonTitle: LocaleKeys.attachFiles,
-                multiFileSelector: (state) => state.files,
-                onTap: () => context.read<SignUpCubit>().pickFiles(),
-                onRemoveFile: (file) =>
-                    context.read<SignUpCubit>().removeFile(file),
-              ),
-              const TermsWidget(),
-              LoadingButton(
-                  title: LocaleKeys.register,
-                  color: AppColors.primary,
-                  onTap: () async {
-                    await Future.delayed(const Duration(seconds: 2), () {
-                      Go.to(const HomeScreen());
-                    });
-                  }),
-            ],
-          ),
-        ),
-      ),
+    final cubit = context.read<SignUpCubit>();
+    return BlocBuilder<SignUpCubit, SignUpState>(
+      builder: (context, state) {
+        return BaseStatusBuilder(
+            baseStatus: state.baseStatus,
+            onSuccess: (_) {
+              return Container(
+                margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
+                decoration: BoxDecoration(
+                  color: AppColors.appBarBackground,
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+                child: SingleChildScrollView(
+                  child: Form(
+                    key: cubit.formKey,
+                    child: Column(
+                      spacing: 10.sp,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        HeaderContinerWidget(
+                          icon: AppAssets.icons.key.svg(),
+                          title: LocaleKeys.createAccount,
+                        ),
+                        const SignUpForm(),
+                        PickFilesWidget<SignUpCubit, SignUpState>(
+                          margin: EdgeInsets.symmetric(horizontal: 18.sp),
+                          title: LocaleKeys.files,
+                          buttonTitle: LocaleKeys.attachFiles,
+                          multiFileSelector: (state) => state.files,
+                          onTap: () => context.read<SignUpCubit>().pickFiles(),
+                          onRemoveFile: (file) =>
+                              context.read<SignUpCubit>().removeFile(file),
+                        ),
+                        const TermsWidget(),
+                        LoadingButton(
+                            title: LocaleKeys.register,
+                            color: AppColors.primary,
+                            onTap: () async {
+                              await cubit.signUp();
+                            }),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            });
+      },
     );
   }
 }
@@ -69,6 +78,7 @@ class TermsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final state = context.watch<SignUpCubit>().state;
     return Container(
       margin: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -85,7 +95,7 @@ class TermsWidget extends StatelessWidget {
             child: SingleChildScrollView(
               padding: EdgeInsets.all(16.sp),
               child: Text(
-                ConstantManager.fakeText,
+                state.terms!.localName,
                 style: const TextStyle(color: Colors.grey).medium.s14,
               ),
             ),
@@ -124,66 +134,82 @@ class SignUpForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      spacing: 10.sp,
-      children: [
-        DefaultTextField(
-          inputType: TextInputType.name,
-          title: LocaleKeys.name,
-          prefixIcon: AppAssets.icons.perosnGreen.image(scale: 5, height: 20.h),
-        ),
-        DefaultTextField(
-          inputType: TextInputType.emailAddress,
-          title: LocaleKeys.email,
-          prefixIcon: AppAssets.icons.email.svg().paddingAll(8.w),
-        ),
-        Row(
-          spacing: 10.sp,
-          children: [
-            Expanded(
-              flex: 2,
-              child: DefaultTextField(
-                inputType: TextInputType.phone,
-                title: LocaleKeys.phoneNumber,
-                prefixIcon: AppAssets.icons.phone.svg().paddingAll(10.w),
+    final cubit = context.read<SignUpCubit>();
+    final state = context.watch<SignUpCubit>().state;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      child: Column(
+        spacing: 10.sp,
+        children: [
+          DefaultTextField(
+            controller: cubit.nameController,
+            validator: (val) => Validators.validateEmpty(val),
+            inputType: TextInputType.name,
+            title: LocaleKeys.name,
+            prefixIcon:
+                AppAssets.icons.perosnGreen.image(scale: 5, height: 20.h),
+          ),
+          DefaultTextField(
+            controller: cubit.emailController,
+            validator: (val) => Validators.validateEmail(val),
+            inputType: TextInputType.emailAddress,
+            title: LocaleKeys.email,
+            prefixIcon: AppAssets.icons.email.svg().paddingAll(8.w),
+          ),
+          Row(
+            spacing: 10.sp,
+            children: [
+              Expanded(
+                flex: 2,
+                child: DefaultTextField(
+                  validator: (val) => Validators.validatePhone(val),
+                  controller: cubit.phoneController,
+                  inputType: TextInputType.phone,
+                  title: LocaleKeys.phoneNumber,
+                  prefixIcon: AppAssets.icons.phone.svg().paddingAll(10.w),
+                ),
               ),
-            ),
-            Expanded(
-              child: DefaultTextField(
-                title: '00966',
-                readOnly: true,
-                suffixIcon: AppAssets.icons.flag.svg().paddingAll(10.w),
-              ),
-            )
-          ],
-        ),
-        Row(
-          spacing: 10.sp,
-          children: [
-            Expanded(
-              child: DefaultTextField(
-                title: LocaleKeys.region,
-                prefixIcon: AppAssets.svg.house.svg().paddingAll(10.w),
-              ),
-            ),
-            Expanded(
-              child: DefaultTextField(
-                inputType: TextInputType.name,
-                title: LocaleKeys.city,
-                prefixIcon: AppAssets.svg.house.svg().paddingAll(10.w),
-              ),
-            ),
-          ],
-        ),
-        DefaultTextField(
-          inputType: TextInputType.name,
-          title: LocaleKeys.entityName,
-          prefixIcon: AppAssets.svg.house.svg().paddingAll(10.w),
-        ),
-      ],
-    ).paddingSymmetric(
-      horizontal: 16.w,
+              Expanded(
+                child: DefaultTextField(
+                  borderColor: Colors.transparent,
+                  title: '00966',
+                  readOnly: true,
+                  suffixIcon: AppAssets.icons.flag.svg().paddingAll(10.w),
+                ),
+              )
+            ],
+          ),
+          DefaultDropDownField<CityModel>(
+            hint: LocaleKeys.city,
+            dropDownType: DropDownType.menu,
+            selectedItem: _selectedCity(state.cities, state.selectedCityId),
+            onChanged: (city) {
+              if (city != null) {
+                context.read<SignUpCubit>().updateSelectedCity(city.id);
+              }
+            },
+            itemAsString: (city) => city?.localName ?? '',
+            asyncItems: (_) async => state.cities,
+            suffixIcon:
+                const Icon(Icons.arrow_drop_down, color: AppColors.secondary),
+            validator: (v) => Validators.validateDropDown(v),
+          ),
+          DefaultTextField(
+            validator: (val) => Validators.validateEmpty(val),
+            controller: cubit.entityNameController,
+            title: LocaleKeys.entityName,
+            prefixIcon: AppAssets.svg.house.svg().paddingAll(10.w),
+          ),
+        ],
+      ),
     );
+  }
+
+  CityModel? _selectedCity(List<CityModel> list, int id) {
+    if (id == 0) return null;
+    final i = list.indexWhere((c) => c.id == id);
+    return i == -1 ? null : list[i];
   }
 }
 
@@ -231,3 +257,24 @@ class HeaderContinerWidget extends StatelessWidget {
     );
   }
 }
+
+
+
+     // Row(
+              //   spacing: 10.sp,
+              //   children: [
+              //     Expanded(
+              //       child: DefaultTextField(
+              //         title: LocaleKeys.region,
+              //         prefixIcon: AppAssets.svg.house.svg().paddingAll(10.w),
+              //       ),
+              //     ),
+              //     Expanded(
+              //       child: DefaultTextField(
+              //         inputType: TextInputType.name,
+              //         title: LocaleKeys.city,
+              //         prefixIcon: AppAssets.svg.house.svg().paddingAll(10.w),
+              //       ),
+              //     ),
+              //   ],
+              // ),

@@ -385,10 +385,10 @@ class _AddPropertyBodyState extends State<AddPropertyBody> {
                     allowMultiple: false,
                     singleFileSelector: (state) => state.approvedPlanFile,
                     onTap: () => context
-                        .read<RealEstateCubit>()
+                        .read<AddPropertyCubit>()
                         .pickFile(FileType.approvedPlan),
                     onRemoveFile: (file) => context
-                        .read<RealEstateCubit>()
+                        .read<AddPropertyCubit>()
                         .removeFile(FileType.approvedPlan),
                   ),
 

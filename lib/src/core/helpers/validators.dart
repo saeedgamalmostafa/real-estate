@@ -45,7 +45,7 @@ class Validators {
     } else if (!RegExp(r'(^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]'
                 r'{4,6}$)')
             .hasMatch(value!) ||
-        value.length < 10) {
+        value.length < 9) {
       return message ?? LocaleKeys.phoneValidation.tr();
     }
     return null;
