@@ -181,9 +181,7 @@ class MoreItemsList extends StatelessWidget {
         icon: AppAssets.svg.addPerson.svg(),
       ),
       MoreItem(
-        onTap: () => Go.to(const SubscriptionScreen(
-          comingFrom: ComingFrom.settings,
-        )),
+        onTap: () => Go.to(const SubscriptionScreen()),
         title: LocaleKeys.subscriptions,
         icon: AppAssets.svg.cart.svg(),
       ),

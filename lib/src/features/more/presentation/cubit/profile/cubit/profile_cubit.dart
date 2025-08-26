@@ -25,13 +25,13 @@ class ProfileCubit extends Cubit<ProfileState> with SignUpContrllers {
 
   final user = UserCubit.instance.state.userModel;
 
-  void updateSelectedCity(CityModel city) {
+  void updateSelectedCity(DataModel city) {
     emit(state.copyWith(selectedCityId: city.id));
   }
 
   Future<void> getCities() async {
     emit(state.copyWith(baseStatus: BaseStatus.loading));
-    final result = await getCitiesUseCase();
+    final result = await getCitiesUseCase(1);
     result.when(
       (success) {
         if (!success.isSuccess) {
@@ -76,7 +76,7 @@ class ProfileCubit extends Cubit<ProfileState> with SignUpContrllers {
     );
   }
 
-  CityModel? selectedCity(List<CityModel> list, int id) {
+  DataModel? selectedCity(List<DataModel> list, int id) {
     if (id == 0) return null;
     final i = list.indexWhere((c) => c.id == id);
     return i == -1 ? null : list[i];

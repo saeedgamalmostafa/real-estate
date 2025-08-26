@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
@@ -33,6 +34,8 @@ import 'package:flutter_base/src/core/widgets/text_fields/default_text_field.dar
 import 'package:flutter_base/src/features/auth/data/models/city_model.dart';
 import 'package:flutter_base/src/features/auth/presentation/cubit/signup/cubit/sign_up_cubit.dart';
 import 'package:flutter_base/src/features/home/presentation/imports/presentaion_imports.dart';
+import 'package:flutter_base/src/features/more/data/imports/data_imports.dart';
+import 'package:flutter_base/src/features/more/presentation/cubit/subscription/subscription_cubit.dart';
 import 'package:flutter_base/src/features/more/presentation/imports/presentaion_imports.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -46,5 +49,5 @@ part '../cubit/login/login_cubit.dart';
 part '../cubit/login/login_state.dart';
 part '../screens/login_screen.dart';
 part '../screens/sign_up_screen.dart';
-part '../screens/subscription_screen.dart';
+part '../../../more/presentation/screens/subscription_screen.dart';
 part '../screens/payment_screen.dart';

@@ -2,7 +2,7 @@ part of '../imports/data_imports.dart';
 
 abstract class AuthRepository {
   Future<Result<BaseModel<UserModel>, Failure>> login(LoginParams param);
-  Future<Result<BaseModel<List<CityModel>>, Failure>> getCities();
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getCities(int id);
   Future<Result<BaseModel<TermsModel>, Failure>> getTerms(int id);
   Future<Result<BaseModel, Failure>> signUp(SignUpParams param);
 }
@@ -31,8 +31,8 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Result<BaseModel<List<CityModel>>, Failure>> getCities() async {
-    return await remoteDataSource.getCities().handleCallbackWithFailure();
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getCities(int id) async {
+    return await remoteDataSource.getCities(id).handleCallbackWithFailure();
   }
 
   @override

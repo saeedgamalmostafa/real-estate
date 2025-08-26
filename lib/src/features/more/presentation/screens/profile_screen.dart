@@ -103,7 +103,7 @@ class ProfileForm extends StatelessWidget {
               )
             ],
           ),
-          DefaultDropDownField<CityModel>(
+          DefaultDropDownField<DataModel>(
             hint: LocaleKeys.city,
             dropDownType: DropDownType.menu,
             selectedItem:

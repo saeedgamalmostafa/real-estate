@@ -2,7 +2,7 @@ part of '../imports/data_imports.dart';
 
 abstract class AuthRemoteDataSource {
   Future<BaseModel<UserModel>> login(LoginParams params);
-  Future<BaseModel<List<CityModel>>> getCities();
+  Future<BaseModel<List<DataModel>>> getCities(int id);
   Future<BaseModel<TermsModel>> getTerms(int id);
   Future<BaseModel> signUp(SignUpParams params);
 }
@@ -24,18 +24,18 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   @override
-  Future<BaseModel<List<CityModel>>> getCities() async {
-    return _dioService.callApi<BaseModel<List<CityModel>>>(
+  Future<BaseModel<List<DataModel>>> getCities(int id) async {
+    return _dioService.callApi<BaseModel<List<DataModel>>>(
       NetworkRequest(
         path: ApiConstants.getCities,
         method: RequestMethod.get,
-        queryParameters: {'id': 1},
+        queryParameters: {'id': id},
       ),
-      mapper: (json) => BaseModel<List<CityModel>>.fromJson(
+      mapper: (json) => BaseModel<List<DataModel>>.fromJson(
         json,
         jsonToModel: (raw) {
           final list = raw as List<dynamic>;
-          return list.map((e) => CityModel.fromJson(e)).toList();
+          return list.map((e) => DataModel.fromJson(e)).toList();
         },
       ),
     );

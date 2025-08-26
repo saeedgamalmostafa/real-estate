@@ -14,6 +14,14 @@ class AddPropertyState extends Equatable {
   final bool removePropertyMapFile;
   final bool removeOtherFile;
 
+  final List<DataModel> cities;
+  final List<DataModel> regions;
+  final List<DataModel> neighborhood;
+  final List<DataModel> estates;
+  final List<DataModel> deedTypes;
+  final List<DataModel> estateTypes;
+  final List<DataModel> enternceTypes;
+
   const AddPropertyState({
     this.status = BaseStatus.initial,
     this.approvedPlanFile,
@@ -24,6 +32,13 @@ class AddPropertyState extends Equatable {
     this.removeApprovedPlanFile = false,
     this.removePropertyMapFile = false,
     this.removeOtherFile = false,
+    this.cities = const [],
+    this.regions = const [],
+    this.neighborhood = const [],
+    this.estates = const [],
+    this.deedTypes = const [],
+    this.estateTypes = const [],
+    this.enternceTypes = const [],
   });
 
   AddPropertyState copyWith({
@@ -36,8 +51,15 @@ class AddPropertyState extends Equatable {
     bool? removePropertyMapFile,
     bool? removeOtherFile,
     List<File>? aerialImages,
+    List<DataModel>? cities,
+    List<DataModel>? regions,
+    List<DataModel>? neighborhood,
+    List<DataModel>? estates,
+    List<DataModel>? deedTypes,
+    List<DataModel>? estateTypes,
+    List<DataModel>? enternceTypes,
   }) {
-    // New remove intent (one-shot)
+    // One-shot removes
     final removeApproved = removeApprovedPlanFile == true;
     final removeMap = removePropertyMapFile == true;
     final removeOther = removeOtherFile == true;
@@ -57,6 +79,13 @@ class AddPropertyState extends Equatable {
       removeApprovedPlanFile: false,
       removePropertyMapFile: false,
       removeOtherFile: false,
+      cities: cities ?? this.cities,
+      regions: regions ?? this.regions,
+      neighborhood: neighborhood ?? this.neighborhood,
+      estates: estates ?? this.estates,
+      deedTypes: deedTypes ?? this.deedTypes,
+      estateTypes: estateTypes ?? this.estateTypes,
+      enternceTypes: enternceTypes ?? this.enternceTypes,
     );
   }
 
@@ -77,6 +106,13 @@ class AddPropertyState extends Equatable {
         removePropertyMapFile,
         removeOtherFile,
         propertyImages,
-        aerialImages
+        aerialImages,
+        cities,
+        regions,
+        neighborhood,
+        estates,
+        deedTypes,
+        estateTypes,
+        enternceTypes,
       ];
 }

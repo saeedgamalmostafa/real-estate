@@ -180,7 +180,7 @@ class SignUpForm extends StatelessWidget {
               )
             ],
           ),
-          DefaultDropDownField<CityModel>(
+          DefaultDropDownField<DataModel>(
             hint: LocaleKeys.city,
             dropDownType: DropDownType.menu,
             selectedItem: _selectedCity(state.cities, state.selectedCityId),
@@ -206,7 +206,7 @@ class SignUpForm extends StatelessWidget {
     );
   }
 
-  CityModel? _selectedCity(List<CityModel> list, int id) {
+  DataModel? _selectedCity(List<DataModel> list, int id) {
     if (id == 0) return null;
     final i = list.indexWhere((c) => c.id == id);
     return i == -1 ? null : list[i];

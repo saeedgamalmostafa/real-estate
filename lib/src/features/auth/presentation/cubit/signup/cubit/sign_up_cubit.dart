@@ -66,7 +66,7 @@ class SignUpCubit extends Cubit<SignUpState> with SignUpContrllers {
 
   Future<void> getCities() async {
     emit(state.copyWith(baseStatus: BaseStatus.loading));
-    final result = await getCitiesUseCase();
+    final result = await getCitiesUseCase(1);
     result.when(
       (success) {
         if (!success.isSuccess) {

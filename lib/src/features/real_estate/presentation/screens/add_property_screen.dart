@@ -8,7 +8,7 @@ class AddPropertyScreen extends StatelessWidget {
     return Scaffold(
       appBar: const MainAppBar(),
       body: BlocProvider(
-        create: (context) => AddPropertyCubit(),
+        create: (context) => sl<AddPropertyCubit>(),
         child: const AddPropertyBody(),
       ),
     );
@@ -62,19 +62,9 @@ class _AddPropertyBodyState extends State<AddPropertyBody> {
                 spacing: 10.sp,
                 children: [
                   ContainerWidget(
-                    child: DefaultDropDownField<String>(
+                    child: DefaultTextField(
+                      title: LocaleKeys.propertyName,
                       label: LocaleKeys.propertyName,
-                      hint: LocaleKeys.propertyName,
-                      dropDownType: DropDownType.menu,
-                      selectedItem: _selectedType,
-                      onChanged: (v) => setState(() => _selectedType = v),
-                      itemAsString: (v) => v ?? '',
-                      asyncItems: _loadTypes,
-                      suffixIcon: const Icon(
-                        Icons.arrow_drop_down,
-                        color: AppColors.primary,
-                      ),
-                      validator: (v) => Validators.validateDropDown(v),
                     ),
                   ),
                   ContainerWidget(
@@ -185,24 +175,11 @@ class _AddPropertyBodyState extends State<AddPropertyBody> {
                               ),
                             ),
                             Expanded(
-                              child: DefaultDropDownField<String>(
-                                label:
-                                    '${LocaleKeys.area} (${LocaleKeys.squareMeter})',
-                                hint: LocaleKeys.area,
-                                dropDownType: DropDownType.menu,
-                                selectedItem: _selectedType,
-                                onChanged: (v) =>
-                                    setState(() => _selectedType = v),
-                                itemAsString: (v) => v ?? '',
-                                asyncItems: _loadTypes,
-                                suffixIcon: const Icon(
-                                  Icons.arrow_drop_down,
-                                  color: AppColors.secondary,
-                                ),
-                                validator: (v) =>
-                                    Validators.validateDropDown(v),
-                              ),
-                            ),
+                                child: DefaultTextField(
+                              label:
+                                  '${LocaleKeys.area} (${LocaleKeys.squareMeter})',
+                              title: LocaleKeys.squareMeter,
+                            )),
                           ],
                         ),
                         Row(
@@ -235,23 +212,10 @@ class _AddPropertyBodyState extends State<AddPropertyBody> {
                             ),
                           ],
                         ),
-                        DefaultDropDownField<String>(
-                          label: LocaleKeys.numberOfStreets,
-                          hint: LocaleKeys.numberOfStreets,
-                          dropDownType: DropDownType.menu,
-                          selectedItem: _selectedType,
-                          onChanged: (v) => setState(() => _selectedType = v),
-                          itemAsString: (v) => v ?? '',
-                          asyncItems: _loadTypes,
-                          suffixIcon: const Icon(
-                            Icons.arrow_drop_down,
-                            color: AppColors.primary,
-                          ),
-                          validator: (v) => Validators.validateDropDown(v),
-                        ),
                       ],
                     ),
                   ),
+                  const StreetForm(),
                   ContainerWidget(
                     child: Column(
                       spacing: 16.sp,
@@ -260,64 +224,9 @@ class _AddPropertyBodyState extends State<AddPropertyBody> {
                           spacing: 8.sp,
                           children: [
                             Expanded(
-                              child: DefaultDropDownField<String>(
-                                label:
-                                    '${LocaleKeys.streetWidth} 1 (${LocaleKeys.squareMeter})',
-                                hint: LocaleKeys.streetWidth,
-                                dropDownType: DropDownType.menu,
-                                selectedItem: _selectedType,
-                                onChanged: (v) =>
-                                    setState(() => _selectedType = v),
-                                itemAsString: (v) => v ?? '',
-                                asyncItems: _loadTypes,
-                                suffixIcon: const Icon(
-                                  Icons.arrow_drop_down,
-                                  color: AppColors.secondary,
-                                ),
-                                validator: (v) =>
-                                    Validators.validateDropDown(v),
-                              ),
-                            ),
-                            Expanded(
-                              child: DefaultDropDownField<String>(
-                                label:
-                                    '${LocaleKeys.streetWidth} 2 (${LocaleKeys.squareMeter})',
-                                hint: LocaleKeys.streetWidth,
-                                dropDownType: DropDownType.menu,
-                                selectedItem: _selectedType,
-                                onChanged: (v) =>
-                                    setState(() => _selectedType = v),
-                                itemAsString: (v) => v ?? '',
-                                asyncItems: _loadTypes,
-                                suffixIcon: const Icon(
-                                  Icons.arrow_drop_down,
-                                  color: AppColors.secondary,
-                                ),
-                                validator: (v) =>
-                                    Validators.validateDropDown(v),
-                              ),
-                            ),
-                          ],
-                        ),
-                        Row(
-                          spacing: 8.sp,
-                          children: [
-                            Expanded(
-                              child: DefaultDropDownField<String>(
+                              child: DefaultTextField(
+                                title: LocaleKeys.annualIncome,
                                 label: LocaleKeys.annualIncome,
-                                hint: LocaleKeys.annualIncome,
-                                dropDownType: DropDownType.menu,
-                                selectedItem: _selectedType,
-                                onChanged: (v) =>
-                                    setState(() => _selectedType = v),
-                                itemAsString: (v) => v ?? '',
-                                asyncItems: _loadTypes,
-                                suffixIcon: const Icon(
-                                  Icons.arrow_drop_down,
-                                  color: AppColors.secondary,
-                                ),
-                                validator: (v) =>
-                                    Validators.validateDropDown(v),
                               ),
                             ),
                             Expanded(
@@ -444,6 +353,88 @@ class _AddPropertyBodyState extends State<AddPropertyBody> {
             },
             title: LocaleKeys.save,
           )
+        ],
+      ),
+    );
+  }
+}
+
+class StreetForm extends StatefulWidget {
+  const StreetForm({super.key});
+
+  @override
+  State<StreetForm> createState() => _StreetFormState();
+}
+
+class _StreetFormState extends State<StreetForm> {
+  String? _selectedType; // number of streets selected
+  final List<TextEditingController> _streetControllers =
+      List.generate(4, (_) => TextEditingController());
+
+  Future<List<String>> _loadTypes(String? filter) async {
+    return ['1', '2', '3', '4'];
+  }
+
+  @override
+  void dispose() {
+    for (final c in _streetControllers) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final int count = int.tryParse(_selectedType ?? '0') ?? 0;
+
+    return ContainerWidget(
+      child: Column(
+        spacing: 16.sp,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          DefaultDropDownField<String>(
+            label: LocaleKeys.numberOfStreets,
+            hint: LocaleKeys.numberOfStreets,
+            dropDownType: DropDownType.menu,
+            selectedItem: _selectedType,
+            onChanged: (v) => setState(() => _selectedType = v),
+            itemAsString: (v) => v ?? '',
+            asyncItems: _loadTypes,
+            suffixIcon:
+                const Icon(Icons.arrow_drop_down, color: AppColors.primary),
+            validator: (v) => Validators.validateDropDown(v),
+          ),
+
+          // Streets layout
+          if (count > 0)
+            Column(
+              spacing: 16.sp,
+              children: [
+                for (int i = 0; i < count; i += 2)
+                  Row(
+                    spacing: 8.sp,
+                    children: [
+                      Expanded(
+                        child: DefaultTextField(
+                          controller: _streetControllers[i],
+                          label:
+                              '${LocaleKeys.streetWidth} ${i + 1} (${LocaleKeys.squareMeter})',
+                          title: LocaleKeys.squareMeter,
+                        ),
+                      ),
+                      if (i + 1 < count) // only add second field if it exists
+                        Expanded(
+                          child: DefaultTextField(
+                            controller: _streetControllers[i + 1],
+                            label:
+                                '${LocaleKeys.streetWidth} ${i + 2} (${LocaleKeys.squareMeter})',
+                            title: LocaleKeys.squareMeter,
+                          ),
+                        ),
+                    ],
+                  ),
+              ],
+            ),
         ],
       ),
     );

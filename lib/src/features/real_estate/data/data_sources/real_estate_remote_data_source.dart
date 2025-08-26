@@ -1,20 +1,117 @@
 part of '../imports/data_imports.dart';
 
 abstract class RealEstateRemoteDataSource {
-  Future<BaseModel<List<PlayerModel>>> fetchPlayers([String? searchQuery]);
+  Future<BaseModel<List<DataModel>>> getNeberhood(int id);
+  Future<BaseModel<List<DataModel>>> getRegions();
+  Future<BaseModel<List<DataModel>>> getDeedTypes();
+  Future<BaseModel<List<DataModel>>> getEstate();
+  Future<BaseModel<List<DataModel>>> getEntranceTypes();
+  Future<BaseModel<List<DataModel>>> getEstatType();
 }
 
 class RealEstateRemoteDataSourceImpl implements RealEstateRemoteDataSource {
+  final NetworkService _dioService = sl<NetworkService>();
+
   @override
-  Future<BaseModel<List<PlayerModel>>> fetchPlayers(
-      [String? searchQuery]) async {
-    final NetworkRequest networkRequest = NetworkRequest(
-      path: ApiConstants.players,
-      method: RequestMethod.get,
-      queryParameters: {'search': searchQuery},
+  Future<BaseModel<List<DataModel>>> getNeberhood(int id) async {
+    return _dioService.callApi<BaseModel<List<DataModel>>>(
+      NetworkRequest(
+        path: ApiConstants.getDistricts,
+        method: RequestMethod.get,
+        queryParameters: {'id': id},
+      ),
+      mapper: (json) => BaseModel<List<DataModel>>.fromJson(
+        json,
+        jsonToModel: (raw) {
+          final list = raw as List<dynamic>;
+          return list.map((e) => DataModel.fromJson(e)).toList();
+        },
+      ),
     );
-    return await sl<NetworkService>().callApi(
-      networkRequest,
+  }
+
+  @override
+  Future<BaseModel<List<DataModel>>> getRegions() async {
+    return _dioService.callApi<BaseModel<List<DataModel>>>(
+      NetworkRequest(
+        path: ApiConstants.getRegions,
+        method: RequestMethod.get,
+      ),
+      mapper: (json) => BaseModel<List<DataModel>>.fromJson(
+        json,
+        jsonToModel: (raw) {
+          final list = raw as List<dynamic>;
+          return list.map((e) => DataModel.fromJson(e)).toList();
+        },
+      ),
+    );
+  }
+
+  @override
+  Future<BaseModel<List<DataModel>>> getDeedTypes() async {
+    return _dioService.callApi<BaseModel<List<DataModel>>>(
+      NetworkRequest(
+        path: ApiConstants.getDeedTypes,
+        method: RequestMethod.get,
+      ),
+      mapper: (json) => BaseModel<List<DataModel>>.fromJson(
+        json,
+        jsonToModel: (raw) {
+          final list = raw as List<dynamic>;
+          return list.map((e) => DataModel.fromJson(e)).toList();
+        },
+      ),
+    );
+  }
+
+  @override
+  Future<BaseModel<List<DataModel>>> getEstate() async {
+    return _dioService.callApi<BaseModel<List<DataModel>>>(
+      NetworkRequest(
+        path: ApiConstants.getEstates,
+        method: RequestMethod.get,
+      ),
+      mapper: (json) => BaseModel<List<DataModel>>.fromJson(
+        json,
+        jsonToModel: (raw) {
+          final list = raw as List<dynamic>;
+          return list.map((e) => DataModel.fromJson(e)).toList();
+        },
+      ),
+    );
+  }
+
+  @override
+  Future<BaseModel<List<DataModel>>> getEntranceTypes() async {
+    return _dioService.callApi<BaseModel<List<DataModel>>>(
+      NetworkRequest(
+        path: ApiConstants.getEntranceTypes,
+        method: RequestMethod.get,
+      ),
+      mapper: (json) => BaseModel<List<DataModel>>.fromJson(
+        json,
+        jsonToModel: (raw) {
+          final list = raw as List<dynamic>;
+          return list.map((e) => DataModel.fromJson(e)).toList();
+        },
+      ),
+    );
+  }
+
+  @override
+  Future<BaseModel<List<DataModel>>> getEstatType() async {
+    return _dioService.callApi<BaseModel<List<DataModel>>>(
+      NetworkRequest(
+        path: ApiConstants.getEstatesTypes,
+        method: RequestMethod.get,
+      ),
+      mapper: (json) => BaseModel<List<DataModel>>.fromJson(
+        json,
+        jsonToModel: (raw) {
+          final list = raw as List<dynamic>;
+          return list.map((e) => DataModel.fromJson(e)).toList();
+        },
+      ),
     );
   }
 }

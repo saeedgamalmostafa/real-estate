@@ -12,5 +12,5 @@ import '../../../../core/network/network_service.dart';
 import '../../domain/imports/domain_imports.dart';
 
 part '../data_sources/more_remote_data_source.dart';
-part '../models/player_model.dart';
+part '../models/subscriptions_model.dart';
 part '../repositories/more_repository.dart';

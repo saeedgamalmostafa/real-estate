@@ -1,25 +1,12 @@
 part of '../imports/data_imports.dart';
 
 abstract class MoreRemoteDataSource {
-  Future<BaseModel<List<PlayerModel>>> fetchPlayers([String? searchQuery]);
-
   Future<BaseModel<UserModel>> editProfile(SignUpParams params);
+  Future<BaseModel<List<SubscriptionsModel>>> getSubscriptions();
 }
 
 class MoreRemoteDataSourceImpl implements MoreRemoteDataSource {
   final NetworkService _dioService = sl<NetworkService>();
-  @override
-  Future<BaseModel<List<PlayerModel>>> fetchPlayers(
-      [String? searchQuery]) async {
-    final NetworkRequest networkRequest = NetworkRequest(
-      path: ApiConstants.players,
-      method: RequestMethod.get,
-      queryParameters: {'search': searchQuery},
-    );
-    return await sl<NetworkService>().callApi(
-      networkRequest,
-    );
-  }
 
   @override
   Future<BaseModel<UserModel>> editProfile(SignUpParams params) async {
@@ -32,6 +19,23 @@ class MoreRemoteDataSourceImpl implements MoreRemoteDataSource {
       ),
       mapper: (json) => BaseModel.fromJson(json,
           jsonToModel: (rawData) => UserModel.fromJson(rawData)),
+    );
+  }
+
+  @override
+  Future<BaseModel<List<SubscriptionsModel>>> getSubscriptions() async {
+    return _dioService.callApi<BaseModel<List<SubscriptionsModel>>>(
+      NetworkRequest(
+        path: ApiConstants.getSubscriptions,
+        method: RequestMethod.get,
+      ),
+      mapper: (json) => BaseModel<List<SubscriptionsModel>>.fromJson(
+        json,
+        jsonToModel: (raw) {
+          final list = raw as List<dynamic>;
+          return list.map((e) => SubscriptionsModel.fromJson(e)).toList();
+        },
+      ),
     );
   }
 }

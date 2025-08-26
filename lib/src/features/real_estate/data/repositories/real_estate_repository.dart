@@ -1,8 +1,12 @@
 part of '../imports/data_imports.dart';
 
 abstract class RealEstateRepository {
-  Future<Result<BaseModel<List<PlayerEntity>>, Failure>> fetchPlayers(
-      [String? searchQuery]);
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getNeberhood(int id);
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getRegions();
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getDeedTypes();
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getEstate();
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getEntranceTypes();
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getEstatType();
 }
 
 class RealEstateRepositoryImpl implements RealEstateRepository {
@@ -11,11 +15,34 @@ class RealEstateRepositoryImpl implements RealEstateRepository {
   RealEstateRepositoryImpl({
     required this.remoteDataSource,
   });
+
   @override
-  Future<Result<BaseModel<List<PlayerEntity>>, Failure>> fetchPlayers(
-      [String? searchQuery]) async {
-    return await remoteDataSource
-        .fetchPlayers(searchQuery)
-        .handleCallbackWithFailure();
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getNeberhood(int id) {
+    return remoteDataSource.getNeberhood(id).handleCallbackWithFailure();
+  }
+
+  @override
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getRegions() async {
+    return remoteDataSource.getRegions().handleCallbackWithFailure();
+  }
+
+  @override
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getDeedTypes() async {
+    return remoteDataSource.getDeedTypes().handleCallbackWithFailure();
+  }
+
+  @override
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getEstate() async {
+    return remoteDataSource.getEstate().handleCallbackWithFailure();
+  }
+
+  @override
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getEntranceTypes() async {
+    return remoteDataSource.getEntranceTypes().handleCallbackWithFailure();
+  }
+
+  @override
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getEstatType() async {
+    return remoteDataSource.getEstatType().handleCallbackWithFailure();
   }
 }

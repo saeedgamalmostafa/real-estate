@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_base/src/config/language/locale_keys.g.dart';
 import 'package:flutter_base/src/config/res/assets.gen.dart';
 import 'package:flutter_base/src/config/res/color_manager.dart';
+import 'package:flutter_base/src/config/res/constants_manager.dart';
 import 'package:flutter_base/src/core/extensions/context_extension.dart';
 import 'package:flutter_base/src/core/extensions/global_scaffold.dart';
 
@@ -16,11 +17,15 @@ import 'package:flutter_base/src/core/helpers/validators.dart';
 import 'package:flutter_base/src/core/navigation/navigator.dart';
 import 'package:flutter_base/src/core/shared/base_state.dart';
 import 'package:flutter_base/src/core/widgets/buttons/loading_button.dart';
+import 'package:flutter_base/src/core/widgets/custom_messages.dart';
 import 'package:flutter_base/src/core/widgets/drop_down_button.dart';
 import 'package:flutter_base/src/core/widgets/image_widgets/cached_image.dart';
 import 'package:flutter_base/src/core/widgets/pick_files_widget.dart';
 import 'package:flutter_base/src/core/widgets/text_fields/default_text_field.dart';
+import 'package:flutter_base/src/features/auth/data/models/city_model.dart';
+import 'package:flutter_base/src/features/auth/domain/imports/domain_imports.dart';
 import 'package:flutter_base/src/features/map/presentation/imports/presentaion_imports.dart';
+import 'package:flutter_base/src/features/real_estate/domain/imports/domain_imports.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

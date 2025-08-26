@@ -1,10 +1,25 @@
 part of '../../imports/presentaion_imports.dart';
 
 class AddPropertyCubit extends Cubit<AddPropertyState> {
-  AddPropertyCubit() : super(const AddPropertyState());
+  final GetCitiesUseCase getCitiesUseCase;
+  final GetRegionsUseCase getRegionsUseCase;
+  final GetDeedTypesUseCase getDeedTypesUseCase;
+  final GetEntranceTypesUseCase getEntranceTypesUseCase;
+  final GetEstatTypeUseCase getEstatTypeUseCase;
+  final GetNeberhoodUseCase getNeberhoodUseCase;
+  final GetEstateUseCase getEstateUseCase;
+  AddPropertyCubit({
+    required this.getNeberhoodUseCase,
+    required this.getCitiesUseCase,
+    required this.getRegionsUseCase,
+    required this.getDeedTypesUseCase,
+    required this.getEntranceTypesUseCase,
+    required this.getEstatTypeUseCase,
+    required this.getEstateUseCase,
+  }) : super(const AddPropertyState());
 
   Future<void> pickFile(FileType type) async {
-    final picked = await Helpers.getDocument(); // returns File?
+    final picked = await Helpers.getDocument();
     if (picked == null) return;
 
     switch (type) {
@@ -66,7 +81,6 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  // optional helper to deduplicate by path
   List<File> _uniqueByPath(List<File> files) {
     final seen = <String>{};
     final out = <File>[];
@@ -74,5 +88,24 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
       if (seen.add(f.path)) out.add(f);
     }
     return out;
+  }
+
+// apis
+
+  Future<void> getCities() async {
+    // emit(state.copyWith(baseStatus: BaseStatus.loading));
+    final result = await getCitiesUseCase(1);
+    result.when(
+      (success) {
+        if (!success.isSuccess) {
+          AppSnackBar.show(success.responseMessage, kind: SnackKind.error);
+          return;
+        }
+        emit(state.copyWith(cities: success.data));
+      },
+      (error) {
+        AppSnackBar.show(error.responseMessage, kind: SnackKind.error);
+      },
+    );
   }
 }

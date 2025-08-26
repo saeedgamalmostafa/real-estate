@@ -2,7 +2,7 @@ part of 'profile_cubit.dart';
 
 class ProfileState extends Equatable {
   final List<File> files;
-  final List<CityModel> cities;
+  final List<DataModel> cities;
   final BaseStatus baseStatus;
   final int selectedCityId;
   const ProfileState({
@@ -14,7 +14,7 @@ class ProfileState extends Equatable {
 
   ProfileState copyWith({
     BaseStatus? baseStatus,
-    List<CityModel>? cities,
+    List<DataModel>? cities,
     List<File>? files,
     int? selectedCityId,
   }) {

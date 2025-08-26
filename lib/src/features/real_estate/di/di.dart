@@ -1,12 +1,11 @@
+import 'package:flutter_base/src/features/auth/domain/imports/domain_imports.dart';
+import 'package:flutter_base/src/features/real_estate/presentation/imports/presentaion_imports.dart';
+
 import '../../../config/res/constants_manager.dart';
 import '../data/imports/data_imports.dart';
 import '../domain/imports/domain_imports.dart';
 
-void setUpHomeDependencies() {
-  sl.registerLazySingleton<GetBooksUseCase>(
-    () => GetBooksUseCase(homeRepo: sl<RealEstateRepository>()),
-  );
-
+void setUpPropertyDependencies() {
   sl.registerLazySingleton<RealEstateRepository>(
     () => RealEstateRepositoryImpl(
       remoteDataSource: sl<RealEstateRemoteDataSource>(),
@@ -16,4 +15,42 @@ void setUpHomeDependencies() {
   sl.registerLazySingleton<RealEstateRemoteDataSource>(
     () => RealEstateRemoteDataSourceImpl(),
   );
+
+// use case
+
+  sl.registerLazySingleton<GetEstateUseCase>(
+    () => GetEstateUseCase(realEstateRepository: sl<RealEstateRepository>()),
+  );
+
+  sl.registerLazySingleton<GetEstatTypeUseCase>(
+    () => GetEstatTypeUseCase(realEstateRepository: sl<RealEstateRepository>()),
+  );
+
+  sl.registerLazySingleton<GetNeberhoodUseCase>(
+    () => GetNeberhoodUseCase(realEstateRepository: sl<RealEstateRepository>()),
+  );
+
+  sl.registerLazySingleton<GetRegionsUseCase>(
+    () => GetRegionsUseCase(realEstateRepository: sl<RealEstateRepository>()),
+  );
+
+  sl.registerLazySingleton<GetEntranceTypesUseCase>(
+    () => GetEntranceTypesUseCase(
+        realEstateRepository: sl<RealEstateRepository>()),
+  );
+
+  sl.registerLazySingleton<GetDeedTypesUseCase>(
+    () => GetDeedTypesUseCase(realEstateRepository: sl<RealEstateRepository>()),
+  );
+
+// cubits
+
+  sl.registerFactory<AddPropertyCubit>(() => AddPropertyCubit(
+      getDeedTypesUseCase: sl<GetDeedTypesUseCase>(),
+      getEntranceTypesUseCase: sl<GetEntranceTypesUseCase>(),
+      getEstatTypeUseCase: sl<GetEstatTypeUseCase>(),
+      getEstateUseCase: sl<GetEstateUseCase>(),
+      getRegionsUseCase: sl<GetRegionsUseCase>(),
+      getNeberhoodUseCase: sl<GetNeberhoodUseCase>(),
+      getCitiesUseCase: sl<GetCitiesUseCase>()));
 }

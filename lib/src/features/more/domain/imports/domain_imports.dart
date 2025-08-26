@@ -7,5 +7,5 @@ import '../../../../core/shared/base_model.dart';
 import '../../../../core/standard/use_case.dart';
 import '../../data/imports/data_imports.dart';
 
-part '../use_case/fetch_features_books_use_case.dart';
-part '../entities/player_entity.dart';
+part '../use_case/edit_profile_use_case.dart';
+part '../use_case/get_subs_use_case.dart';

@@ -63,10 +63,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 spacing: 20.sp,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  AppAssets.svg.realState.svg(
-                    height: 0.30.sh,
-                  ), // your logo SVG
-
+                  AppAssets.svg.realState.svg(height: 0.30.sh), // your logo SVG
                   Text(
                     "احفظ عقارك",
                     style: const TextStyle().bold.s20,

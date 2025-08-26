@@ -3,7 +3,7 @@ part of 'sign_up_cubit.dart';
 class SignUpState extends Equatable {
   final List<File> files;
   final bool aggredToTerms;
-  final List<CityModel> cities;
+  final List<DataModel> cities;
   final BaseStatus baseStatus;
   final int selectedCityId;
   final TermsModel? terms;
@@ -20,7 +20,7 @@ class SignUpState extends Equatable {
   SignUpState copyWith({
     TermsModel? terms,
     BaseStatus? baseStatus,
-    List<CityModel>? cities,
+    List<DataModel>? cities,
     bool? aggredToTerms,
     List<File>? files,
     int? selectedCityId,
