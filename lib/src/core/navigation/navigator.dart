@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_base/src/core/navigation/constants/imports_constants.dart';
+import 'package:flutter_base/src/core/navigation/helper/Interfaces/helper_imports.dart';
 
-import 'Constants/imports_constants.dart';
-import 'Helper/Interfaces/helper_imports.dart';
 import 'named_routes.dart';
 import 'page_router/imports_page_router_builder.dart';
 
