@@ -27,11 +27,12 @@ class LoginBodyWidget extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
+            const LangWidget(),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const LangWidget(),
                   SizedBox(height: 40.h),
                   const LoginForm(),
                 ],
@@ -157,7 +158,7 @@ class LoginForm extends StatelessWidget {
                 controller: context.read<LoginCubit>().emailOrPhoneController,
                 title: LocaleKeys.enterYourEmailOrMobileNumber,
                 prefixIcon: AppAssets.icons.perosnGreen.image(scale: 4),
-                validator: (val) => Validators.validateEmail(val),
+                validator: (val) => Validators.validateEmpty(val),
               ),
             ),
           ),
