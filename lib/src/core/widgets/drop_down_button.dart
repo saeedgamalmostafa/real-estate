@@ -175,27 +175,34 @@ class DefaultDropDownField<T> extends StatelessWidget {
               dropdownDecoratorProps: DropDownDecoratorProps(
                   baseStyle: const TextStyle(color: Colors.black).medium,
                   dropdownSearchDecoration: InputDecoration(
-                    filled: true,
-                    fillColor: Colors.white,
-                    prefixIcon: prefixIcon,
-                    contentPadding: EdgeInsets.symmetric(horizontal: 10.w),
-                    hintText: hint,
-                    hintStyle:
-                        const TextStyle(color: AppColors.hintText, fontSize: 12)
-                            .medium,
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: Colors.grey.shade200),
-                      borderRadius: borderRadius ?? BorderRadius.circular(12),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: const BorderSide(color: AppColors.primary),
-                      borderRadius: borderRadius ?? BorderRadius.circular(12),
-                    ),
-                    border: OutlineInputBorder(
-                      borderSide: const BorderSide(color: AppColors.primary),
-                      borderRadius: borderRadius ?? BorderRadius.circular(12),
-                    ),
-                  )),
+                      filled: true,
+                      fillColor: Colors.white,
+                      prefixIcon: prefixIcon,
+                      contentPadding: EdgeInsets.symmetric(horizontal: 10.w),
+                      hintText: hint,
+                      hintStyle: const TextStyle(
+                              color: AppColors.hintText, fontSize: 12)
+                          .medium,
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.grey.shade200),
+                        borderRadius: borderRadius ?? BorderRadius.circular(12),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: const BorderSide(color: AppColors.primary),
+                        borderRadius: borderRadius ?? BorderRadius.circular(12),
+                      ),
+                      border: OutlineInputBorder(
+                        borderSide: const BorderSide(color: AppColors.primary),
+                        borderRadius: borderRadius ?? BorderRadius.circular(12),
+                      ),
+                      errorStyle: const TextStyle()
+                          .medium
+                          .copyWith(color: Colors.red)
+                          .s8,
+                      errorBorder: OutlineInputBorder(
+                        borderSide: const BorderSide(color: AppColors.error),
+                        borderRadius: borderRadius ?? BorderRadius.circular(12),
+                      ))),
               dropdownBuilder: dropdownBuilder,
               compareFn: (item, selectedItem) => item == selectedItem,
               dropdownButtonProps: DropdownButtonProps(

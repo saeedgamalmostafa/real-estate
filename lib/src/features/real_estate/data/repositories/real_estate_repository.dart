@@ -7,6 +7,7 @@ abstract class RealEstateRepository {
   Future<Result<BaseModel<List<DataModel>>, Failure>> getEstate();
   Future<Result<BaseModel<List<DataModel>>, Failure>> getEntranceTypes();
   Future<Result<BaseModel<List<DataModel>>, Failure>> getEstatType();
+  Future<Result<BaseModel, Failure>> addProperty(AddPropertyParams param);
 }
 
 class RealEstateRepositoryImpl implements RealEstateRepository {
@@ -44,5 +45,11 @@ class RealEstateRepositoryImpl implements RealEstateRepository {
   @override
   Future<Result<BaseModel<List<DataModel>>, Failure>> getEstatType() async {
     return remoteDataSource.getEstatType().handleCallbackWithFailure();
+  }
+
+  @override
+  Future<Result<BaseModel, Failure>> addProperty(
+      AddPropertyParams param) async {
+    return remoteDataSource.addProperty(param).handleCallbackWithFailure();
   }
 }

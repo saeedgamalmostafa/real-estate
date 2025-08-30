@@ -183,6 +183,8 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
                       )
                     : BorderSide.none,
               ),
+              errorStyle:
+                  const TextStyle().medium.copyWith(color: Colors.red).s8,
               errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(AppCircular.r10),
                 borderSide: const BorderSide(color: Colors.red),

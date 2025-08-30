@@ -7,6 +7,7 @@ abstract class RealEstateRemoteDataSource {
   Future<BaseModel<List<DataModel>>> getEstate();
   Future<BaseModel<List<DataModel>>> getEntranceTypes();
   Future<BaseModel<List<DataModel>>> getEstatType();
+  Future<BaseModel> addProperty(AddPropertyParams params);
 }
 
 class RealEstateRemoteDataSourceImpl implements RealEstateRemoteDataSource {
@@ -112,6 +113,18 @@ class RealEstateRemoteDataSourceImpl implements RealEstateRemoteDataSource {
           return list.map((e) => DataModel.fromJson(e)).toList();
         },
       ),
+    );
+  }
+
+  @override
+  Future<BaseModel> addProperty(AddPropertyParams params) async {
+    return _dioService.callApi<BaseModel>(
+      NetworkRequest(
+        path: ApiConstants.addRealEstate,
+        method: RequestMethod.post,
+        body: params.toJson(),
+      ),
+      mapper: (json) => BaseModel.fromJson(json, jsonToModel: (rawData) {}),
     );
   }
 }

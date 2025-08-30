@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter_base/src/core/error/failure.dart';
 import 'package:flutter_base/src/features/auth/data/models/city_model.dart';

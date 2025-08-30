@@ -1,6 +1,8 @@
 import 'dart:io';
+import 'package:flutter_base/src/config/language/locale_keys.g.dart';
 import 'package:flutter_base/src/config/res/color_manager.dart';
 import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
+import 'package:flutter_base/src/core/extensions/validate_form_field.dart';
 import 'package:flutter_base/src/core/extensions/widget_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +30,9 @@ class PickFilesWidget<T extends Cubit<U>, U> extends StatelessWidget {
   final bool allowMultiple;
   final EdgeInsetsGeometry? margin;
 
+  final bool isImagesRequired;
+  final bool isFilesRequired;
+
   const PickFilesWidget({
     super.key,
     required this.title,
@@ -35,7 +40,8 @@ class PickFilesWidget<T extends Cubit<U>, U> extends StatelessWidget {
     required this.onTap,
     this.margin,
     this.allowMultiple = true,
-
+    this.isImagesRequired = false,
+    this.isFilesRequired = false,
     // files
     this.singleFileSelector,
     this.multiFileSelector,
@@ -134,7 +140,16 @@ class PickFilesWidget<T extends Cubit<U>, U> extends StatelessWidget {
               ],
             ],
           ),
-        );
+        ).toFormField(validator: (v) {
+          if (isFilesRequired && files.isEmpty) {
+            return LocaleKeys.fillField;
+          }
+          if (isImagesRequired && images.isEmpty) {
+            return LocaleKeys.fillField;
+          }
+
+          return null;
+        });
       },
     );
   }

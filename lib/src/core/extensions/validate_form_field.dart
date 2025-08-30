@@ -1,10 +1,8 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_base/src/core/extensions/sized_box_helper.dart';
 import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
 
 import '../../config/res/app_sizes.dart';
-import '../../config/res/assets.gen.dart';
 import '../../config/res/color_manager.dart';
 
 // Define the extension method
@@ -43,10 +41,8 @@ extension FormFieldExtension on Widget {
                   AppSize.sW4.szW,
                   Text(
                     validateState.errorText ?? "",
-                    style: const TextStyle()
-                        .regular
-                        .copyWith(color:Colors.red)
-                        .s10,
+                    style:
+                        const TextStyle().medium.copyWith(color: Colors.red).s8,
                   ),
                 ],
               ),

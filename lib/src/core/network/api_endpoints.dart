@@ -18,4 +18,8 @@ class ApiConstants {
 
   static const String getSubscriptions =
       'Subscriptions/Subscriptions/GetSubscriptions';
+
+  // real estate
+
+  static const String addRealEstate = 'Systeam/Systeam/AddRealEState';
 }
