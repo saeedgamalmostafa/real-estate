@@ -6,6 +6,7 @@ import 'package:flutter_base/src/config/res/constants_manager.dart';
 import 'package:flutter_base/src/core/network/backend_configuation.dart';
 import 'package:flutter_base/src/core/network/extensions.dart';
 import 'package:flutter_base/src/core/shared/base_model.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../config/language/locale_keys.g.dart';
 import '../error/exceptions.dart';
@@ -36,7 +37,7 @@ class DioService implements NetworkService {
       _dio.interceptors.add(ConfigurationInterceptor());
     }
     if (kDebugMode) {
-      _dio.interceptors.add(LoggerInterceptor());
+      _dio.interceptors.add(PrettyDioLogger());
     }
   }
 
