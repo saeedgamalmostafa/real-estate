@@ -129,13 +129,13 @@ class AddPropertyCubit extends Cubit<AddPropertyState>
       streetWidth1: int.parse(state.streetControllers[0].text),
       streetWidth2: state.streetControllers.length > 1
           ? int.parse(state.streetControllers[1].text)
-          : null,
+          : 0,
       streetWidth3: state.streetControllers.length > 2
           ? int.parse(state.streetControllers[2].text)
-          : null,
+          : 0,
       streetWidth4: state.streetControllers.length > 3
           ? int.parse(state.streetControllers[3].text)
-          : null,
+          : 0,
       price: double.parse(priceController.text),
       annualIncome: double.parse(annualIncomeController.text),
       details: descriptionController.text,

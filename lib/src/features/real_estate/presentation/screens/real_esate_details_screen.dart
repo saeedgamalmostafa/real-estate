@@ -33,7 +33,7 @@ class RealEsateDetailsScreen extends StatelessWidget {
 
       // Only body scrolls
       body: BlocProvider(
-        create: (context) => RealEstateCubit(),
+        create: (context) => RealEstateCubit(getAllPropertiesUseCase: sl()),
         child: const RealEsateDetailsBody(),
       ),
     );

@@ -5,9 +5,12 @@ class RealEstateScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      appBar: MapAppBar(),
-      body: RealEstateBody(),
+    return BlocProvider(
+      create: (context) => sl<RealEstateCubit>()..getAllProperties(),
+      child: const Scaffold(
+        appBar: MapAppBar(),
+        body: RealEstateBody(),
+      ),
     );
   }
 }

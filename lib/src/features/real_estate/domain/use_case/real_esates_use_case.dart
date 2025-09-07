@@ -2,6 +2,7 @@ part of '../imports/domain_imports.dart';
 
 class GetNeberhoodUseCase implements UseCase<BaseModel<List<DataModel>>, int> {
   final RealEstateRepository realEstateRepository;
+
   GetNeberhoodUseCase({required this.realEstateRepository});
 
   @override
@@ -13,6 +14,7 @@ class GetNeberhoodUseCase implements UseCase<BaseModel<List<DataModel>>, int> {
 class GetRegionsUseCase
     implements UseCaseWithoutParam<BaseModel<List<DataModel>>> {
   final RealEstateRepository realEstateRepository;
+
   GetRegionsUseCase({required this.realEstateRepository});
 
   @override
@@ -24,6 +26,7 @@ class GetRegionsUseCase
 class GetDeedTypesUseCase
     implements UseCaseWithoutParam<BaseModel<List<DataModel>>> {
   final RealEstateRepository realEstateRepository;
+
   GetDeedTypesUseCase({required this.realEstateRepository});
 
   @override
@@ -35,6 +38,7 @@ class GetDeedTypesUseCase
 class GetEstateUseCase
     implements UseCaseWithoutParam<BaseModel<List<DataModel>>> {
   final RealEstateRepository realEstateRepository;
+
   GetEstateUseCase({required this.realEstateRepository});
 
   @override
@@ -46,6 +50,7 @@ class GetEstateUseCase
 class GetEntranceTypesUseCase
     implements UseCaseWithoutParam<BaseModel<List<DataModel>>> {
   final RealEstateRepository realEstateRepository;
+
   GetEntranceTypesUseCase({required this.realEstateRepository});
 
   @override
@@ -57,6 +62,7 @@ class GetEntranceTypesUseCase
 class GetEstatTypeUseCase
     implements UseCaseWithoutParam<BaseModel<List<DataModel>>> {
   final RealEstateRepository realEstateRepository;
+
   GetEstatTypeUseCase({required this.realEstateRepository});
 
   @override
@@ -65,8 +71,21 @@ class GetEstatTypeUseCase
   }
 }
 
+class GetAllPropertiesUseCase
+    implements UseCaseWithoutParam<BaseModel<List<PropertyDetailsModel>>> {
+  final RealEstateRepository getAllPropertiesRepository;
+
+  GetAllPropertiesUseCase({required this.getAllPropertiesRepository});
+
+  @override
+  Future<Result<BaseModel<List<PropertyDetailsModel>>, Failure>> call() async {
+    return await getAllPropertiesRepository.getAllProperties();
+  }
+}
+
 class AddPropertyUseCase implements UseCase<BaseModel, AddPropertyParams> {
   final RealEstateRepository realEstateRepository;
+
   AddPropertyUseCase({required this.realEstateRepository});
 
   @override

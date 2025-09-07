@@ -5,6 +5,7 @@ class RealEstateState extends Equatable {
 
   final List<File> propertyImages;
   final List<File> aerialImages;
+  final List<PropertyDetailsModel> properties;
 
   final File? approvedPlanFile;
   final File? propertyMapFile;
@@ -20,6 +21,7 @@ class RealEstateState extends Equatable {
     this.propertyMapFile,
     this.otherFile,
     this.propertyImages = const [],
+    this.properties = const [],
     this.aerialImages = const [],
     this.removeApprovedPlanFile = false,
     this.removePropertyMapFile = false,
@@ -36,6 +38,7 @@ class RealEstateState extends Equatable {
     bool? removePropertyMapFile,
     bool? removeOtherFile,
     List<File>? aerialImages,
+    List<PropertyDetailsModel>? properties,
   }) {
     // New remove intent (one-shot)
     final removeApproved = removeApprovedPlanFile == true;
@@ -54,6 +57,7 @@ class RealEstateState extends Equatable {
       otherFile: nextOther,
       propertyImages: propertyImages ?? this.propertyImages,
       aerialImages: aerialImages ?? this.aerialImages,
+      properties: properties ?? this.properties,
       removeApprovedPlanFile: false,
       removePropertyMapFile: false,
       removeOtherFile: false,
@@ -63,8 +67,10 @@ class RealEstateState extends Equatable {
   // Convenience
   RealEstateState clearApprovedPlanFile() =>
       copyWith(removeApprovedPlanFile: true);
+
   RealEstateState clearPropertyMapFile() =>
       copyWith(removePropertyMapFile: true);
+
   RealEstateState clearOtherFile() => copyWith(removeOtherFile: true);
 
   @override
@@ -77,6 +83,7 @@ class RealEstateState extends Equatable {
         removePropertyMapFile,
         removeOtherFile,
         propertyImages,
+        properties,
         aerialImages
       ];
 }

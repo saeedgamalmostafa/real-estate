@@ -1,7 +1,27 @@
 part of '../../imports/presentaion_imports.dart';
 
 class RealEstateCubit extends Cubit<RealEstateState> {
-  RealEstateCubit() : super(const RealEstateState());
+  RealEstateCubit({required this.getAllPropertiesUseCase})
+      : super(const RealEstateState());
+
+  final GetAllPropertiesUseCase getAllPropertiesUseCase;
+
+  Future<void> getAllProperties() async {
+    final result = await getAllPropertiesUseCase();
+
+    result.when(
+      (data) {
+        emit(state.copyWith(
+          properties: data.data ?? [],
+        ));
+      },
+      (error) {
+        emit(state.copyWith(
+          status: BaseStatus.error,
+        ));
+      },
+    );
+  }
 
   Future<void> pickFile(FileType type) async {
     final picked = await Helpers.getDocument(); // returns File?

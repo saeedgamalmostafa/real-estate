@@ -86,7 +86,7 @@ class ProfileForm extends StatelessWidget {
               Expanded(
                 flex: 2,
                 child: DefaultTextField(
-                  validator: (val) => Validators.validatePhone(val),
+                  validator: (val) => Validators.validateEmpty(val),
                   controller: cubit.phoneController,
                   inputType: TextInputType.phone,
                   title: LocaleKeys.phoneNumber,

@@ -35,13 +35,13 @@ class PropertyCardWidget extends StatelessWidget {
               CachedImage(
                   height: 120.h,
                   url:
-                      'https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200'),
+                  'https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200'),
               Positioned(
                 top: 10,
                 right: 10,
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
                     color: AppColors.secondary,
                     borderRadius: BorderRadius.circular(14),

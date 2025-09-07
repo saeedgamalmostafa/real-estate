@@ -2,11 +2,19 @@ part of '../imports/data_imports.dart';
 
 abstract class RealEstateRemoteDataSource {
   Future<BaseModel<List<DataModel>>> getNeberhood(int id);
+
   Future<BaseModel<List<DataModel>>> getRegions();
+
   Future<BaseModel<List<DataModel>>> getDeedTypes();
+
   Future<BaseModel<List<DataModel>>> getEstate();
+
   Future<BaseModel<List<DataModel>>> getEntranceTypes();
+
   Future<BaseModel<List<DataModel>>> getEstatType();
+
+  Future<BaseModel<List<PropertyDetailsModel>>> getAllProperties();
+
   Future<BaseModel> addProperty(AddPropertyParams params);
 }
 
@@ -111,6 +119,23 @@ class RealEstateRemoteDataSourceImpl implements RealEstateRemoteDataSource {
         jsonToModel: (raw) {
           final list = raw as List<dynamic>;
           return list.map((e) => DataModel.fromJson(e)).toList();
+        },
+      ),
+    );
+  }
+
+  @override
+  Future<BaseModel<List<PropertyDetailsModel>>> getAllProperties() async {
+    return _dioService.callApi<BaseModel<List<PropertyDetailsModel>>>(
+      NetworkRequest(
+        path: "${ApiConstants.getProperties}?UserId=${sl<UserModel>().id}",
+        method: RequestMethod.get,
+      ),
+      mapper: (json) => BaseModel<List<PropertyDetailsModel>>.fromJson(
+        json,
+        jsonToModel: (raw) {
+          final list = raw as List<dynamic>;
+          return list.map((e) => PropertyDetailsModel.fromJson(e)).toList();
         },
       ),
     );

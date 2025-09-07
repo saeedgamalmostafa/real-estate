@@ -22,4 +22,5 @@ class ApiConstants {
   // real estate
 
   static const String addRealEstate = 'Systeam/Systeam/AddRealEState';
+  static const String getProperties = 'Systeam/Systeam/GetRealEstate';
 }

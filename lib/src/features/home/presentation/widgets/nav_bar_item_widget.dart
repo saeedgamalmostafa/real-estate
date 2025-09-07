@@ -31,7 +31,7 @@ class NavBarItemWidget extends StatelessWidget {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
         return Column(
-          spacing: AppSize.sH8,
+          spacing: AppSize.sH4,
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
