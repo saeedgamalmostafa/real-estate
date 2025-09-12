@@ -36,7 +36,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
 
-import '../models/property_card_model.dart';
 import '../models/property_details_model.dart';
 
 part '../cubit/real_esate/real_esate_cubit.dart';

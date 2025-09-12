@@ -59,15 +59,15 @@ class GetEntranceTypesUseCase
   }
 }
 
-class GetEstatTypeUseCase
+class GetEstatTypeLookupUseCase
     implements UseCaseWithoutParam<BaseModel<List<DataModel>>> {
   final RealEstateRepository realEstateRepository;
 
-  GetEstatTypeUseCase({required this.realEstateRepository});
+  GetEstatTypeLookupUseCase({required this.realEstateRepository});
 
   @override
   Future<Result<BaseModel<List<DataModel>>, Failure>> call() async {
-    return await realEstateRepository.getEstatType();
+    return await realEstateRepository.getEstatTypeLookup();
   }
 }
 

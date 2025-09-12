@@ -6,7 +6,9 @@ class AddPropertyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const MainAppBar(),
+      appBar: const MainAppBar(
+        canBack: true,
+      ),
       body: BlocProvider(
         create: (context) => sl<AddPropertyCubit>(),
         child: const AddPropertyBody(),
@@ -218,6 +220,39 @@ class DropDownFieldsWidget extends StatelessWidget {
               ),
             ],
           ),
+          if (state.selectedEstate?.id == 1 || state.selectedEstate?.id == 2)
+            DefaultDropDownField<DataModel>(
+              label: "النوع",
+              hint: "النوع",
+              dropDownType: DropDownType.menu,
+              selectedItem: state.selectedEstateType,
+              onChanged: (v) => cubit.onEstateTypeSelected(v),
+              itemAsString: (v) => v?.localName ?? '',
+              asyncItems: (f) async {
+                return state.estateTypes;
+              },
+              suffixIcon: const Icon(
+                Icons.arrow_drop_down,
+                color: AppColors.secondary,
+              ),
+              // validator: (v) => Validators.validateDropDown(v),
+            ),
+          if (state.selectedEstateType?.id == 4 ||
+              state.selectedEstateType?.id == 5)
+            DefaultTextField(
+              title: "عدد الشقق",
+              label: "عدد الشقق",
+              inputType: TextInputType.number,
+              controller: context.read<AddPropertyCubit>().nameController,
+            ),
+          if (state.selectedEstateType?.id == 4 ||
+              state.selectedEstateType?.id == 5)
+            DefaultTextField(
+              title: "عدد الادوار",
+              label: "عدد الادوار",
+              inputType: TextInputType.number,
+              controller: context.read<AddPropertyCubit>().nameController,
+            ),
           Row(
             spacing: 8.sp,
             children: [

@@ -231,7 +231,7 @@ class MapAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: preferredSize.height,
+      height: 150.h,
       color: AppColors.appBarBackground,
       child: const MapAppBarBody(),
     );
@@ -347,7 +347,7 @@ class MapAppBarBody extends StatelessWidget {
               ],
             ),
           ),
-          const FilterChipsBar(),
+          // const FilterChipsBar(),
           AppSize.sH4.szH,
         ],
       ),
@@ -355,63 +355,63 @@ class MapAppBarBody extends StatelessWidget {
   }
 }
 
-class FilterChipsBar extends StatefulWidget {
-  const FilterChipsBar({super.key});
+// class FilterChipsBar extends StatefulWidget {
+//   const FilterChipsBar({super.key});
 
-  @override
-  State<FilterChipsBar> createState() => _FilterChipsBarState();
-}
+//   @override
+//   State<FilterChipsBar> createState() => _FilterChipsBarState();
+// }
 
-class _FilterChipsBarState extends State<FilterChipsBar> {
-  int selectedIndex = 0;
+// class _FilterChipsBarState extends State<FilterChipsBar> {
+//   int selectedIndex = 0;
 
-  final List<String> filters = [
-    'فلل',
-    'شقق',
-    'شقق',
-    'ابراج سكنية',
-    'اراضي زراعية',
-    'شقق',
-  ];
+//   final List<String> filters = [
+//     'فلل',
+//     'شقق',
+//     'شقق',
+//     'ابراج سكنية',
+//     'اراضي زراعية',
+//     'شقق',
+//   ];
 
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 34.h,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: filters.length,
-        separatorBuilder: (_, __) => SizedBox(width: 8.w),
-        padding: EdgeInsets.symmetric(horizontal: 8.w),
-        itemBuilder: (context, index) {
-          final isSelected = selectedIndex == index;
-          return GestureDetector(
-            onTap: () {
-              setState(() {
-                selectedIndex = index;
-              });
-            },
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
-              decoration: BoxDecoration(
-                color: isSelected ? AppColors.primary : Colors.white,
-                border: Border.all(color: AppColors.primary),
-                borderRadius: BorderRadius.circular(10.r),
-              ),
-              child: Center(
-                child: Text(
-                  filters[index],
-                  style: TextStyle(
-                    color: isSelected ? Colors.white : AppColors.primary,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return SizedBox(
+//       height: 34.h,
+//       child: ListView.separated(
+//         scrollDirection: Axis.horizontal,
+//         itemCount: filters.length,
+//         separatorBuilder: (_, __) => SizedBox(width: 8.w),
+//         padding: EdgeInsets.symmetric(horizontal: 8.w),
+//         itemBuilder: (context, index) {
+//           final isSelected = selectedIndex == index;
+//           return GestureDetector(
+//             onTap: () {
+//               setState(() {
+//                 selectedIndex = index;
+//               });
+//             },
+//             child: Container(
+//               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+//               decoration: BoxDecoration(
+//                 color: isSelected ? AppColors.primary : Colors.white,
+//                 border: Border.all(color: AppColors.primary),
+//                 borderRadius: BorderRadius.circular(10.r),
+//               ),
+//               child: Center(
+//                 child: Text(
+//                   filters[index],
+//                   style: TextStyle(
+//                     color: isSelected ? Colors.white : AppColors.primary,
+//                     fontSize: 14.sp,
+//                     fontWeight: FontWeight.w500,
+//                   ),
+//                 ),
+//               ),
+//             ),
+//           );
+//         },
+//       ),
+//     );
+//   }
+// }

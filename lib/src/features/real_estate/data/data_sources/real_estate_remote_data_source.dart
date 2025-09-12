@@ -11,7 +11,7 @@ abstract class RealEstateRemoteDataSource {
 
   Future<BaseModel<List<DataModel>>> getEntranceTypes();
 
-  Future<BaseModel<List<DataModel>>> getEstatType();
+  Future<BaseModel<List<DataModel>>> getEstatTypeLookup();
 
   Future<BaseModel<List<PropertyDetailsModel>>> getAllProperties();
 
@@ -108,7 +108,7 @@ class RealEstateRemoteDataSourceImpl implements RealEstateRemoteDataSource {
   }
 
   @override
-  Future<BaseModel<List<DataModel>>> getEstatType() async {
+  Future<BaseModel<List<DataModel>>> getEstatTypeLookup() async {
     return _dioService.callApi<BaseModel<List<DataModel>>>(
       NetworkRequest(
         path: ApiConstants.getEstatesTypes,

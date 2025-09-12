@@ -11,7 +11,7 @@ abstract class RealEstateRepository {
 
   Future<Result<BaseModel<List<DataModel>>, Failure>> getEntranceTypes();
 
-  Future<Result<BaseModel<List<DataModel>>, Failure>> getEstatType();
+  Future<Result<BaseModel<List<DataModel>>, Failure>> getEstatTypeLookup();
 
   Future<Result<BaseModel<List<PropertyDetailsModel>>, Failure>>
       getAllProperties();
@@ -52,8 +52,9 @@ class RealEstateRepositoryImpl implements RealEstateRepository {
   }
 
   @override
-  Future<Result<BaseModel<List<DataModel>>, Failure>> getEstatType() async {
-    return remoteDataSource.getEstatType().handleCallbackWithFailure();
+  Future<Result<BaseModel<List<DataModel>>, Failure>>
+      getEstatTypeLookup() async {
+    return remoteDataSource.getEstatTypeLookup().handleCallbackWithFailure();
   }
 
   @override

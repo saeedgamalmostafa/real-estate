@@ -44,9 +44,7 @@ class App extends StatelessWidget {
             navigatorObservers: [AppNavigationObserver()],
             theme: AppTheme.light,
             builder: (context, child) {
-              return OfflineWidget(
-                child: FullScreenLoadingManager(child: child!),
-              );
+              return FullScreenLoadingManager(child: child!);
             },
           ),
         );

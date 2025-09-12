@@ -194,8 +194,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 }
 
 class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const MainAppBar({super.key});
-
+  const MainAppBar({super.key, this.canBack = false});
+  final bool canBack;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -207,7 +207,9 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
           bottomLeft: Radius.circular(30.r),
         ),
       ),
-      child: const MainAppBarBody(),
+      child: MainAppBarBody(
+        canBack: canBack,
+      ),
     );
   }
 
@@ -252,8 +254,9 @@ class CustomAppBarBody extends StatelessWidget {
 class MainAppBarBody extends StatelessWidget {
   const MainAppBarBody({
     super.key,
+    this.canBack = false,
   });
-
+  final bool canBack;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -279,17 +282,25 @@ class MainAppBarBody extends StatelessWidget {
                 ),
               ),
             ),
-            CircleAvatar(
-              radius: 25.r,
-              child: CachedImage(
-                borderColor: AppColors.primary,
-                borderWidth: 2,
-                borderRadius: BorderRadius.circular(30.r),
-                url:
-                    'https://t3.ftcdn.net/jpg/02/99/04/20/360_F_299042079_vGBD7wIlSeNl7vOevWHiL93G4koMM967.jpg',
-                fit: BoxFit.cover,
-              ),
-            ),
+            canBack
+                ? InkWell(
+                    onTap: () {
+                      Go.back();
+                    },
+                    child: AppAssets.svg.arrowBack
+                        .svg(matchTextDirection: true)
+                        .paddingSymmetric(horizontal: 10.w))
+                : CircleAvatar(
+                    radius: 25.r,
+                    child: CachedImage(
+                      borderColor: AppColors.primary,
+                      borderWidth: 2,
+                      borderRadius: BorderRadius.circular(30.r),
+                      url:
+                          'https://t3.ftcdn.net/jpg/02/99/04/20/360_F_299042079_vGBD7wIlSeNl7vOevWHiL93G4koMM967.jpg',
+                      fit: BoxFit.cover,
+                    ),
+                  ),
           ],
         ),
       ),

@@ -6,7 +6,7 @@ class AddPropertyCubit extends Cubit<AddPropertyState>
   final GetRegionsUseCase getRegionsUseCase;
   final GetDeedTypesUseCase getDeedTypesUseCase;
   final GetEntranceTypesUseCase getEntranceTypesUseCase;
-  final GetEstatTypeUseCase getEstatTypeUseCase;
+  final GetEstatTypeLookupUseCase getEstatTypeLookupUseCase;
   final GetNeberhoodUseCase getNeberhoodUseCase;
   final GetEstateUseCase getEstateUseCase;
   final AddPropertyUseCase addPropertyUseCase;
@@ -18,7 +18,7 @@ class AddPropertyCubit extends Cubit<AddPropertyState>
     required this.getRegionsUseCase,
     required this.getDeedTypesUseCase,
     required this.getEntranceTypesUseCase,
-    required this.getEstatTypeUseCase,
+    required this.getEstatTypeLookupUseCase,
     required this.getEstateUseCase,
   }) : super(const AddPropertyState()) {
     loadInitialData();
@@ -144,6 +144,8 @@ class AddPropertyCubit extends Cubit<AddPropertyState>
       propertySketchImg: state.propertyMapFile,
       aerialPhotoImgs: state.aerialImages,
       additionalFile: state.otherFile,
+
+      /// TODO : add property appartment number and floot number.
     ));
     result.when(
       (success) {
@@ -266,7 +268,7 @@ class AddPropertyCubit extends Cubit<AddPropertyState>
   }
 
   Future<void> loadEstateTypes() async {
-    final result = await getEntranceTypesUseCase();
+    final result = await getEstatTypeLookupUseCase();
 
     result.when(
       (data) {
@@ -353,6 +355,8 @@ mixin AddPropertyControllers {
   final annualIncomeController = TextEditingController();
   final priceController = TextEditingController();
   final descriptionController = TextEditingController();
+  final propertyAppartmentsNumberController = TextEditingController();
+  final propertyFloorsNumberController = TextEditingController();
 
   void dispose() {
     nameController.dispose();
@@ -361,5 +365,7 @@ mixin AddPropertyControllers {
     annualIncomeController.dispose();
     priceController.dispose();
     descriptionController.dispose();
+    propertyAppartmentsNumberController.dispose();
+    propertyFloorsNumberController.dispose();
   }
 }
