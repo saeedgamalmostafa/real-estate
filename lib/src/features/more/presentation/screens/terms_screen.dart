@@ -6,7 +6,7 @@ class TermsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const MainAppBar(),
+      appBar: const MainAppBar(canBack: true,),
       body: BlocProvider(
         create: (context) => sl<MoreCubit>()..getTerms(5),
         child: const TermsScreenBody(),
@@ -70,7 +70,9 @@ class AboutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const MainAppBar(),
+      appBar: const MainAppBar(
+        canBack: true,
+      ),
       body: BlocProvider(
         create: (context) => sl<MoreCubit>()..getTerms(7),
         child: const AboutScreenBody(),
@@ -133,7 +135,7 @@ class PrivacyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const MainAppBar(),
+      appBar: const MainAppBar(canBack: true,),
       body: BlocProvider(
         create: (context) => sl<MoreCubit>()..getTerms(6),
         child: const PivacyScreenBody(),

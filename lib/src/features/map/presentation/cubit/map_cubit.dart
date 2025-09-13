@@ -1,11 +1,61 @@
 part of '../imports/presentaion_imports.dart';
 
 class MapCubit extends Cubit<MapState> {
-  MapCubit() : super(MapState.initial()) {
-    load();
-  }
+  MapCubit({required this.getAllPropertiesUseCase,required this.getEstateUseCase}) : super(MapState.initial());
 
   GoogleMapController? controller;
+  final GetAllPropertiesUseCase getAllPropertiesUseCase;
+  final GetEstateUseCase getEstateUseCase;
+
+  init() async {
+    await getAllProperties().then(
+      (value) {
+        load();
+      },
+    );
+    loadEstates();
+  }
+
+  Future<void> getAllProperties() async {
+    emit(state.copyWith(status: BaseStatus.loading));
+    final result = await getAllPropertiesUseCase(
+        GetAllPropertiesUseCaseWithFilter(typeId: null));
+
+    result.when(
+      (data) {
+        emit(state.copyWith(
+          properties: data.data ?? [],
+          status: BaseStatus.success,
+        ));
+      },
+      (error) {
+        emit(state.copyWith(
+          status: BaseStatus.error,
+        ));
+      },
+    );
+  }
+
+
+  Future<void> loadEstates() async {
+    emit(state.copyWith(estatesStatus: BaseStatus.loading));
+    final result = await getEstateUseCase();
+
+    result.when(
+          (data) {
+        emit(state.copyWith(
+          estateTypes: data.data ?? [],
+          estatesStatus: BaseStatus.success,
+        ));
+      },
+          (error) {
+        emit(state.copyWith(
+          estatesStatus: BaseStatus.error,
+        ));
+      },
+    );
+  }
+
 
   final initialCamera = const CameraPosition(
     target: LatLng(21.543333, 39.172779), // Jeddah-ish
@@ -17,38 +67,70 @@ class MapCubit extends Cubit<MapState> {
 
     try {
       // Example seed data (Jeddah/Makkah area)
-      final items = <MapListing>[
-        const MapListing(
-          id: '1',
-          lat: 21.543333, lng: 39.172779, price: 95450,
-          color: Color(0xFF2BB673), icon: Icons.weekend_rounded, // green
+      // final testItems = <MapListing>[
+      //   const MapListing(
+      //     id: '1',
+      //     lat: 21.543333,
+      //     lng: 39.172779,
+      //     price: 95450,
+      //     color: Color(0xFF2BB673),
+      //     icon: Icons.weekend_rounded, // green
+      //   ),
+      //   const MapListing(
+      //     id: '2',
+      //     lat: 21.489,
+      //     lng: 39.182,
+      //     price: 95450,
+      //     color: Color(0xFFE74C3C),
+      //     icon: Icons.weekend_rounded, // red
+      //   ),
+      //   const MapListing(
+      //     id: '3',
+      //     lat: 21.425,
+      //     lng: 39.825,
+      //     price: 95450,
+      //     color: Color(0xFF3498DB),
+      //     icon: Icons.weekend_rounded, // blue
+      //   ),
+      //   const MapListing(
+      //     id: '4',
+      //     lat: 21.35,
+      //     lng: 39.85,
+      //     price: 95450,
+      //     color: Color(0xFFF1C40F),
+      //     icon: Icons.weekend_rounded, // yellow
+      //   ),
+      //   const MapListing(
+      //     id: '5',
+      //     lat: 21.6,
+      //     lng: 39.6,
+      //     price: 95450,
+      //     color: Color(0xFF8E44AD),
+      //     icon: Icons.weekend_rounded, // purple
+      //   ),
+      //   const MapListing(
+      //     id: '6',
+      //     lat: 21.42,
+      //     lng: 39.48,
+      //     price: 95450,
+      //     color: Color(0xFF7F8C8D),
+      //     icon: Icons.weekend_rounded, // grey
+      //   ),
+      // ];
+      if (kDebugMode) {
+        print("state.properties?.length ${state.properties?.length}");
+      }
+      final items = List.generate(
+        state.properties?.length ?? 0,
+        (index) => MapListing(
+          id: state.properties?[index].id.toString() ?? '',
+          lat: state.properties?[index].lat?.toDouble() ?? 0,
+          lng: state.properties?[index].lng?.toDouble() ?? 0,
+          price: state.properties?[index].price?.toInt() ?? 0,
+          color: getRandomColor(),
+          icon: Icons.weekend_rounded, // green
         ),
-        const MapListing(
-          id: '2',
-          lat: 21.489, lng: 39.182, price: 95450,
-          color: Color(0xFFE74C3C), icon: Icons.weekend_rounded, // red
-        ),
-        const MapListing(
-          id: '3',
-          lat: 21.425, lng: 39.825, price: 95450,
-          color: Color(0xFF3498DB), icon: Icons.weekend_rounded, // blue
-        ),
-        const MapListing(
-          id: '4',
-          lat: 21.35, lng: 39.85, price: 95450,
-          color: Color(0xFFF1C40F), icon: Icons.weekend_rounded, // yellow
-        ),
-        const MapListing(
-          id: '5',
-          lat: 21.6, lng: 39.6, price: 95450,
-          color: Color(0xFF8E44AD), icon: Icons.weekend_rounded, // purple
-        ),
-        const MapListing(
-          id: '6',
-          lat: 21.42, lng: 39.48, price: 95450,
-          color: Color(0xFF7F8C8D), icon: Icons.weekend_rounded, // grey
-        ),
-      ];
+      );
 
       final markers = <Marker>{};
 
@@ -67,7 +149,8 @@ class MapCubit extends Cubit<MapState> {
             position: LatLng(item.lat, item.lng),
             // ignore: deprecated_member_use
             icon: BitmapDescriptor.fromBytes(bmp),
-            anchor: const Offset(0.5, 1.0), // tip of bubble points to LatLng
+            anchor: const Offset(0.5, 1.0),
+            // tip of bubble points to LatLng
             onTap: () {
               // TODO: show bottom sheet/details if needed
             },
@@ -79,6 +162,20 @@ class MapCubit extends Cubit<MapState> {
     } catch (e) {
       emit(state.copyWith(status: BaseStatus.error, error: e.toString()));
     }
+  }
+
+  final List<Color> markerColors = const [
+    Color(0xFF2BB673), // green
+    Color(0xFFE74C3C), // red
+    Color(0xFF3498DB), // blue
+    Color(0xFFF1C40F), // yellow
+    Color(0xFF8E44AD), // purple
+    Color(0xFF7F8C8D), // grey
+  ];
+
+  Color getRandomColor() {
+    final random = Random();
+    return markerColors[random.nextInt(markerColors.length)];
   }
 }
 

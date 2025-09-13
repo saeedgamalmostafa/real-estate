@@ -1,4 +1,7 @@
 import 'dart:io';
+import 'dart:ui' as mat;
+import 'package:flutter_base/src/core/extensions/sized_box_helper.dart';
+import 'package:flutter_base/src/core/widgets/login_required_dialog.dart';
 import 'package:intl/intl.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:equatable/equatable.dart';
@@ -36,6 +39,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
 
+import '../../../../config/res/app_sizes.dart';
+import '../../data/imports/data_imports.dart';
 import '../models/property_details_model.dart';
 
 part '../cubit/real_esate/real_esate_cubit.dart';
@@ -49,3 +54,5 @@ part '../screens/share_images_screen.dart';
 part '../widgets/real_esate_details_body.dart';
 part '../screens/add_property_screen.dart';
 part '../widgets/add_property_bottom_sheet.dart';
+part '../widgets/properties_app_bar_filter.dart';
+

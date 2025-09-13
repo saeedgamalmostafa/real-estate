@@ -10,6 +10,7 @@ import 'package:flutter_base/src/features/real_estate/presentation/models/proper
 import 'package:multiple_result/multiple_result.dart';
 
 import '../../../../core/network/network_service.dart';
+import '../../../../core/shared/cubits/user_cubit/user_cubit.dart';
 import '../../domain/imports/domain_imports.dart';
 
 part '../data_sources/real_estate_remote_data_source.dart';

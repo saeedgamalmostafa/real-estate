@@ -1,23 +1,52 @@
 part of '../../imports/presentaion_imports.dart';
 
 class RealEstateCubit extends Cubit<RealEstateState> {
-  RealEstateCubit({required this.getAllPropertiesUseCase})
+  RealEstateCubit(
+      {required this.getAllPropertiesUseCase, required this.getEstateUseCase})
       : super(const RealEstateState());
 
   final GetAllPropertiesUseCase getAllPropertiesUseCase;
+  final GetEstateUseCase getEstateUseCase;
+
+  init() {
+    getAllProperties();
+    loadEstates();
+  }
 
   Future<void> getAllProperties() async {
-    final result = await getAllPropertiesUseCase();
+    emit(state.copyWith(status: BaseStatus.loading));
+    final result = await getAllPropertiesUseCase(
+        GetAllPropertiesUseCaseWithFilter(typeId: state.typeId));
 
     result.when(
       (data) {
         emit(state.copyWith(
           properties: data.data ?? [],
+          status: BaseStatus.success,
         ));
       },
       (error) {
         emit(state.copyWith(
           status: BaseStatus.error,
+        ));
+      },
+    );
+  }
+
+  Future<void> loadEstates() async {
+    emit(state.copyWith(estatesStatus: BaseStatus.loading));
+    final result = await getEstateUseCase();
+
+    result.when(
+      (data) {
+        emit(state.copyWith(
+          estateTypes: data.data ?? [],
+          estatesStatus: BaseStatus.success,
+        ));
+      },
+      (error) {
+        emit(state.copyWith(
+          estatesStatus: BaseStatus.error,
         ));
       },
     );

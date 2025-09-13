@@ -243,7 +243,7 @@ class DropDownFieldsWidget extends StatelessWidget {
               title: "عدد الشقق",
               label: "عدد الشقق",
               inputType: TextInputType.number,
-              controller: context.read<AddPropertyCubit>().nameController,
+              controller: context.read<AddPropertyCubit>().propertyAppartmentsNumberController,
             ),
           if (state.selectedEstateType?.id == 4 ||
               state.selectedEstateType?.id == 5)
@@ -251,7 +251,7 @@ class DropDownFieldsWidget extends StatelessWidget {
               title: "عدد الادوار",
               label: "عدد الادوار",
               inputType: TextInputType.number,
-              controller: context.read<AddPropertyCubit>().nameController,
+              controller: context.read<AddPropertyCubit>().propertyFloorsNumberController,
             ),
           Row(
             spacing: 8.sp,

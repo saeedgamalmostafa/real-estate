@@ -14,9 +14,9 @@ class HomeBody extends StatelessWidget {
           backgroundColor: Colors.transparent,
           floatingActionButton: FloatingActionButton(
             elevation: 0,
-            backgroundColor: state.index == 2
-                ? AppColors.secondary
-                : AppColors.primary, // Outer ring color
+            backgroundColor:
+                state.index == 2 ? AppColors.secondary : AppColors.primary,
+            // Outer ring color
             shape: const CircleBorder(),
             onPressed: () {
               homeCubit.updateIndex(2, context);
@@ -29,8 +29,8 @@ class HomeBody extends StatelessWidget {
                 child: Column(
                   children: [
                     AppAssets.svg.map.svg(
-                      width: AppSize.sH20,
-                      height: AppSize.sH20,
+                      width: AppSize.sH16,
+                      height: AppSize.sH16,
                       color: state.index == 2
                           ? AppColors.secondary
                           : AppColors.white,
@@ -67,7 +67,8 @@ class HomeBody extends StatelessWidget {
                     vertical: AppPadding.pH2,
                   ),
                   dividerColor: Colors.transparent,
-                  indicatorColor: Colors.transparent, // Removes the underline
+                  indicatorColor: Colors.transparent,
+                  // Removes the underline
                   onTap: (index) => homeCubit.updateIndex(index, context),
                   tabs: homeCubit.items.indexed
                       .map(

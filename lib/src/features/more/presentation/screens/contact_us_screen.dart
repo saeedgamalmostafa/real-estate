@@ -6,7 +6,7 @@ class ContactUsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      appBar: MainAppBar(),
+      appBar: MainAppBar(canBack: true,),
       body: ContactUsScreenBody(),
     );
   }

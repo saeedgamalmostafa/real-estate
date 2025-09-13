@@ -303,6 +303,10 @@ class AddPropertyCubit extends Cubit<AddPropertyState>
 
   void onEstateSelected(DataModel? estate) {
     emit(state.copyWith(selectedEstate: estate));
+    if (state.selectedEstate?.id != 1 || state.selectedEstate?.id != 2) {
+      propertyAppartmentsNumberController.text = "";
+      propertyFloorsNumberController.text = "";
+    }
   }
 
   void onEntranceTypeSelected(DataModel? entranceType) {

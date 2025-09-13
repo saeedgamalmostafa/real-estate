@@ -24,5 +24,4 @@ part '../cubit/home_cubit.dart';
 part '../cubit/home_state.dart';
 part '../screens/home_screen.dart';
 part '../widgets/home_body.dart';
-part '../widgets/player_list.dart';
 part '../widgets/nav_bar_item_widget.dart';

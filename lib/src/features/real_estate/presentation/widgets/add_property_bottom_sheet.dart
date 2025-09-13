@@ -38,8 +38,12 @@ class AddPropertyBottomSheet extends StatelessWidget {
                 icon: AppAssets.svg.phone.svg(),
                 title: LocaleKeys.manualAddition,
                 onTap: () {
-                  Go.back();
-                  Go.to(const AddPropertyScreen());
+                  if (UserCubit.instance.isUserLoggedIn) {
+                    Go.back();
+                    Go.to(const AddPropertyScreen());
+                  } else {
+                    loginRequiredDialog(context);
+                  }
                 },
               ),
               ToolWidget(
@@ -68,6 +72,7 @@ class ToolWidget extends StatelessWidget {
   final Function() onTap;
   final Widget icon;
   final String title;
+
   const ToolWidget(
       {super.key,
       required this.icon,

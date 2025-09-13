@@ -55,7 +55,7 @@ class SignUpBodyWidget extends StatelessWidget {
                           onRemoveFile: (file) =>
                               context.read<SignUpCubit>().removeFile(file),
                         ),
-                        const TermsWidget(),
+                        TermsWidget(),
                         LoadingButton(
                             title: LocaleKeys.register,
                             color: AppColors.primary,
@@ -95,7 +95,7 @@ class TermsWidget extends StatelessWidget {
             child: SingleChildScrollView(
               padding: EdgeInsets.all(16.sp),
               child: Text(
-                state.terms!.localName,
+                state.terms?.localName ?? '',
                 style: const TextStyle(color: Colors.grey).medium.s14,
               ),
             ),
@@ -173,7 +173,7 @@ class SignUpForm extends StatelessWidget {
               Expanded(
                 child: DefaultTextField(
                   borderColor: Colors.transparent,
-                  title: '00966',
+                  title: '966',
                   readOnly: true,
                   suffixIcon: AppAssets.icons.flag.svg().paddingAll(10.w),
                 ),
@@ -218,6 +218,7 @@ class HeaderContinerWidget extends StatelessWidget {
   final String? title;
   final Widget icon;
   final double? titleSize;
+
   const HeaderContinerWidget(
       {super.key,
       required this.icon,
@@ -258,23 +259,21 @@ class HeaderContinerWidget extends StatelessWidget {
   }
 }
 
-
-
-     // Row(
-              //   spacing: 10.sp,
-              //   children: [
-              //     Expanded(
-              //       child: DefaultTextField(
-              //         title: LocaleKeys.region,
-              //         prefixIcon: AppAssets.svg.house.svg().paddingAll(10.w),
-              //       ),
-              //     ),
-              //     Expanded(
-              //       child: DefaultTextField(
-              //         inputType: TextInputType.name,
-              //         title: LocaleKeys.city,
-              //         prefixIcon: AppAssets.svg.house.svg().paddingAll(10.w),
-              //       ),
-              //     ),
-              //   ],
-              // ),
+// Row(
+//   spacing: 10.sp,
+//   children: [
+//     Expanded(
+//       child: DefaultTextField(
+//         title: LocaleKeys.region,
+//         prefixIcon: AppAssets.svg.house.svg().paddingAll(10.w),
+//       ),
+//     ),
+//     Expanded(
+//       child: DefaultTextField(
+//         inputType: TextInputType.name,
+//         title: LocaleKeys.city,
+//         prefixIcon: AppAssets.svg.house.svg().paddingAll(10.w),
+//       ),
+//     ),
+//   ],
+// ),

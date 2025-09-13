@@ -66,5 +66,6 @@ void setUpPropertyDependencies() {
       getCitiesUseCase: sl<GetCitiesUseCase>()));
   sl.registerFactory<RealEstateCubit>(() => RealEstateCubit(
         getAllPropertiesUseCase: sl<GetAllPropertiesUseCase>(),
+        getEstateUseCase: sl<GetEstateUseCase>(),
       ));
 }

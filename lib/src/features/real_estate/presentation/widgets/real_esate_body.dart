@@ -5,15 +5,58 @@ class RealEstateBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: EdgeInsets.only(bottom: 20.h),
-      children: List.generate(10, (index) => const PropertyCardWidget()),
+    return BlocBuilder<RealEstateCubit, RealEstateState>(
+      builder: (context, state) {
+        return BaseStatusBuilder(
+          baseStatus: state.status,
+          onSuccess: (context) => ListView(
+            padding: EdgeInsets.only(bottom: 20.h),
+            children: List.generate(
+                state.properties.length,
+                (index) => PropertyCardWidget(
+                      onDetailsTap: () {
+                        Go.to(const RealEsateDetailsScreen());
+                      },
+                      name: state.properties[index].title ?? "",
+                      address: state.properties[index].address ?? "",
+                      area: state.properties[index].area.toString(),
+                      rating: state.properties[index].rating.toString(),
+                      rooms:
+                          state.properties[index].apartmentCount?.toInt() ?? 0,
+                      price: state.properties[index].price.toString(),
+                      type: state.properties[index].eStatTypeLookupLatinName ??
+                          "",
+                      image: state.properties[index].stateImgsCollection ?? "",
+                    )),
+          ),
+        );
+      },
     );
   }
 }
 
 class PropertyCardWidget extends StatelessWidget {
-  const PropertyCardWidget({super.key});
+  const PropertyCardWidget(
+      {super.key,
+      required this.image,
+      required this.type,
+      required this.price,
+      required this.address,
+      required this.name,
+      required this.rating,
+      required this.rooms,
+      required this.area,
+      required this.onDetailsTap});
+
+  final String image;
+  final String type;
+  final String price;
+  final String address;
+  final String name;
+  final String rating;
+  final int rooms;
+  final String area;
+  final VoidCallback onDetailsTap;
 
   @override
   Widget build(BuildContext context) {
@@ -32,28 +75,25 @@ class PropertyCardWidget extends StatelessWidget {
         children: [
           Stack(
             children: [
-              CachedImage(
-                  height: 120.h,
-                  url:
-                  'https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200'),
+              CachedImage(height: 120.h, url: image),
               Positioned(
                 top: 10,
                 right: 10,
                 child: Container(
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
                     color: AppColors.secondary,
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: const Row(
+                  child: Row(
                     spacing: 6,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.maps_home_work_rounded,
+                      const Icon(Icons.maps_home_work_rounded,
                           color: Colors.white, size: 16),
-                      Text('فلل',
-                          style: TextStyle(
+                      Text(type,
+                          style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w700)),
                     ],
@@ -71,32 +111,32 @@ class PropertyCardWidget extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Row(
+                    Row(
                       spacing: 4,
                       children: [
                         Text(
-                          'عمارة سكنية',
-                          style: TextStyle(
+                          name,
+                          style: const TextStyle(
                               color: AppColors.primary,
                               fontWeight: FontWeight.w700,
                               fontSize: 16),
                         ),
-                        Icon(Icons.home_work_outlined,
+                        const Icon(Icons.home_work_outlined,
                             color: AppColors.primary, size: 20)
                       ],
                     ),
                     const Spacer(),
-                    Row(
-                      spacing: 4.sp,
-                      children: [
-                        Text('4.3',
-                            style: TextStyle(
-                                color: Colors.grey.shade700,
-                                fontWeight: FontWeight.w600)),
-                        const Icon(Icons.star,
-                            color: Color(0xFFFFC107), size: 16),
-                      ],
-                    ),
+                    // Row(
+                    //   spacing: 4.sp,
+                    //   children: [
+                    //     Text(rating.toString(),
+                    //         style: TextStyle(
+                    //             color: Colors.grey.shade700,
+                    //             fontWeight: FontWeight.w600)),
+                    //     const Icon(Icons.star,
+                    //         color: Color(0xFFFFC107), size: 16),
+                    //   ],
+                    // ),
                   ],
                 ),
 
@@ -107,14 +147,14 @@ class PropertyCardWidget extends StatelessWidget {
                   spacing: 4.sp,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('﷼',
-                        style: const TextStyle(
-                          color: AppColors.primary,
-                        ).s16),
-                    Text('953.365.21',
+                    Text(price,
                         style: const TextStyle(
                           color: AppColors.primary,
                         ).medium.s18.bold),
+                    Text(' ﷼',
+                        style: const TextStyle(
+                          color: AppColors.primary,
+                        ).s16),
                   ],
                 ),
 
@@ -124,9 +164,9 @@ class PropertyCardWidget extends StatelessWidget {
                 Row(
                   spacing: 10.sp,
                   children: [
-                    _Spec(icon: Icons.square_foot, text: '350 متر'),
-                    _Spec(icon: Icons.weekend, text: 'صالة 1'),
-                    _Spec(icon: Icons.bed, text: 'غرف 5'),
+                    _Spec(icon: Icons.square_foot, text: area.toString()),
+                    // _Spec(icon: Icons.weekend, text: livingRooms.toString()),
+                    _Spec(icon: Icons.bed, text: rooms.toString()),
                   ],
                 ),
 
@@ -139,9 +179,7 @@ class PropertyCardWidget extends StatelessWidget {
                       borderRadius: 20.r,
                       height: 35.h,
                       width: 100.w,
-                      onTap: () {
-                        Go.to(const RealEsateDetailsScreen());
-                      },
+                      onTap: onDetailsTap,
                       title: LocaleKeys.details,
                     ),
                     Expanded(
@@ -152,7 +190,7 @@ class PropertyCardWidget extends StatelessWidget {
                           Expanded(
                             child: Text(
                                 textAlign: TextAlign.right,
-                                'شارع اsdkfjl;sajdf;ljsldjfلمدينة المنورة',
+                                address,
                                 style: TextStyle(
                                     color: Colors.grey.shade700,
                                     fontWeight: FontWeight.w600)),
@@ -173,6 +211,7 @@ class PropertyCardWidget extends StatelessWidget {
 
 class _Spec extends StatelessWidget {
   const _Spec({required this.icon, required this.text});
+
   final IconData icon;
   final String text;
 

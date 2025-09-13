@@ -41,7 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
       });
     } else {
       Future.delayed(const Duration(seconds: 3), () {
-        Go.offAll(const LoginScreen());
+        Go.offAll(const HomeScreen());
       });
     }
   }

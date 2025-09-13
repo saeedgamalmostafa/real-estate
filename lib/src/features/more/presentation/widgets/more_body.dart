@@ -23,8 +23,10 @@ class MoreBody extends StatelessWidget {
 class SettingContainerWidget extends StatelessWidget {
   const SettingContainerWidget(
       {super.key, this.subTitle, this.showLine = false});
+
   final bool showLine;
   final String? subTitle;
+
   @override
   Widget build(BuildContext context) {
     context.locale;
@@ -171,17 +173,35 @@ class MoreItemsList extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<MoreItem> items = [
       MoreItem(
-        onTap: () => Go.to(const ProfileScreen()),
+        onTap: () {
+          if (UserCubit.instance.isUserLoggedIn) {
+            Go.to(const ProfileScreen());
+          } else {
+            loginRequiredDialog(context);
+          }
+        },
         title: LocaleKeys.profile,
         icon: AppAssets.icons.perosnGreen.image(scale: 5, height: 20.h),
       ),
       MoreItem(
-        onTap: () => Go.to(const AddedAdminScreen()),
+        onTap: () {
+          if (UserCubit.instance.isUserLoggedIn) {
+            Go.to(const AddedAdminScreen());
+          } else {
+            loginRequiredDialog(context);
+          }
+        },
         title: LocaleKeys.addAdmin,
         icon: AppAssets.svg.addPerson.svg(),
       ),
       MoreItem(
-        onTap: () => Go.to(const SubscriptionScreen()),
+        onTap: () {
+          if (UserCubit.instance.isUserLoggedIn) {
+            Go.to(const SubscriptionScreen());
+          } else {
+            loginRequiredDialog(context);
+          }
+        },
         title: LocaleKeys.subscriptions,
         icon: AppAssets.svg.cart.svg(),
       ),

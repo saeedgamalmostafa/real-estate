@@ -448,4 +448,7 @@ abstract class LocaleKeys {
   static const String _sdf = 'sdf';
   static String get sdf => _sdf.tr();
 
+  static const String _pleaseLoginFirst = 'please_login_first';
+  static String get pleaseLoginFirst => _pleaseLoginFirst.tr();
+
 }

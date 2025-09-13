@@ -44,7 +44,8 @@
 class PropertyDetailsModel {
   PropertyDetailsModel({
       this.id, 
-      this.title, 
+      this.imageUrl,
+      this.title,
       this.cityId, 
       this.cityLocalName, 
       this.cityLatinName, 
@@ -84,10 +85,14 @@ class PropertyDetailsModel {
       this.additionalFilesCollection, 
       this.floorCount, 
       this.lat, 
+      this.address,
+      this.rating,
       this.lng,});
 
   PropertyDetailsModel.fromJson(dynamic json) {
     id = json['id'];
+    imageUrl = json['imageUrl'];
+    rating = json['rating'];
     title = json['title'];
     cityId = json['cityId'];
     cityLocalName = json['cityLocalName'];
@@ -129,8 +134,11 @@ class PropertyDetailsModel {
     floorCount = json['floorCount'];
     lat = json['lat'];
     lng = json['lng'];
+    address = json['address'];
   }
   num? id;
+  String? imageUrl;
+  String? rating;
   String? title;
   num? cityId;
   String? cityLocalName;
@@ -155,6 +163,7 @@ class PropertyDetailsModel {
   num? entranceTypeId;
   String? entranceTypeLocalName;
   String? entranceTypeLatinName;
+  String? address;
   num? streetCount;
   num? streetWidth1;
   num? streetWidth2;
@@ -173,6 +182,8 @@ class PropertyDetailsModel {
   num? lat;
   num? lng;
 PropertyDetailsModel copyWith({  num? id,
+  String? rating,
+  String? imageUrl,
   String? title,
   num? cityId,
   String? cityLocalName,
@@ -211,11 +222,14 @@ PropertyDetailsModel copyWith({  num? id,
   String? propertySketchImg,
   String? aerialPhotoImg,
   String? additionalFilesCollection,
+  String? address,
   num? floorCount,
   num? lat,
   num? lng,
 }) => PropertyDetailsModel(  id: id ?? this.id,
+  imageUrl: imageUrl ?? this.imageUrl,
   title: title ?? this.title,
+  rating: rating ?? this.rating,
   cityId: cityId ?? this.cityId,
   cityLocalName: cityLocalName ?? this.cityLocalName,
   cityLatinName: cityLatinName ?? this.cityLatinName,
@@ -256,10 +270,14 @@ PropertyDetailsModel copyWith({  num? id,
   floorCount: floorCount ?? this.floorCount,
   lat: lat ?? this.lat,
   lng: lng ?? this.lng,
+  address: address ?? this.address,
 );
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['id'] = id;
+    map['imageUrl'] = imageUrl;
+    map['rating'] = rating;
+    map['address'] = address;
     map['title'] = title;
     map['cityId'] = cityId;
     map['cityLocalName'] = cityLocalName;

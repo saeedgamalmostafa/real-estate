@@ -13,7 +13,8 @@ abstract class RealEstateRemoteDataSource {
 
   Future<BaseModel<List<DataModel>>> getEstatTypeLookup();
 
-  Future<BaseModel<List<PropertyDetailsModel>>> getAllProperties();
+  Future<BaseModel<List<PropertyDetailsModel>>> getAllProperties(
+      GetAllPropertiesUseCaseWithFilter params);
 
   Future<BaseModel> addProperty(AddPropertyParams params);
 }
@@ -125,10 +126,33 @@ class RealEstateRemoteDataSourceImpl implements RealEstateRemoteDataSource {
   }
 
   @override
-  Future<BaseModel<List<PropertyDetailsModel>>> getAllProperties() async {
+  Future<BaseModel<List<PropertyDetailsModel>>> getAllProperties(
+      GetAllPropertiesUseCaseWithFilter params) async {
     return _dioService.callApi<BaseModel<List<PropertyDetailsModel>>>(
       NetworkRequest(
-        path: "${ApiConstants.getProperties}?UserId=${sl<UserModel>().id}",
+        /// TODO : remove this after testing.
+        path: params.typeId == null
+            ? "${ApiConstants.getProperties}?UserId=${335}"
+            : "${ApiConstants.getProperties}?UserId=${UserCubit.instance.user.id}?typeId=${params.typeId}",
+        // path: "${ApiConstants.getProperties}?UserId=${UserCubit.instance.user.id}?typeId=${params.typeId}",
+        method: RequestMethod.get,
+      ),
+      mapper: (json) => BaseModel<List<PropertyDetailsModel>>.fromJson(
+        json,
+        jsonToModel: (raw) {
+          final list = raw as List<dynamic>;
+          return list.map((e) => PropertyDetailsModel.fromJson(e)).toList();
+        },
+      ),
+    );
+  }
+
+  Future<BaseModel<List<PropertyDetailsModel>>> getAllPropertiesByUserId(
+      {String? typeId}) async {
+    return _dioService.callApi<BaseModel<List<PropertyDetailsModel>>>(
+      NetworkRequest(
+        path:
+            "${ApiConstants.getProperties}?UserId=${sl<UserModel>().id}?typeId=$typeId",
         method: RequestMethod.get,
       ),
       mapper: (json) => BaseModel<List<PropertyDetailsModel>>.fromJson(

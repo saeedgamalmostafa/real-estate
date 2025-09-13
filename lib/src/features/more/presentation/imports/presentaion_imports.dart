@@ -21,6 +21,7 @@ import 'package:flutter_base/src/core/shared/lang_cubit/lang_cubit.dart';
 import 'package:flutter_base/src/core/widgets/base_status_buidler.dart';
 import 'package:flutter_base/src/core/widgets/buttons/loading_button.dart';
 import 'package:flutter_base/src/core/widgets/drop_down_button.dart';
+import 'package:flutter_base/src/core/widgets/login_required_dialog.dart';
 import 'package:flutter_base/src/core/widgets/text_fields/default_text_field.dart';
 import 'package:flutter_base/src/features/auth/data/models/city_model.dart';
 import 'package:flutter_base/src/features/auth/presentation/cubit/signup/cubit/sign_up_cubit.dart';

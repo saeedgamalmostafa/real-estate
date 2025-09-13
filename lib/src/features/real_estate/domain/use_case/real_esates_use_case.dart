@@ -72,15 +72,24 @@ class GetEstatTypeLookupUseCase
 }
 
 class GetAllPropertiesUseCase
-    implements UseCaseWithoutParam<BaseModel<List<PropertyDetailsModel>>> {
+    implements
+        UseCase<BaseModel<List<PropertyDetailsModel>>,
+            GetAllPropertiesUseCaseWithFilter> {
   final RealEstateRepository getAllPropertiesRepository;
 
   GetAllPropertiesUseCase({required this.getAllPropertiesRepository});
 
   @override
-  Future<Result<BaseModel<List<PropertyDetailsModel>>, Failure>> call() async {
-    return await getAllPropertiesRepository.getAllProperties();
+  Future<Result<BaseModel<List<PropertyDetailsModel>>, Failure>> call(
+      GetAllPropertiesUseCaseWithFilter params) async {
+    return await getAllPropertiesRepository.getAllProperties(params);
   }
+}
+
+class GetAllPropertiesUseCaseWithFilter {
+  final int? typeId;
+
+  GetAllPropertiesUseCaseWithFilter({this.typeId});
 }
 
 class AddPropertyUseCase implements UseCase<BaseModel, AddPropertyParams> {

@@ -2,6 +2,7 @@ part of '../../imports/presentaion_imports.dart';
 
 class RealEstateState extends Equatable {
   final BaseStatus status;
+  final BaseStatus estatesStatus;
 
   final List<File> propertyImages;
   final List<File> aerialImages;
@@ -14,6 +15,8 @@ class RealEstateState extends Equatable {
   final bool removeApprovedPlanFile;
   final bool removePropertyMapFile;
   final bool removeOtherFile;
+  final int? typeId;
+  final List<DataModel> estateTypes;
 
   const RealEstateState({
     this.status = BaseStatus.initial,
@@ -26,6 +29,9 @@ class RealEstateState extends Equatable {
     this.removeApprovedPlanFile = false,
     this.removePropertyMapFile = false,
     this.removeOtherFile = false,
+    this.typeId,
+    this.estateTypes = const [],
+    this.estatesStatus = BaseStatus.initial,
   });
 
   RealEstateState copyWith({
@@ -39,6 +45,9 @@ class RealEstateState extends Equatable {
     bool? removeOtherFile,
     List<File>? aerialImages,
     List<PropertyDetailsModel>? properties,
+    int? typeId,
+    List<DataModel>? estateTypes,
+    BaseStatus? estatesStatus,
   }) {
     // New remove intent (one-shot)
     final removeApproved = removeApprovedPlanFile == true;
@@ -61,6 +70,9 @@ class RealEstateState extends Equatable {
       removeApprovedPlanFile: false,
       removePropertyMapFile: false,
       removeOtherFile: false,
+      typeId: typeId ?? this.typeId,
+      estateTypes: estateTypes ?? this.estateTypes,
+      estatesStatus: estatesStatus ?? this.estatesStatus,
     );
   }
 
@@ -84,6 +96,9 @@ class RealEstateState extends Equatable {
         removeOtherFile,
         propertyImages,
         properties,
-        aerialImages
+        aerialImages,
+        typeId,
+        estateTypes,
+        estatesStatus,
       ];
 }
