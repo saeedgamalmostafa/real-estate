@@ -9,26 +9,47 @@ class RealEstateBody extends StatelessWidget {
       builder: (context, state) {
         return BaseStatusBuilder(
           baseStatus: state.status,
-          onSuccess: (context) => ListView(
-            padding: EdgeInsets.only(bottom: 20.h),
-            children: List.generate(
-                state.properties.length,
-                (index) => PropertyCardWidget(
-                      onDetailsTap: () {
-                        Go.to(const RealEsateDetailsScreen());
-                      },
-                      name: state.properties[index].title ?? "",
-                      address: state.properties[index].address ?? "",
-                      area: state.properties[index].area.toString(),
-                      rating: state.properties[index].rating.toString(),
-                      rooms:
-                          state.properties[index].apartmentCount?.toInt() ?? 0,
-                      price: state.properties[index].price.toString(),
-                      type: state.properties[index].eStatTypeLookupLatinName ??
-                          "",
-                      image: state.properties[index].stateImgsCollection ?? "",
-                    )),
-          ),
+          onSuccess: (context) => state.properties.isNotEmpty ?? false
+              ? ListView(
+                  padding: EdgeInsets.only(bottom: 20.h),
+                  children: List.generate(
+                      state.properties.length,
+                      (index) => PropertyCardWidget(
+                            onDetailsTap: () {
+                              Go.to(const RealEsateDetailsScreen());
+                            },
+                            name: state.properties[index].title ?? "",
+                            address: state.properties[index].address ?? "",
+                            area: state.properties[index].area.toString(),
+                            rating: state.properties[index].rating.toString(),
+                            rooms: state.properties[index].apartmentCount
+                                    ?.toInt() ??
+                                0,
+                            price: state.properties[index].price.toString(),
+                            type: state.properties[index]
+                                    .eStatTypeLookupLatinName ??
+                                "",
+                            image:
+                                state.properties[index].stateImgsCollection ??
+                                    "",
+                          )),
+                )
+              : Center(
+                  child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Lottie.asset(
+                      "assets/lottie/not_found.json",
+                      height: 100.h,
+                      repeat: false,
+                    ),
+                    SizedBox(height: 8.h),
+                    Text(
+                      LocaleKeys.noProperties,
+                      style: const TextStyle(color: AppColors.black).medium.s18,
+                    ),
+                  ],
+                )),
         );
       },
     );

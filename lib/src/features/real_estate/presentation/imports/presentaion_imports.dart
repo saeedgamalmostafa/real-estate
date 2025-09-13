@@ -35,6 +35,7 @@ import 'package:flutter_base/src/features/map/presentation/imports/presentaion_i
 import 'package:flutter_base/src/features/real_estate/domain/imports/domain_imports.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lottie/lottie.dart';
 
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';

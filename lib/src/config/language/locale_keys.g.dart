@@ -454,4 +454,7 @@ abstract class LocaleKeys {
   static const String _generalInformation = 'general_information';
   static String get generalInformation => _generalInformation.tr();
 
+  static const String _noProperties = 'no_properties';
+  static String get noProperties => _noProperties.tr();
+
 }
