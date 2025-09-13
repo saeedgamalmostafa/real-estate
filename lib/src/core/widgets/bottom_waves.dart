@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_base/src/config/res/assets.gen.dart';
 
+import '../../config/res/app_sizes.dart';
+
 class BottomWaves extends StatelessWidget {
   const BottomWaves({
     super.key,

@@ -130,9 +130,8 @@ class RealEstateRemoteDataSourceImpl implements RealEstateRemoteDataSource {
       GetAllPropertiesUseCaseWithFilter params) async {
     return _dioService.callApi<BaseModel<List<PropertyDetailsModel>>>(
       NetworkRequest(
-        /// TODO : remove this after testing.
         path: params.typeId == null
-            ? "${ApiConstants.getProperties}?UserId=${335}"
+            ? "${ApiConstants.getProperties}?UserId=${UserCubit.instance.user.id}"
             : "${ApiConstants.getProperties}?UserId=${UserCubit.instance.user.id}?typeId=${params.typeId}",
         // path: "${ApiConstants.getProperties}?UserId=${UserCubit.instance.user.id}?typeId=${params.typeId}",
         method: RequestMethod.get,

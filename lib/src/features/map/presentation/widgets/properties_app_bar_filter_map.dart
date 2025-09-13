@@ -9,7 +9,7 @@ class PropertiesAppBarFilterMap extends StatelessWidget
     return Container(
       height: 200.h,
       color: AppColors.appBarBackground,
-      child: const MapAppBarBody(),
+      child: const MapAppBarBodyMap(),
     );
   }
 
@@ -24,7 +24,7 @@ class MapAppBarBodyMap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<RealEstateCubit, RealEstateState>(
+    return BlocBuilder<MapCubit, MapState>(
       builder: (context, state) {
         return Align(
           alignment: Alignment.bottomCenter,

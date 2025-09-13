@@ -8,6 +8,7 @@ import 'package:flutter_base/src/core/extensions/context_extension.dart';
 import 'package:flutter_base/src/core/extensions/padding_extension.dart';
 import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
 import 'package:flutter_base/src/core/navigation/navigator.dart';
+import 'package:flutter_base/src/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:flutter_base/src/core/widgets/image_widgets/cached_image.dart';
 import 'package:flutter_base/src/core/widgets/text_fields/default_text_field.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -297,7 +298,7 @@ class MainAppBarBody extends StatelessWidget {
                       borderWidth: 2,
                       borderRadius: BorderRadius.circular(30.r),
                       url:
-                          'https://t3.ftcdn.net/jpg/02/99/04/20/360_F_299042079_vGBD7wIlSeNl7vOevWHiL93G4koMM967.jpg',
+                          UserCubit.instance.user.imgUrl,
                       fit: BoxFit.cover,
                     ),
                   ),
