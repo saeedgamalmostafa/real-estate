@@ -1,8 +1,8 @@
 part of '../imports/presentaion_imports.dart';
 
 class RealEsateDetailsScreen extends StatelessWidget {
-  const RealEsateDetailsScreen({super.key});
-
+  const RealEsateDetailsScreen({super.key, required this.property});
+  final PropertyDetailsModel property;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,11 +30,26 @@ class RealEsateDetailsScreen extends StatelessWidget {
           ],
         ),
       ),
-
+  
       // Only body scrolls
       body: BlocProvider(
-        create: (context) => RealEstateCubit(getAllPropertiesUseCase: sl(),getEstateUseCase: sl()),
-        child: const RealEsateDetailsBody(),
+        create: (context) {
+          final cubit = RealEstateCubit(
+            getAllPropertiesUseCase: sl(),
+            getEstateUseCase: sl(),
+            getDeedTypesUseCase: sl(),
+            getEntranceTypesUseCase: sl(),
+            getEstatTypeLookupUseCase: sl(),
+            getRegionsUseCase: sl(),
+            getCitiesUseCase: sl(),
+            getNeighborhoodsUseCase: sl(),
+            addPropertyUseCase: sl(),
+          );
+          // Initialize cubit with property data
+          cubit.init(property: property);
+          return cubit;
+        },
+        child: RealEsateDetailsBody(property: property),
       ),
     );
   }

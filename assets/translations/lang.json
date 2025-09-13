@@ -152,5 +152,7 @@
     "sdf": "sdf",
     "Please Login First": "برجاء تسجيل الدخول اولا",
     "General Information": "معلومات عامه",
-    "No Properties": "لم تقم بإضافة عقارات"
+    "No Properties": "لم تقم بإضافة عقارات",
+    "Edit Mode":"تعديل",
+    "back":"رجوع"
 }

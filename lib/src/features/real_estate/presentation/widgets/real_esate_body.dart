@@ -16,7 +16,7 @@ class RealEstateBody extends StatelessWidget {
                       state.properties.length,
                       (index) => PropertyCardWidget(
                             onDetailsTap: () {
-                              Go.to(const RealEsateDetailsScreen());
+                              Go.to(RealEsateDetailsScreen(property: state.properties[index]));
                             },
                             name: state.properties[index].title ?? "",
                             address: state.properties[index].address ?? "",

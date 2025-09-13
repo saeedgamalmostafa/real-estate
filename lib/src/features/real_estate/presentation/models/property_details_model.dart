@@ -87,6 +87,7 @@ class PropertyDetailsModel {
       this.lat, 
       this.address,
       this.rating,
+      this.colorCode,
       this.lng,});
 
   PropertyDetailsModel.fromJson(dynamic json) {
@@ -135,6 +136,7 @@ class PropertyDetailsModel {
     lat = json['lat'];
     lng = json['lng'];
     address = json['address'];
+    colorCode = json['colorCode'];
   }
   num? id;
   String? imageUrl;
@@ -181,6 +183,7 @@ class PropertyDetailsModel {
   num? floorCount;
   num? lat;
   num? lng;
+  String? colorCode;
 PropertyDetailsModel copyWith({  num? id,
   String? rating,
   String? imageUrl,
@@ -226,6 +229,7 @@ PropertyDetailsModel copyWith({  num? id,
   num? floorCount,
   num? lat,
   num? lng,
+  String? colorCode,
 }) => PropertyDetailsModel(  id: id ?? this.id,
   imageUrl: imageUrl ?? this.imageUrl,
   title: title ?? this.title,
@@ -271,6 +275,7 @@ PropertyDetailsModel copyWith({  num? id,
   lat: lat ?? this.lat,
   lng: lng ?? this.lng,
   address: address ?? this.address,
+  colorCode: colorCode ?? this.colorCode,
 );
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};

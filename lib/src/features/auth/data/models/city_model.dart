@@ -1,21 +1,24 @@
 class DataModel {
   final int id;
   final String localName;
+  final String? colorCode;
 
   const DataModel({
     required this.id,
     required this.localName,
+     this.colorCode,
   });
 
   factory DataModel.fromJson(Map<String, dynamic> json) {
     return DataModel(
       id: json['id'] ?? 0,
       localName: json['localName'] ?? '',
+      colorCode: json['colorCode'] ?? '',
     );
   }
 
   /// Empty factory (for safe initialization)
-  factory DataModel.empty() => const DataModel(id: 0, localName: '');
+  factory DataModel.empty() => const DataModel(id: 0, localName: '', colorCode: '');
 }
 
 class TermsModel {

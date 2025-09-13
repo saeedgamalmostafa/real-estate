@@ -457,4 +457,10 @@ abstract class LocaleKeys {
   static const String _noProperties = 'no_properties';
   static String get noProperties => _noProperties.tr();
 
+  static const String _editMode = 'edit_mode';
+  static String get editMode => _editMode.tr();
+
+  static const String _back = 'back';
+  static String get back => _back.tr();
+
 }

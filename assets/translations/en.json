@@ -152,5 +152,7 @@
   "sdf": "sdf",
   "please_login_first": "Please Login First",
   "general_information": "General Information",
-  "no_properties": "No Properties"
+  "no_properties": "No Properties",
+  "edit_mode": "Edit Mode",
+  "back": "back"
 }
