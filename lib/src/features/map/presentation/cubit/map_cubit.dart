@@ -1,7 +1,9 @@
 part of '../imports/presentaion_imports.dart';
 
 class MapCubit extends Cubit<MapState> {
-  MapCubit({required this.getAllPropertiesUseCase,required this.getEstateUseCase}) : super(MapState.initial());
+  MapCubit(
+      {required this.getAllPropertiesUseCase, required this.getEstateUseCase})
+      : super(MapState.initial());
 
   GoogleMapController? controller;
   final GetAllPropertiesUseCase getAllPropertiesUseCase;
@@ -36,26 +38,24 @@ class MapCubit extends Cubit<MapState> {
     );
   }
 
-
   Future<void> loadEstates() async {
     emit(state.copyWith(estatesStatus: BaseStatus.loading));
     final result = await getEstateUseCase();
 
     result.when(
-          (data) {
+      (data) {
         emit(state.copyWith(
           estateTypes: data.data ?? [],
           estatesStatus: BaseStatus.success,
         ));
       },
-          (error) {
+      (error) {
         emit(state.copyWith(
           estatesStatus: BaseStatus.error,
         ));
       },
     );
   }
-
 
   final initialCamera = const CameraPosition(
     target: LatLng(21.543333, 39.172779), // Jeddah-ish
@@ -126,8 +126,8 @@ class MapCubit extends Cubit<MapState> {
           id: state.properties?[index].id.toString() ?? '',
           lat: state.properties?[index].lat?.toDouble() ?? 0,
           lng: state.properties?[index].lng?.toDouble() ?? 0,
-          price: state.properties?[index].price?.toInt() ?? 0,
-          color: getRandomColor(),
+          title: state.properties?[index].title ?? "",
+          color: hexToColor(state.properties?[index].colorCode ?? "#000000"),
           icon: Icons.weekend_rounded, // green
         ),
       );
@@ -137,10 +137,10 @@ class MapCubit extends Cubit<MapState> {
       // Generate bitmap for each item
       for (final item in items) {
         final bmp = await buildPriceMarkerBitmap(
-          price: item.price,
+          title: item.title,
           color: item.color,
           icon: item.icon,
-          pricePrefix: '﷼', // SAR sign (or 'ر.س')
+          pricePrefix: '', // SAR sign (or 'ر.س')
         );
 
         markers.add(
@@ -183,7 +183,7 @@ class MapListing {
   final String id;
   final double lat;
   final double lng;
-  final int price; // e.g., 95450
+  final String title; // e.g., 95450
   final Color color; // marker color
   final IconData icon; // e.g., Icons.weekend_rounded
 
@@ -191,8 +191,24 @@ class MapListing {
     required this.id,
     required this.lat,
     required this.lng,
-    required this.price,
+    required this.title,
     required this.color,
     required this.icon,
   });
+}
+Color hexToColor(String hexString) {
+  final buffer = StringBuffer();
+  if (hexString.length == 6 || hexString.length == 7) {
+    buffer.write('ff'); // Add full opacity if not present
+  }
+  buffer.write(hexString.replaceFirst('#', ''));
+
+  return Color(int.parse(buffer.toString(), radix: 16));
+}
+
+// Extension method for easier usage
+extension HexColor on String {
+  Color toColor() {
+    return hexToColor(this);
+  }
 }

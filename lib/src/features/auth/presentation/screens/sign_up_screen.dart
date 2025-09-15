@@ -48,8 +48,8 @@ class SignUpBodyWidget extends StatelessWidget {
                         const SignUpForm(),
                         PickFilesWidget<SignUpCubit, SignUpState>(
                           margin: EdgeInsets.symmetric(horizontal: 18.sp),
-                          title: LocaleKeys.files,
-                          buttonTitle: LocaleKeys.attachFiles,
+                          title: LocaleKeys.logo,
+                          buttonTitle: LocaleKeys.attachLogo,
                           multiFileSelector: (state) => state.files,
                           onTap: () => context.read<SignUpCubit>().pickFiles(),
                           onRemoveFile: (file) =>

@@ -38,7 +38,7 @@ class MapAppBarBody extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    AppAssets.images.logo2.image(height: 40.h, width: 70.w),
+                    AppAssets.images.logo2.image(height: 50.h, width: 80.w),
                     Expanded(
                       child: Padding(
                         padding: EdgeInsets.symmetric(horizontal: 14.w),

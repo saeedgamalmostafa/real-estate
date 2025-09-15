@@ -271,6 +271,9 @@ abstract class LocaleKeys {
   static const String _attachLogo = 'attach_logo';
   static String get attachLogo => _attachLogo.tr();
 
+  static const String _logo = 'logo';
+  static String get logo => _logo.tr();
+
   static const String _iAgreeToTheTermsAndConditions = 'i_agree_to_the_terms_and_conditions';
   static String get iAgreeToTheTermsAndConditions => _iAgreeToTheTermsAndConditions.tr();
 

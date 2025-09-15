@@ -32,6 +32,7 @@ class GeneralScaffold extends StatelessWidget {
   final FloatingActionButtonLocation? floatingActionButtonLocation;
   final Widget? floatingActionButton;
   final dynamic backArguments;
+
   const GeneralScaffold({
     super.key,
     required this.child,
@@ -106,6 +107,7 @@ class GlobalAppBarWidget extends StatelessWidget {
     this.appBarBGColor,
     this.backArguments,
   });
+
   final String? title;
   final Widget? alterTitle;
   final Widget? leading;
@@ -146,6 +148,7 @@ class GlobalAppBarWidget extends StatelessWidget {
 
 class BackBtnAppBarWidget extends StatelessWidget {
   final dynamic backArguments;
+
   const BackBtnAppBarWidget({
     super.key,
     this.backArguments,
@@ -196,7 +199,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
 class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
   const MainAppBar({super.key, this.canBack = false});
+
   final bool canBack;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -257,7 +262,9 @@ class MainAppBarBody extends StatelessWidget {
     super.key,
     this.canBack = false,
   });
+
   final bool canBack;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -267,14 +274,14 @@ class MainAppBarBody extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            AppAssets.images.logo2.image(height: 40.h, width: 70.w),
+            AppAssets.images.logo2.image(height: 50.h, width: 80.w),
             Expanded(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 14.w),
                 child: Text(
                   maxLines: 1,
                   textAlign: TextAlign.center,
-                  'Abdo',
+                  UserCubit.instance.user.name,
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.bold,
@@ -297,8 +304,7 @@ class MainAppBarBody extends StatelessWidget {
                       borderColor: AppColors.primary,
                       borderWidth: 2,
                       borderRadius: BorderRadius.circular(30.r),
-                      url:
-                          UserCubit.instance.user.imgUrl,
+                      url: UserCubit.instance.user.imgUrl,
                       fit: BoxFit.cover,
                     ),
                   ),

@@ -50,11 +50,11 @@ class MapScreen extends StatelessWidget {
 /// Generate a custom speech-bubble price marker as bytes for BitmapDescriptor.
 
 Future<Uint8List> buildPriceMarkerBitmap({
-  required int price,
+  required String title,
   required Color color, // fill (green)
   required IconData icon, // e.g. Icons.weekend_rounded
   Color borderColor = const Color(0xFF2C3E99), // dark blue stroke
-  String pricePrefix = '﷼',
+  String pricePrefix = '',
 }) async {
   // ---- Layout constants (tweak if you want it bigger/smaller) ----
   const double fontSize = 38;
@@ -70,7 +70,7 @@ Future<Uint8List> buildPriceMarkerBitmap({
   // Price text
   final textPainter = TextPainter(
     text: TextSpan(
-      text: '$pricePrefix $price',
+      text: '$pricePrefix $title',
       style: const TextStyle(
         fontSize: fontSize,
         fontWeight: FontWeight.w700,

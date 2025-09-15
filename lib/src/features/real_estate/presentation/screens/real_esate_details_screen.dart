@@ -51,37 +51,6 @@ class RealEsateDetailsScreen extends StatelessWidget {
         },
         child: Column(
           children: [
-            // Edit Mode Switch
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-              color: Colors.white,
-              child: Row(
-                children: [
-                  Text(
-                    'Edit Mode',
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.black,
-                    ),
-                  ),
-                  const Spacer(),
-                  BlocBuilder<RealEstateCubit, RealEstateState>(
-                    builder: (context, state) {
-                      return Switch(
-                        value: state.isEditMode,
-                        onChanged: (value) {
-                          context.read<RealEstateCubit>().toggleEditMode(value);
-                        },
-                        activeColor: AppColors.primary,
-                        inactiveThumbColor: Colors.grey,
-                        inactiveTrackColor: Colors.grey.shade300,
-                      );
-                    },
-                  ),
-                ],
-              ),
-            ),
             Expanded(
               child: RealEsateDetailsBody(property: property),
             ),

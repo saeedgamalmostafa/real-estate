@@ -102,7 +102,7 @@ class LangWidget extends StatelessWidget {
               ),
             ),
           ),
-          AppAssets.images.logo2.image(height: 40.h, width: 70.w),
+          AppAssets.images.logo2.image(height: 50.h, width: 80.w),
         ],
       ),
     );
