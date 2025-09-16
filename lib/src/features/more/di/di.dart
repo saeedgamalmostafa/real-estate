@@ -1,4 +1,5 @@
 import 'package:flutter_base/src/features/auth/domain/imports/domain_imports.dart';
+import 'package:flutter_base/src/features/more/domain/use_case/get_social_media_use_case.dart';
 import 'package:flutter_base/src/features/more/presentation/cubit/more/cubit/more_cubit.dart';
 import 'package:flutter_base/src/features/more/presentation/cubit/profile/cubit/profile_cubit.dart';
 import 'package:flutter_base/src/features/more/presentation/cubit/subscription/subscription_cubit.dart';
@@ -28,9 +29,14 @@ void setUpMoreDependencies() {
     () => GetSubsUseCase(moreRep: sl<MoreRepository>()),
   );
 
+  sl.registerLazySingleton<GetSocialMediaUseCase>(
+    () => GetSocialMediaUseCase(repository: sl<MoreRepository>()),
+  );
+
 // cubit
-  sl.registerFactory<MoreCubit>(
-      () => MoreCubit(getTermsUseCase: sl<GetTermsUseCase>()));
+  sl.registerFactory<MoreCubit>(() => MoreCubit(
+      getTermsUseCase: sl<GetTermsUseCase>(),
+      getSocialMediaUseCase: sl<GetSocialMediaUseCase>()));
 
   sl.registerFactory<ProfileCubit>(() => ProfileCubit(
       getCitiesUseCase: sl<GetCitiesUseCase>(),

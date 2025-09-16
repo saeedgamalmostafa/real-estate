@@ -10,6 +10,7 @@ import 'package:multiple_result/multiple_result.dart';
 
 import '../../../../core/network/network_service.dart';
 import '../../domain/imports/domain_imports.dart';
+import '../models/social_media_model.dart';
 
 part '../data_sources/more_remote_data_source.dart';
 part '../models/subscriptions_model.dart';

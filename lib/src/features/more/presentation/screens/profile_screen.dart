@@ -33,9 +33,14 @@ class ProfileScreenBody extends StatelessWidget {
                 child: Column(
                   spacing: 10.sp,
                   children: [
-                    SettingContainerWidget(
-                      showLine: true,
-                      subTitle: LocaleKeys.profile,
+                    // SettingContainerWidget(
+                    //   showLine: true,
+                    //   subTitle: LocaleKeys.profile,
+                    // ),
+                    HeaderContinerWidget(
+                        icon: AppAssets.icons.perosnGreen.image(color: Colors.white,height: 14.h),
+                        titleSize: 16,
+                        title: LocaleKeys.profile
                     ),
                     const ProfileForm(),
                     LoadingButton(

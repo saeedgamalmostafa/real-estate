@@ -105,10 +105,10 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                       child: Column(
                         spacing: 10.sp,
                         children: [
-                          SettingContainerWidget(
-                            showLine: true,
-                            subTitle: LocaleKeys.subscriptions,
-                          ),
+                          // SettingContainerWidget(
+                          //   showLine: true,
+                          //   subTitle: LocaleKeys.subscriptions,
+                          // ),
                           ClipRRect(
                             borderRadius: BorderRadius.circular(20.r),
                             child: LayoutBuilder(

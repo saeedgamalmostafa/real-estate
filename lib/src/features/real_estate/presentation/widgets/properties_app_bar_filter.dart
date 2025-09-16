@@ -14,7 +14,7 @@ class PropertiesAppBarFilter extends StatelessWidget
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(200.h);
+  Size get preferredSize => Size.fromHeight(210.h);
 }
 
 class MapAppBarBody extends StatelessWidget {
@@ -176,7 +176,10 @@ class _FilterChipsBarState extends State<FilterChipsBar> {
                     padding:
                         EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
                     decoration: BoxDecoration(
-                      color: isSelected ? AppColors.primary : Colors.white,
+                      color: isSelected
+                          ? AppColors.primary
+                          : hexToColor(
+                              state.estateTypes[index].colorCode ?? "#000000"),
                       border: Border.all(color: AppColors.primary),
                       borderRadius: BorderRadius.circular(10.r),
                     ),

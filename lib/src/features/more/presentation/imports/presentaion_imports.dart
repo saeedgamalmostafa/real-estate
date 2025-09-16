@@ -13,6 +13,7 @@ import 'package:flutter_base/src/core/extensions/global_scaffold.dart';
 import 'package:flutter_base/src/core/extensions/padding_extension.dart';
 import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
 import 'package:flutter_base/src/core/extensions/widget_extension.dart';
+import 'package:flutter_base/src/core/helpers/lancher_helper.dart';
 import 'package:flutter_base/src/core/helpers/validators.dart';
 import 'package:flutter_base/src/core/navigation/navigator.dart';
 import 'package:flutter_base/src/core/shared/base_state.dart';
@@ -31,8 +32,10 @@ import 'package:flutter_base/src/features/more/presentation/cubit/profile/cubit/
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart' as mat;
+import 'package:url_launcher/url_launcher_string.dart';
 
-import '../../domain/imports/domain_imports.dart';
+import '../../../../core/widgets/image_widgets/cached_image.dart';
+
 
 part '../cubit/add_admin/add_admin_cubit.dart';
 part '../cubit/add_admin/add_admin_state.dart';

@@ -29,10 +29,10 @@ class AddedAdminScreenBody extends StatelessWidget {
       child: Column(
         spacing: 14.sp,
         children: [
-          SettingContainerWidget(
-            showLine: true,
-            subTitle: LocaleKeys.addAdmin,
-          ),
+          // SettingContainerWidget(
+          //   showLine: true,
+          //   subTitle: LocaleKeys.addAdmin,
+          // ),
           AdminContainer(
               formKey: cubit.firstAdminFormKey,
               color: AppColors.appBarBackground,

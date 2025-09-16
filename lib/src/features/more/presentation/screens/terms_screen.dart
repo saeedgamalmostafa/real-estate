@@ -37,9 +37,9 @@ class TermsScreenBody extends StatelessWidget {
                   spacing: 16.sp,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SettingContainerWidget(
-                        showLine: true,
-                        subTitle: LocaleKeys.termsAndConditions),
+                    // SettingContainerWidget(
+                    //     showLine: true,
+                    //     subTitle: LocaleKeys.termsAndConditions),
                     HeaderContinerWidget(
                         icon: AppAssets.svg.terms.svg(color: Colors.white),
                         titleSize: 16,
@@ -103,8 +103,8 @@ class AboutScreenBody extends StatelessWidget {
                   spacing: 16.sp,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SettingContainerWidget(
-                        showLine: true, subTitle: LocaleKeys.aboutUs),
+                    // SettingContainerWidget(
+                    //     showLine: true, subTitle: LocaleKeys.aboutUs),
                     HeaderContinerWidget(
                         icon: AppAssets.svg.about.svg(color: Colors.white),
                         titleSize: 16,
@@ -166,8 +166,8 @@ class PivacyScreenBody extends StatelessWidget {
                   spacing: 16.sp,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SettingContainerWidget(
-                        showLine: true, subTitle: LocaleKeys.privacyPolicy),
+                    // SettingContainerWidget(
+                    //     showLine: true, subTitle: LocaleKeys.privacyPolicy),
                     HeaderContinerWidget(
                         icon: AppAssets.svg.lock.svg(color: Colors.white),
                         titleSize: 16,

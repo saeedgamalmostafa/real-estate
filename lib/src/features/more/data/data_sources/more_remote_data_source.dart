@@ -3,6 +3,7 @@ part of '../imports/data_imports.dart';
 abstract class MoreRemoteDataSource {
   Future<BaseModel<UserModel>> editProfile(SignUpParams params);
   Future<BaseModel<List<SubscriptionsModel>>> getSubscriptions();
+  Future<BaseModel<List<SocialMediaModel>>> getSocialMedia();
 }
 
 class MoreRemoteDataSourceImpl implements MoreRemoteDataSource {
@@ -34,6 +35,23 @@ class MoreRemoteDataSourceImpl implements MoreRemoteDataSource {
         jsonToModel: (raw) {
           final list = raw as List<dynamic>;
           return list.map((e) => SubscriptionsModel.fromJson(e)).toList();
+        },
+      ),
+    );
+  }
+
+  @override
+  Future<BaseModel<List<SocialMediaModel>>> getSocialMedia() async {
+    return _dioService.callApi<BaseModel<List<SocialMediaModel>>>(
+      NetworkRequest(
+        path: ApiConstants.getSocialMedia,
+        method: RequestMethod.get,
+      ),
+      mapper: (json) => BaseModel<List<SocialMediaModel>>.fromJson(
+        json,
+        jsonToModel: (raw) {
+          final list = raw as List<dynamic>;
+          return list.map((e) => SocialMediaModel.fromJson(e)).toList();
         },
       ),
     );

@@ -38,20 +38,17 @@ class MapAppBarBodyMap extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    AppAssets.images.logo2.image(height: 40.h, width: 70.w),
+                    AppAssets.images.logo2.image(height: 50.h, width: 80.w),
                     Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 14.w),
-                        child: Text(
-                          maxLines: 1,
-                          textAlign: TextAlign.center,
-                          UserCubit.instance.user.name ?? '',
-                          style: TextStyle(
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
-                          ).clip,
-                        ),
+                      child: Text(
+                        maxLines: 1,
+                        textAlign: TextAlign.center,
+                        UserCubit.instance.user.name ?? '',
+                        style: TextStyle(
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary,
+                        ).clip,
                       ),
                     ),
                     CircleAvatar(
@@ -165,6 +162,8 @@ class _FilterChipsBarMapState extends State<FilterChipsBarMap> {
                     setState(() {
                       selectedIndex = index;
                     });
+                    print("state.estateTypes[index].id");
+                    print(state.estateTypes[index].id);
                     context
                         .read<MapCubit>()
                         .state
@@ -175,7 +174,8 @@ class _FilterChipsBarMapState extends State<FilterChipsBarMap> {
                     padding:
                         EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
                     decoration: BoxDecoration(
-                      color: isSelected ? AppColors.primary : Colors.white,
+                      color: isSelected ? AppColors.primary : hexToColor(
+                          state.estateTypes[index].colorCode ?? "#000000"),
                       border: Border.all(color: AppColors.primary),
                       borderRadius: BorderRadius.circular(10.r),
                     ),

@@ -116,7 +116,7 @@ class RealEstateCubit extends Cubit<RealEstateState> {
     await Future.wait([
       _loadDeedTypes(),
       _loadEntranceTypes(),
-      _loadEstateTypes(),
+      // _loadEstateTypes(),
       // _loadPropertyFacades(),
       _loadRegions(),
       getAllProperties(),
@@ -172,17 +172,17 @@ class RealEstateCubit extends Cubit<RealEstateState> {
   }
 
   // Load estate types for dropdown
-  Future<void> _loadEstateTypes() async {
-    final result = await getEstatTypeLookupUseCase();
-    result.when(
-      (data) {
-        emit(state.copyWith(estateTypes: data.data ?? []));
-      },
-      (error) {
-        // Handle error
-      },
-    );
-  }
+  // Future<void> _loadEstateTypes() async {
+  //   final result = await getEstatTypeLookupUseCase();
+  //   result.when(
+  //     (data) {
+  //       emit(state.copyWith(estateTypes: data.data ?? []));
+  //     },
+  //     (error) {
+  //       // Handle error
+  //     },
+  //   );
+  // }
 
   // // Load property facades for dropdown
   // Future<void> _loadPropertyFacades() async {

@@ -20,7 +20,9 @@ class ApiConstants {
       'Subscriptions/Subscriptions/GetSubscriptions';
 
   // real estate
-
   static const String addRealEstate = 'Systeam/Systeam/AddRealEState';
   static const String getProperties = 'Systeam/Systeam/GetRealEstate';
+  
+  // social media
+  static const String getSocialMedia = 'Lookup/Lookup/GetSocialMedia';
 }
