@@ -20,7 +20,7 @@ class AddPropertyBottomSheet extends StatelessWidget {
                 color: AppColors.primary),
             child: Center(
               child: Text(
-                'Add Property',
+                LocaleKeys.addProperty,
                 style: const TextStyle(color: AppColors.white).medium,
               ),
             ),

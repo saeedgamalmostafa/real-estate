@@ -558,6 +558,43 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                     ],
                   ),
                 ),
+                // Property Details Table
+                Container(
+                  margin: EdgeInsets.symmetric(vertical: 16.h),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.grey.shade300),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                  child: Table(
+                    border: TableBorder.all(color: Colors.grey.shade200),
+                    children: [
+                      // Table Header
+                      TableRow(
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).primaryColor.withOpacity(0.1),
+                        ),
+                        children: [
+                          _buildTableHeaderCell('Property Detail',context),
+                          _buildTableHeaderCell('Value',context),
+                        ],
+                      ),
+                      // Property Name
+                      _buildTableRow('Property Name', _propertyNameController.text,context),
+                      // Area
+                      _buildTableRow('Area (m²)', _areaController.text,context),
+                      // Price
+                      _buildTableRow('Price', _priceController.text.isNotEmpty ? '${_priceController.text} SAR' : '',context),
+                      // Annual Income
+                      _buildTableRow('Annual Income', _annualIncomeController.text.isNotEmpty ? '${_annualIncomeController.text} SAR' : '',context),
+                      // Street Count
+                      if (_streetCountController.text.isNotEmpty)
+                        _buildTableRow('Street Count', _streetCountController.text,context),
+                      // Entry Status
+                      if (_entryStatusController.text.isNotEmpty)
+                        _buildTableRow('Entry Status', _entryStatusController.text,context),
+                    ],
+                  ),
+                ),
                 BlocBuilder<RealEstateCubit, RealEstateState>(
                   builder: (context, state) {
                     return LoadingButton(
@@ -618,4 +655,42 @@ class ContainerWidget extends StatelessWidget {
       ),
     );
   }
+}
+// Table row widget
+TableRow _buildTableRow(String label, String value,BuildContext context) {
+  return TableRow(
+    children: [
+      Padding(
+        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
+        child: Text(
+          label,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            fontWeight: FontWeight.w500,
+            color: Colors.grey.shade700,
+          ),
+        ),
+      ),
+      Padding(
+        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
+        child: Text(
+          value.isNotEmpty ? value : 'N/A',
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+      ),
+    ],
+  );
+}
+
+// Table header cell widget
+Widget _buildTableHeaderCell(String text,BuildContext context) {
+  return Padding(
+    padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
+    child: Text(
+      text,
+      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+        fontWeight: FontWeight.bold,
+        color: Theme.of(context).primaryColor,
+      ),
+    ),
+  );
 }

@@ -131,7 +131,7 @@ class RealEstateRemoteDataSourceImpl implements RealEstateRemoteDataSource {
     return _dioService.callApi<BaseModel<List<PropertyDetailsModel>>>(
       NetworkRequest(
         path: params.typeId == null
-            ? "${ApiConstants.getProperties}?UserId=${335}"
+            ? "${ApiConstants.getProperties}?UserId=${305}"
             : "${ApiConstants.getProperties}?UserId=${UserCubit.instance.user.id}?typeId=${params.typeId}",
         // path: "${ApiConstants.getProperties}?UserId=${UserCubit.instance.user.id}?typeId=${params.typeId}",
         method: RequestMethod.get,
