@@ -481,11 +481,11 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                           PickFilesWidget<RealEstateCubit, RealEstateState>(
                             title: LocaleKeys.propertyImages,
                             margin: EdgeInsets.zero,
-                            buttonTitle: LocaleKeys.attachImages,
+                            buttonTitle: LocaleKeys.downloadTheImages,
                             allowMultiple: true,
                             multiImageSelector: (state) => state.propertyImages,
-                            onTap: () =>
-                                cubit.pickImages(ImageType.propertyImage),
+                            onTap: () => cubit.downloadMedia(
+                                state.property?.stateImgsCollection ?? ""),
                             onRemoveImage: (image) => cubit.removeImage(
                                 image, ImageType.propertyImage),
                           ),
@@ -494,11 +494,12 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                           PickFilesWidget<RealEstateCubit, RealEstateState>(
                             title: LocaleKeys.approvedPlan,
                             margin: EdgeInsets.zero,
-                            buttonTitle: LocaleKeys.attachTheFile,
+                            buttonTitle: LocaleKeys.downloadTheFile,
                             allowMultiple: false,
                             singleFileSelector: (state) =>
                                 state.approvedPlanFile,
-                            onTap: () => cubit.pickFile(FileType.approvedPlan),
+                            onTap: () => cubit.downloadMedia(
+                                state.property?.approvedPlanImg ?? ""),
                             onRemoveFile: (file) =>
                                 cubit.removeFile(FileType.approvedPlan),
                           ),
@@ -507,11 +508,12 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                           PickFilesWidget<RealEstateCubit, RealEstateState>(
                             title: LocaleKeys.propertyMap,
                             margin: EdgeInsets.zero,
-                            buttonTitle: LocaleKeys.attachTheFile,
+                            buttonTitle: LocaleKeys.downloadTheFile,
                             allowMultiple: false,
                             singleFileSelector: (state) =>
                                 state.propertyMapFile,
-                            onTap: () => cubit.pickFile(FileType.propertyMap),
+                            onTap: () => cubit.downloadMedia(
+                                state.property?.propertySketchImg ?? ""),
                             onRemoveFile: (file) =>
                                 cubit.removeFile(FileType.propertyMap),
                           ),
@@ -520,11 +522,11 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                           PickFilesWidget<RealEstateCubit, RealEstateState>(
                             title: LocaleKeys.aerialPhoto,
                             margin: EdgeInsets.zero,
-                            buttonTitle: LocaleKeys.attachImages,
+                            buttonTitle: LocaleKeys.downloadTheImages,
                             allowMultiple: true,
                             multiImageSelector: (state) => state.aerialImages,
-                            onTap: () =>
-                                cubit.pickImages(ImageType.aerialPhoto),
+                            onTap: () => cubit.downloadMedia(
+                                state.property?.aerialPhotoImg ?? ""),
                             onRemoveImage: (image) =>
                                 cubit.removeImage(image, ImageType.aerialPhoto),
                           ),
@@ -533,10 +535,12 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                           PickFilesWidget<RealEstateCubit, RealEstateState>(
                             title: LocaleKeys.otherAttachments,
                             margin: EdgeInsets.zero,
-                            buttonTitle: LocaleKeys.attach,
+                            buttonTitle: LocaleKeys.download,
                             allowMultiple: false,
                             singleFileSelector: (state) => state.otherFile,
-                            onTap: () => cubit.pickFile(FileType.other),
+                            onTap: () => cubit.downloadMedia(
+                                state.property?.additionalFilesCollection ??
+                                    ""),
                             onRemoveFile: (file) =>
                                 cubit.removeFile(FileType.other),
                           ),

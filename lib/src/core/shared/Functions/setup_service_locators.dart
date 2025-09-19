@@ -10,6 +10,7 @@ import '../../../config/res/constants_manager.dart';
 import '../../../features/converted_links/di/converted_links_injection.dart';
 import '../../../features/home/di/home_di.dart';
 import '../../../features/more/di/di.dart';
+import '../../helpers/download_media_service.dart';
 
 final GetIt sl = GetIt.instance;
 
@@ -25,6 +26,10 @@ void setUpServiceLocator() {
 void setUpGeneralDependencies() {
   sl.registerLazySingleton<NetworkService>(
     () => DioService(),
+  );
+
+  sl.registerLazySingleton<DownloadService>(
+    () => DownloadService(),
   );
 
   sl.registerLazySingleton<UserCubit>(

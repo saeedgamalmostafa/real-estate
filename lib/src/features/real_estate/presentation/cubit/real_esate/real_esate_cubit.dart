@@ -18,11 +18,13 @@ class RealEstateCubit extends Cubit<RealEstateState> {
   final GetDeedTypesUseCase getDeedTypesUseCase;
   final GetEntranceTypesUseCase getEntranceTypesUseCase;
   final GetEstatTypeLookupUseCase getEstatTypeLookupUseCase;
+
   // final GetPropertyFacadesUseCase getPropertyFacadesUseCase;
   final GetRegionsUseCase getRegionsUseCase;
   final GetCitiesUseCase getCitiesUseCase;
   final GetNeberhoodUseCase getNeighborhoodsUseCase;
   final AddPropertyUseCase addPropertyUseCase;
+  final DownloadService _downloadService = sl<DownloadService>();
 
   // Initialize cubit with property details
   void init({PropertyDetailsModel? property}) async {
@@ -467,6 +469,28 @@ class RealEstateCubit extends Cubit<RealEstateState> {
         final updated = _uniqueByPath([...state.aerialImages, ...pickedFiles]);
         emit(state.copyWith(aerialImages: updated));
         break;
+    }
+  }
+
+  /// This method does NOT emit any state during the download process.
+  Future<void> downloadMedia(String imageUrl) async {
+    // Delegate the download task to the service.
+    // The service itself handles showing progress in the status bar.
+    print(imageUrl);
+    final result = await _downloadService.downloadMedia(
+        url: imageUrl, onReceiveProgress: (value) {});
+
+    // Handle the final result from the service.
+    if (result.isSuccess) {
+      //   // Only emit state AFTER the download is complete.
+      //   emit(state.copyWith(
+      //     downloadedMediaFile: result.file,
+      //   ));
+      // } else {
+      //   // Optionally, emit an error state or show a snackbar.
+      //   emit(state.copyWith(
+      //     errorMessage: result.errorMessage,
+      //   ));
     }
   }
 

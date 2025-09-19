@@ -433,6 +433,15 @@ abstract class LocaleKeys {
   static const String _attachTheImages = 'attach_the_images';
   static String get attachTheImages => _attachTheImages.tr();
 
+  static const String _downloadTheFile = 'download_the_file';
+  static String get downloadTheFile => _downloadTheFile.tr();
+
+  static const String _download = 'download';
+  static String get download => _download.tr();
+
+  static const String _downloadTheImages = 'download_the_images';
+  static String get downloadTheImages => _downloadTheImages.tr();
+
   static const String _attachFiles = 'attach_files';
   static String get attachFiles => _attachFiles.tr();
 
