@@ -14,7 +14,7 @@ class PropertiesAppBarFilter extends StatelessWidget
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(210.h);
+  Size get preferredSize => Size.fromHeight(0.233.sh);
 }
 
 class MapAppBarBody extends StatelessWidget {
@@ -38,7 +38,13 @@ class MapAppBarBody extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    AppAssets.images.logo2.image(height: 50.h, width: 80.w),
+                    CircleAvatar(
+                        radius: 25.r,
+                        backgroundColor: Colors.transparent,
+                        child: AppAssets.images.logo2.image(
+                            height: 50.h,
+                            width: 80.w,
+                            color: AppColors.primary)),
                     Expanded(
                       child: Padding(
                         padding: EdgeInsets.symmetric(horizontal: 14.w),
@@ -104,15 +110,15 @@ class MapAppBarBody extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.search,
                               color: AppColors.white,
-                              size: 20,
+                              size: 20.r,
                             ),
                             Text(
                               LocaleKeys.search,
                               style: TextStyle(
-                                fontSize: 16.sp,
+                                fontSize: 12.sp,
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.white,
                               ).clip,
@@ -153,7 +159,7 @@ class _FilterChipsBarState extends State<FilterChipsBar> {
         return BaseStatusBuilder(
           baseStatus: state.estatesStatus,
           onSuccess: (context) => SizedBox(
-            height: 34.h,
+            height: 40.h,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: filters.length,

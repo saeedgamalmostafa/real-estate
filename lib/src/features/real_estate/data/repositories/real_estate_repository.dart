@@ -1,6 +1,9 @@
 part of '../imports/data_imports.dart';
 
 abstract class RealEstateRepository {
+  Future<Result<BaseModel<InitPropertyByLocationModel>, Failure>>
+      getPropertyByLocation(LatLng location);
+
   Future<Result<BaseModel<List<DataModel>>, Failure>> getNeberhood(int id);
 
   Future<Result<BaseModel<List<DataModel>>, Failure>> getRegions();
@@ -26,6 +29,10 @@ class RealEstateRepositoryImpl implements RealEstateRepository {
     required this.remoteDataSource,
   });
 
+  @override
+  Future<Result<BaseModel<InitPropertyByLocationModel>, Failure>> getPropertyByLocation(LatLng location) {
+    return remoteDataSource.getPropertyByLocation(location).handleCallbackWithFailure();
+  }
   @override
   Future<Result<BaseModel<List<DataModel>>, Failure>> getNeberhood(int id) {
     return remoteDataSource.getNeberhood(id).handleCallbackWithFailure();
@@ -60,7 +67,9 @@ class RealEstateRepositoryImpl implements RealEstateRepository {
   @override
   Future<Result<BaseModel<List<PropertyDetailsModel>>, Failure>>
       getAllProperties(GetAllPropertiesUseCaseWithFilter params) async {
-    return remoteDataSource.getAllProperties(params).handleCallbackWithFailure();
+    return remoteDataSource
+        .getAllProperties(params)
+        .handleCallbackWithFailure();
   }
 
   @override

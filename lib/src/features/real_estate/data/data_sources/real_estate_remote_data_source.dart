@@ -1,6 +1,9 @@
 part of '../imports/data_imports.dart';
 
 abstract class RealEstateRemoteDataSource {
+  Future<BaseModel<InitPropertyByLocationModel>> getPropertyByLocation(
+      LatLng location);
+
   Future<BaseModel<List<DataModel>>> getNeberhood(int id);
 
   Future<BaseModel<List<DataModel>>> getRegions();
@@ -21,6 +24,27 @@ abstract class RealEstateRemoteDataSource {
 
 class RealEstateRemoteDataSourceImpl implements RealEstateRemoteDataSource {
   final NetworkService _dioService = sl<NetworkService>();
+
+  @override
+  Future<BaseModel<InitPropertyByLocationModel>> getPropertyByLocation(
+      LatLng location) async {
+    return _dioService.callApi<BaseModel<InitPropertyByLocationModel>>(
+      NetworkRequest(
+        path: ApiConstants.getPropertyByLocation,
+        method: RequestMethod.get,
+        queryParameters: {
+          'Lat': location.latitude,
+          'Lng': location.longitude,
+        },
+      ),
+      mapper: (json) => BaseModel<InitPropertyByLocationModel>.fromJson(
+        json,
+        jsonToModel: (raw) {
+          return InitPropertyByLocationModel.fromJson(raw);
+        },
+      ),
+    );
+  }
 
   @override
   Future<BaseModel<List<DataModel>>> getNeberhood(int id) async {

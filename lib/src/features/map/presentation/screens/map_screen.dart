@@ -17,13 +17,77 @@ class MapScreen extends StatelessWidget {
             final cubit = context.read<MapCubit>();
             return Stack(
               children: [
-                GoogleMap(
-                  initialCameraPosition: cubit.initialCamera,
-                  myLocationEnabled: false,
-                  myLocationButtonEnabled: false,
-                  zoomControlsEnabled: false,
-                  onMapCreated: (c) => cubit.controller = c,
-                  markers: state.markers,
+                Stack(
+                  children: [
+                    GoogleMap(
+                      initialCameraPosition: cubit.initialCamera,
+                      myLocationEnabled: false,
+                      myLocationButtonEnabled: false,
+                      zoomControlsEnabled: false,
+                      onMapCreated: (c) => cubit.controller = c,
+                      markers: state.markers,
+                      onTap: (_) {
+                        // Handle single tap if needed
+                      },
+                      onLongPress: (latLng) {
+                        cubit.handleMapDoubleTap(latLng);
+                      },
+                    ),
+                    if (cubit.selectedLocation != null)
+                      Positioned(
+                        bottom: 40,
+                        left: 0,
+                        right: 0,
+                        child: Center(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 10),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(25),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.2),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 5),
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // Text(
+                                //   '${cubit.selectedLocation!.latitude.toStringAsFixed(6)}, ${cubit.selectedLocation!.longitude.toStringAsFixed(6)}',
+                                //   style: const TextStyle(
+                                //     fontSize: 14,
+                                //     fontWeight: FontWeight.w500,
+                                //   ),
+                                // ),
+                                // const SizedBox(width: 10),
+                                ElevatedButton(
+                                  onPressed: () => Go.to(AddPropertyScreen(
+                                      location: cubit.selectedLocation)),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: AppColors.primary,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 16, vertical: 8),
+                                  ),
+                                  child: Text(LocaleKeys.addProperty,
+                                      style: const TextStyle()
+                                          .medium
+                                          .setBlackColor
+                                          .s14
+                                          .copyWith(color: AppColors.white)),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
                 LeftDock(
                   onBell: () {
@@ -262,7 +326,7 @@ class LeftDock extends StatelessWidget {
 //             child: Row(
 //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
 //               children: [
-//                 AppAssets.images.logo2.image(height: 50.h, width: 80.w),
+//                 AppAssets.images.logo2.image(height: 50.h, width: 80.w,color: AppColors.primary),
 //                 Expanded(
 //                   child: Padding(
 //                     padding: EdgeInsets.symmetric(horizontal: 14.w),

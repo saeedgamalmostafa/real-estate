@@ -44,6 +44,11 @@ void setUpPropertyDependencies() {
         realEstateRepository: sl<RealEstateRepository>()),
   );
 
+  sl.registerLazySingleton<GetPropertyByLocationUseCase>(
+    () => GetPropertyByLocationUseCase(
+        realEstateRepository: sl<RealEstateRepository>()),
+  );
+
   sl.registerLazySingleton<GetDeedTypesUseCase>(
     () => GetDeedTypesUseCase(realEstateRepository: sl<RealEstateRepository>()),
   );
@@ -63,6 +68,7 @@ void setUpPropertyDependencies() {
       getEstateUseCase: sl<GetEstateUseCase>(),
       getRegionsUseCase: sl<GetRegionsUseCase>(),
       getNeberhoodUseCase: sl<GetNeberhoodUseCase>(),
+      getPropertyByLocationUseCase: sl<GetPropertyByLocationUseCase>(),
       getCitiesUseCase: sl<GetCitiesUseCase>()));
   sl.registerFactory<RealEstateCubit>(() => RealEstateCubit(
     addPropertyUseCase: sl<AddPropertyUseCase>(),

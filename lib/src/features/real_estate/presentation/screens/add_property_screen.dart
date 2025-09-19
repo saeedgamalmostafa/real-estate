@@ -1,7 +1,9 @@
 part of '../imports/presentaion_imports.dart';
 
 class AddPropertyScreen extends StatelessWidget {
-  const AddPropertyScreen({super.key});
+  const AddPropertyScreen({super.key, this.location});
+
+  final LatLng? location;
 
   @override
   Widget build(BuildContext context) {
@@ -10,7 +12,7 @@ class AddPropertyScreen extends StatelessWidget {
         canBack: true,
       ),
       body: BlocProvider(
-        create: (context) => sl<AddPropertyCubit>(),
+        create: (context) => sl<AddPropertyCubit>()..initData(location),
         child: const AddPropertyBody(),
       ),
     );
@@ -148,7 +150,16 @@ class DropDownFieldsWidget extends StatelessWidget {
                   label: LocaleKeys.region,
                   hint: LocaleKeys.region,
                   dropDownType: DropDownType.menu,
-                  selectedItem: state.selectedRegion,
+                  selectedItem:
+                      (state.initPropertyByLocation?.regionId != null &&
+                              state.initPropertyByLocation?.regionId != 0)
+                          ? state.regions.firstWhereOrNull(
+                              // Use firstWhereOrNull
+                              (region) =>
+                                  region.id ==
+                                  state.initPropertyByLocation!.regionId,
+                            )
+                          : state.selectedRegion,
                   onChanged: (v) => cubit.onRegionSelected(v),
                   itemAsString: (v) => v?.localName ?? '',
                   asyncItems: (filter) async {
@@ -166,7 +177,14 @@ class DropDownFieldsWidget extends StatelessWidget {
                   label: LocaleKeys.city,
                   hint: LocaleKeys.city,
                   dropDownType: DropDownType.menu,
-                  selectedItem: state.selectedCity,
+                  selectedItem: (state.initPropertyByLocation?.cityId != null &&
+                          state.initPropertyByLocation?.cityId != 0)
+                      ? state.cities.firstWhereOrNull(
+                          // Use firstWhereOrNull
+                          (city) =>
+                              city.id == state.initPropertyByLocation!.cityId,
+                        )
+                      : state.selectedCity,
                   onChanged: (v) => cubit.onCitySelected(v),
                   itemAsString: (v) => v?.localName ?? '',
                   asyncItems: (f) async {
@@ -189,11 +207,20 @@ class DropDownFieldsWidget extends StatelessWidget {
                   label: LocaleKeys.district,
                   hint: LocaleKeys.district,
                   dropDownType: DropDownType.menu,
-                  selectedItem: state.selectedDistrict,
+                  selectedItem:
+                      (state.initPropertyByLocation?.districtId != null &&
+                              state.initPropertyByLocation?.districtId != 0)
+                          ? state.districts.firstWhereOrNull(
+                              // Use firstWhereOrNull
+                              (district) =>
+                                  district.id ==
+                                  state.initPropertyByLocation!.districtId,
+                            )
+                          : state.selectedCity,
                   onChanged: (v) => cubit.onDistrictSelected(v),
                   itemAsString: (v) => v?.localName ?? '',
                   asyncItems: (f) async {
-                    return state.neighborhood;
+                    return state.districts;
                   },
                   suffixIcon: const Icon(
                     Icons.arrow_drop_down,
@@ -245,7 +272,9 @@ class DropDownFieldsWidget extends StatelessWidget {
               title: "عدد الشقق",
               label: "عدد الشقق",
               inputType: TextInputType.number,
-              controller: context.read<AddPropertyCubit>().propertyAppartmentsNumberController,
+              controller: context
+                  .read<AddPropertyCubit>()
+                  .propertyAppartmentsNumberController,
             ),
           if (state.selectedEstateType?.id == 4 ||
               state.selectedEstateType?.id == 5)
@@ -253,7 +282,9 @@ class DropDownFieldsWidget extends StatelessWidget {
               title: "عدد الادوار",
               label: "عدد الادوار",
               inputType: TextInputType.number,
-              controller: context.read<AddPropertyCubit>().propertyFloorsNumberController,
+              controller: context
+                  .read<AddPropertyCubit>()
+                  .propertyFloorsNumberController,
             ),
           Row(
             spacing: 8.sp,

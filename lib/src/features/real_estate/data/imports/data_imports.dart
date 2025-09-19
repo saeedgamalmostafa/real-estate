@@ -6,7 +6,9 @@ import 'package:flutter_base/src/core/network/network_request.dart';
 import 'package:flutter_base/src/core/shared/base_model.dart';
 import 'package:flutter_base/src/core/shared/models/user_model.dart';
 import 'package:flutter_base/src/features/auth/data/models/city_model.dart';
+import 'package:flutter_base/src/features/real_estate/data/models/init_property_by_location_model.dart';
 import 'package:flutter_base/src/features/real_estate/presentation/models/property_details_model.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:multiple_result/multiple_result.dart';
 
 import '../../../../core/network/network_service.dart';

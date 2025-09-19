@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_base/src/config/res/assets.gen.dart';
+import 'package:flutter_base/src/config/res/color_manager.dart';
 import 'package:flutter_base/src/config/res/constants_manager.dart';
 import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
 import 'package:flutter_base/src/core/navigation/navigator.dart';
@@ -63,7 +64,8 @@ class _SplashScreenState extends State<SplashScreen> {
                 spacing: 20.sp,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  AppAssets.images.logo2.image(height: 150.h, width: 200.w),
+                  AppAssets.images.logo2.image(
+                      height: 150.h, width: 200.w, color: AppColors.primary),
                 ],
               ),
             ),

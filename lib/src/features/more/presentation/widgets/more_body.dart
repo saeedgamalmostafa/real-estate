@@ -181,7 +181,8 @@ class MoreItemsList extends StatelessWidget {
           }
         },
         title: LocaleKeys.profile,
-        icon: AppAssets.icons.perosnGreen.image(scale: 5, height: 20.h),
+        icon: AppAssets.icons.perosnGreen
+            .image(scale: 5, height: 20.h, color: AppColors.primary),
       ),
       MoreItem(
         onTap: () {
@@ -192,7 +193,9 @@ class MoreItemsList extends StatelessWidget {
           }
         },
         title: LocaleKeys.addAdmin,
-        icon: AppAssets.svg.addPerson.svg(),
+        icon: AppAssets.svg.addPerson.svg(
+            colorFilter:
+                const ColorFilter.mode(AppColors.primary, BlendMode.srcIn)),
       ),
       MoreItem(
         onTap: () {
@@ -203,27 +206,37 @@ class MoreItemsList extends StatelessWidget {
           }
         },
         title: LocaleKeys.subscriptions,
-        icon: AppAssets.svg.cart.svg(),
+        icon: AppAssets.svg.cart.svg(
+            colorFilter:
+                const ColorFilter.mode(AppColors.primary, BlendMode.srcIn)),
       ),
       MoreItem(
         onTap: () => Go.to(const AboutScreen()),
         title: LocaleKeys.aboutUs,
-        icon: AppAssets.svg.about.svg(),
+        icon: AppAssets.svg.about.svg(
+            colorFilter:
+                const ColorFilter.mode(AppColors.primary, BlendMode.srcIn)),
       ),
       MoreItem(
         onTap: () => Go.to(const ContactUsScreen()),
         title: LocaleKeys.contactUs,
-        icon: AppAssets.icons.phone.svg(),
+        icon: AppAssets.icons.phone.svg(
+            colorFilter:
+                const ColorFilter.mode(AppColors.primary, BlendMode.srcIn)),
       ),
       MoreItem(
         onTap: () => Go.to(const PrivacyScreen()),
         title: LocaleKeys.privacyPolicy,
-        icon: AppAssets.svg.lock.svg(),
+        icon: AppAssets.svg.lock.svg(
+            colorFilter:
+                const ColorFilter.mode(AppColors.primary, BlendMode.srcIn)),
       ),
       MoreItem(
         onTap: () => Go.to(const TermsScreen()),
         title: LocaleKeys.termsAndConditions,
-        icon: AppAssets.svg.terms.svg(color: AppColors.primary),
+        icon: AppAssets.svg.terms.svg(
+            colorFilter:
+                const ColorFilter.mode(AppColors.primary, BlendMode.srcIn)),
       )
     ];
     context.locale;

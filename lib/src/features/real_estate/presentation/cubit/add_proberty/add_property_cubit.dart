@@ -10,6 +10,7 @@ class AddPropertyCubit extends Cubit<AddPropertyState>
   final GetNeberhoodUseCase getNeberhoodUseCase;
   final GetEstateUseCase getEstateUseCase;
   final AddPropertyUseCase addPropertyUseCase;
+  final GetPropertyByLocationUseCase getPropertyByLocationUseCase;
 
   AddPropertyCubit({
     required this.addPropertyUseCase,
@@ -20,8 +21,19 @@ class AddPropertyCubit extends Cubit<AddPropertyState>
     required this.getEntranceTypesUseCase,
     required this.getEstatTypeLookupUseCase,
     required this.getEstateUseCase,
-  }) : super(const AddPropertyState()) {
-    loadInitialData();
+    required this.getPropertyByLocationUseCase,
+  }) : super(const AddPropertyState());
+
+  Future<void> initData(LatLng? location) async {
+    emit(state.copyWith(initialLocation: location));
+    if (location != null) {
+      await getPropertyByLocation(location);
+      await loadInitialData();
+      await getCities(state.initPropertyByLocation?.cityId?.toInt() ?? 0);
+      await getDistricts(state.initPropertyByLocation?.cityId?.toInt() ?? 0);
+    } else {
+      await loadInitialData();
+    }
   }
 
   Future<void> pickFile(FileType type) async {
@@ -182,6 +194,23 @@ class AddPropertyCubit extends Cubit<AddPropertyState>
     );
   }
 
+  Future<void> getPropertyByLocation(LatLng? location) async {
+    // emit(state.copyWith(baseStatus: BaseStatus.loading));
+    final result = await getPropertyByLocationUseCase(location ?? LatLng(0, 0));
+    result.when(
+      (success) {
+        if (!success.isSuccess) {
+          AppSnackBar.show(success.responseMessage, kind: SnackKind.error);
+          return;
+        }
+        emit(state.copyWith(initPropertyByLocation: success.data));
+      },
+      (error) {
+        AppSnackBar.show(error.responseMessage, kind: SnackKind.error);
+      },
+    );
+  }
+
   Future<void> loadRegions() async {
     final result = await getRegionsUseCase();
 
@@ -199,7 +228,7 @@ class AddPropertyCubit extends Cubit<AddPropertyState>
     );
   }
 
-  Future<void> _loadDistricts(int id) async {
+  Future<void> getDistricts(int id) async {
     final result = await getNeberhoodUseCase(id);
 
     result.when(
@@ -320,7 +349,7 @@ class AddPropertyCubit extends Cubit<AddPropertyState>
   void onCitySelected(DataModel? selectedCity) {
     if (selectedCity == null) return;
 
-    _loadDistricts(selectedCity.id);
+    getDistricts(selectedCity.id);
     emit(state.copyWith(
       selectedCity: selectedCity,
     ));

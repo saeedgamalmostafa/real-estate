@@ -22,7 +22,8 @@ class ApiConstants {
   // real estate
   static const String addRealEstate = 'Systeam/Systeam/AddRealEState';
   static const String getProperties = 'Systeam/Systeam/GetRealEstate';
-  
+  static const String getPropertyByLocation = 'Systeam/Systeam/IntAddRealEstate';
+
   // social media
   static const String getSocialMedia = 'Lookup/Lookup/GetSocialMedia';
 }

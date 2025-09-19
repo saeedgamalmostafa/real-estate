@@ -466,4 +466,7 @@ abstract class LocaleKeys {
   static const String _back = 'back';
   static String get back => _back.tr();
 
+  static const String _add = 'add';
+  static String get add => _add.tr();
+
 }

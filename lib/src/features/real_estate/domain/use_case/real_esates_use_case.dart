@@ -11,6 +11,19 @@ class GetNeberhoodUseCase implements UseCase<BaseModel<List<DataModel>>, int> {
   }
 }
 
+class GetPropertyByLocationUseCase
+    implements UseCase<BaseModel<InitPropertyByLocationModel>, LatLng> {
+  final RealEstateRepository realEstateRepository;
+
+  GetPropertyByLocationUseCase({required this.realEstateRepository});
+
+  @override
+  Future<Result<BaseModel<InitPropertyByLocationModel>, Failure>> call(
+      param) async {
+    return await realEstateRepository.getPropertyByLocation(param);
+  }
+}
+
 class GetRegionsUseCase
     implements UseCaseWithoutParam<BaseModel<List<DataModel>>> {
   final RealEstateRepository realEstateRepository;

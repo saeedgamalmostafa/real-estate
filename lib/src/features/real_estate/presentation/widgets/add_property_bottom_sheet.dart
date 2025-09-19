@@ -30,12 +30,21 @@ class AddPropertyBottomSheet extends StatelessWidget {
             spacing: 20.sp,
             children: [
               ToolWidget(
-                icon: AppAssets.svg.copy.svg(),
+                icon: AppAssets.svg.copy.svg(
+                    colorFilter: const ColorFilter.mode(
+                        AppColors.primary, BlendMode.srcIn)),
                 title: LocaleKeys.pasteLink,
-                onTap: () {},
+                onTap: () => showModalBottomSheet(
+                  context: context,
+                  builder: (context) => UrlPasteBottomSheet(
+                      onLocationSelected: (passedLocation) =>
+                          Go.to(AddPropertyScreen(location: passedLocation))),
+                ),
               ),
               ToolWidget(
-                icon: AppAssets.svg.phone.svg(),
+                icon: AppAssets.svg.phone.svg(
+                    colorFilter: const ColorFilter.mode(
+                        AppColors.primary, BlendMode.srcIn)),
                 title: LocaleKeys.manualAddition,
                 onTap: () {
                   if (UserCubit.instance.isUserLoggedIn) {
@@ -47,9 +56,11 @@ class AddPropertyBottomSheet extends StatelessWidget {
                 },
               ),
               ToolWidget(
-                icon: AppAssets.svg.share.svg(),
+                icon: AppAssets.svg.share.svg(
+                    colorFilter: const ColorFilter.mode(
+                        AppColors.primary, BlendMode.srcIn)),
                 title: LocaleKeys.redirectedLink,
-                onTap: () {},
+                onTap: () => Go.to(const ConvertedLinksScreen()),
               ),
             ],
           ),

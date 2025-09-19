@@ -6,7 +6,7 @@ class AddedAdminScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: MainAppBar(),
+      appBar: const MainAppBar(),
       body: BlocProvider(
         create: (context) => AddAdminCubit(),
         child: const AddedAdminScreenBody(),
@@ -88,7 +88,10 @@ class AdminContainer extends StatelessWidget {
               spacing: 6.sp,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                AppAssets.svg.addPerson.svg(height: 20),
+                AppAssets.svg.addPerson.svg(
+                    height: 20,
+                    colorFilter: const ColorFilter.mode(
+                        AppColors.primary, BlendMode.srcIn)),
                 Text(title,
                     style: const TextStyle(color: AppColors.primary).bold),
               ]),
@@ -104,6 +107,7 @@ class AdminForm extends StatelessWidget {
   final TextEditingController nameController;
   final TextEditingController phone;
   final GlobalKey<FormState> formKey;
+
   const AdminForm(
       {super.key,
       required this.nameController,
@@ -118,22 +122,30 @@ class AdminForm extends StatelessWidget {
         DefaultTextField(
           inputType: TextInputType.name,
           title: LocaleKeys.name,
-          prefixIcon: AppAssets.icons.perosnGreen.image(scale: 5, height: 20.h),
+          prefixIcon: Icon(
+            Icons.person,
+            color: AppColors.primary,
+            size: 24.r,
+          ),
         ),
         Row(
           spacing: 10.sp,
           children: [
             Expanded(
-              flex: 2,
+              flex: 3,
               child: DefaultTextField(
                 inputType: TextInputType.phone,
                 title: LocaleKeys.phoneNumber,
-                prefixIcon: AppAssets.icons.phone.svg().paddingAll(10.w),
+                prefixIcon: AppAssets.icons.phone
+                    .svg(
+                        colorFilter: const ColorFilter.mode(
+                            AppColors.primary, BlendMode.srcIn))
+                    .paddingAll(10.w),
               ),
             ),
             Expanded(
               child: DefaultTextField(
-                title: '00966',
+                title: '966',
                 readOnly: true,
                 suffixIcon: AppAssets.icons.flag.svg().paddingAll(10.w),
               ),

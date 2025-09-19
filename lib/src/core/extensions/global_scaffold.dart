@@ -249,7 +249,8 @@ class CustomAppBarBody extends StatelessWidget {
                             .paddingSymmetric(horizontal: 10.w))),
               ],
             ),
-            AppAssets.images.logo2.image(height: 50.h, width: 80.w),
+            AppAssets.images.logo2
+                .image(height: 50.h, width: 80.w, color: AppColors.primary),
           ],
         ),
       ),
@@ -274,7 +275,11 @@ class MainAppBarBody extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            AppAssets.images.logo2.image(height: 50.h, width: 80.w),
+            CircleAvatar(
+                radius: 25.r,
+                backgroundColor: Colors.transparent,
+                child: AppAssets.images.logo2.image(
+                    height: 50.h, width: 80.w, color: AppColors.primary)),
             Expanded(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 14.w),

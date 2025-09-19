@@ -1,7 +1,11 @@
 import 'dart:io';
 import 'dart:ui' as mat;
+import 'package:collection/collection.dart';
 import 'package:flutter_base/src/core/extensions/sized_box_helper.dart';
 import 'package:flutter_base/src/core/widgets/login_required_dialog.dart';
+import 'package:flutter_base/src/core/widgets/url_paste_bottom_sheet.dart' hide LatLng;
+import 'package:flutter_base/src/features/real_estate/data/models/init_property_by_location_model.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:equatable/equatable.dart';
@@ -41,6 +45,7 @@ import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
 
 import '../../../../config/res/app_sizes.dart';
+import '../../../converted_links/presentation/screens/converted_links_screen.dart';
 import '../../data/imports/data_imports.dart';
 import '../models/property_details_model.dart';
 

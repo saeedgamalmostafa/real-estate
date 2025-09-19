@@ -36,13 +36,15 @@ class NavBarItemWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             item.activeIcon ?? const SizedBox.shrink(),
-            Text(
-              item.title ?? '',
-              style: const TextStyle().medium.s10.copyWith(
-                    color: index == currentIndex
-                        ? AppColors.secondary
-                        : AppColors.white,
-                  ),
+            Flexible(
+              child: Text(
+                item.title ?? '',
+                style: const TextStyle().medium.s10.copyWith(
+                      color: index == currentIndex
+                          ? AppColors.secondary
+                          : AppColors.white,
+                    ),
+              ),
             ),
           ],
         );

@@ -21,14 +21,16 @@ class AddPropertyState extends Equatable {
   final bool removeApprovedPlanFile;
   final bool removePropertyMapFile;
   final bool removeOtherFile;
+  final LatLng? initialLocation;
 
   // Data lists
   final List<DataModel> cities;
   final List<DataModel> regions;
-  final List<DataModel> neighborhood;
+  final List<DataModel> districts;
   final List<DataModel> estates;
   final List<DataModel> deedTypes;
   final List<DataModel> estateTypes;
+
   // ملاحظة: الاسم به خطأ مطبعي عندك "enternceTypes" — أبقيته كما هو لتفادي كسر الكود
   final List<DataModel> enternceTypes;
 
@@ -43,49 +45,52 @@ class AddPropertyState extends Equatable {
 
   final String? selectedStreetCount;
   final List<TextEditingController> streetControllers;
+  final InitPropertyByLocationModel? initPropertyByLocation;
 
-  const AddPropertyState(
-      {
-      // Statuses
-      this.status = BaseStatus.initial,
-      this.regionsStatus = BaseStatus.initial,
-      this.districtsStatus = BaseStatus.initial,
-      this.deedTypesStatus = BaseStatus.initial,
-      this.estatesStatus = BaseStatus.initial,
-      this.entranceTypesStatus = BaseStatus.initial,
-      this.estateTypesStatus = BaseStatus.initial,
+  const AddPropertyState({
+    // Statuses
+    this.status = BaseStatus.initial,
+    this.regionsStatus = BaseStatus.initial,
+    this.districtsStatus = BaseStatus.initial,
+    this.deedTypesStatus = BaseStatus.initial,
+    this.estatesStatus = BaseStatus.initial,
+    this.entranceTypesStatus = BaseStatus.initial,
+    this.estateTypesStatus = BaseStatus.initial,
 
-      // Files
-      this.approvedPlanFile,
-      this.propertyMapFile,
-      this.otherFile,
-      this.propertyImages = const [],
-      this.aerialImages = const [],
+    // Files
+    this.approvedPlanFile,
+    this.propertyMapFile,
+    this.otherFile,
+    this.propertyImages = const [],
+    this.aerialImages = const [],
 
-      // One-shot remove flags
-      this.removeApprovedPlanFile = false,
-      this.removePropertyMapFile = false,
-      this.removeOtherFile = false,
+    // One-shot remove flags
+    this.removeApprovedPlanFile = false,
+    this.removePropertyMapFile = false,
+    this.removeOtherFile = false,
 
-      // Data lists
-      this.cities = const [],
-      this.regions = const [],
-      this.neighborhood = const [],
-      this.estates = const [],
-      this.deedTypes = const [],
-      this.estateTypes = const [],
-      this.enternceTypes = const [],
-      this.selectedStreetCount,
-      this.streetControllers = const [],
+    // Data lists
+    this.cities = const [],
+    this.regions = const [],
+    this.districts = const [],
+    this.estates = const [],
+    this.deedTypes = const [],
+    this.estateTypes = const [],
+    this.enternceTypes = const [],
+    this.selectedStreetCount,
+    this.streetControllers = const [],
+    this.initialLocation,
 
-      // Selections
-      this.selectedRegion,
-      this.selectedDistrict,
-      this.selectedDeedType,
-      this.selectedEstate,
-      this.selectedEntranceType,
-      this.selectedEstateType,
-      this.selectedCity});
+    // Selections
+    this.selectedRegion,
+    this.selectedDistrict,
+    this.selectedDeedType,
+    this.selectedEstate,
+    this.selectedEntranceType,
+    this.selectedEstateType,
+    this.selectedCity,
+    this.initPropertyByLocation,
+  });
 
   AddPropertyState copyWith(
       {
@@ -120,7 +125,8 @@ class AddPropertyState extends Equatable {
       List<DataModel>? enternceTypes,
       String? selectedStreetCount,
       List<TextEditingController>? streetControllers,
-
+      LatLng? initialLocation,
+      InitPropertyByLocationModel? initPropertyByLocation,
       // Selections
       DataModel? selectedRegion,
       DataModel? selectedDistrict,
@@ -149,6 +155,8 @@ class AddPropertyState extends Equatable {
         estatesStatus: estatesStatus ?? this.estatesStatus,
         entranceTypesStatus: entranceTypesStatus ?? this.entranceTypesStatus,
         estateTypesStatus: estateTypesStatus ?? this.estateTypesStatus,
+        initPropertyByLocation:
+            initPropertyByLocation ?? this.initPropertyByLocation,
 
         // Files
         approvedPlanFile: nextApproved,
@@ -165,7 +173,7 @@ class AddPropertyState extends Equatable {
         // Data lists
         cities: cities ?? this.cities,
         regions: regions ?? this.regions,
-        neighborhood: neighborhood ?? this.neighborhood,
+        districts: neighborhood ?? this.districts,
         estates: estates ?? this.estates,
         deedTypes: deedTypes ?? this.deedTypes,
         estateTypes: estateTypes ?? this.estateTypes,
@@ -178,14 +186,17 @@ class AddPropertyState extends Equatable {
         selectedEstate: selectedEstate ?? this.selectedEstate,
         selectedEntranceType: selectedEntranceType ?? this.selectedEntranceType,
         selectedEstateType: selectedEstateType ?? this.selectedEstateType,
+        initialLocation: initialLocation ?? this.initialLocation,
         selectedCity: selectedCity ?? this.selectedCity);
   }
 
   // Convenience for clearing files (one-shot)
   AddPropertyState clearApprovedPlanFile() =>
       copyWith(removeApprovedPlanFile: true);
+
   AddPropertyState clearPropertyMapFile() =>
       copyWith(removePropertyMapFile: true);
+
   AddPropertyState clearOtherFile() => copyWith(removeOtherFile: true);
 
   @override
@@ -212,7 +223,7 @@ class AddPropertyState extends Equatable {
         // Data lists
         cities,
         regions,
-        neighborhood,
+        districts,
         estates,
         deedTypes,
         estateTypes,
@@ -227,7 +238,9 @@ class AddPropertyState extends Equatable {
         selectedDeedType,
         selectedEstate,
         selectedEntranceType,
+        initialLocation,
         selectedEstateType,
-        selectedCity
+        selectedCity,
+        initPropertyByLocation,
       ];
 }

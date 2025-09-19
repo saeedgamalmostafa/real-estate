@@ -62,6 +62,35 @@ class MapCubit extends Cubit<MapState> {
     zoom: 8,
   );
 
+  LatLng? _selectedLocation;
+  LatLng? get selectedLocation => _selectedLocation;
+
+  void handleMapDoubleTap(LatLng position) {
+    _selectedLocation = position;
+    
+    // Create a custom marker ID
+    final markerId = MarkerId('selected_location_${position.latitude}_${position.longitude}');
+    
+    // Create a new marker
+    final marker = Marker(
+      markerId: markerId,
+      position: position,
+      icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+      infoWindow: InfoWindow(
+        title: 'Selected Location',
+        snippet: '${position.latitude.toStringAsFixed(6)}, ${position.longitude.toStringAsFixed(6)}',
+        onTap: () {
+          // Handle marker tap if needed
+        },
+      ),
+    );
+    
+    // Update state with the new marker
+    emit(state.copyWith(
+      markers: {marker},
+    ));
+  }
+
   Future<void> load() async {
     emit(state.copyWith(status: BaseStatus.loading));
 
