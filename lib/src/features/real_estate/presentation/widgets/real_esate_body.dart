@@ -19,9 +19,9 @@ class RealEstateBody extends StatelessWidget {
                               Go.to(RealEsateDetailsScreen(property: state.properties[index]));
                             },
                             name: state.properties[index].title ?? "",
-                            address: state.properties[index].address ?? "",
+                            address: state.properties[index].regionLocalName ?? "",
                             area: state.properties[index].area.toString(),
-                            rating: state.properties[index].rating.toString(),
+                            // rating: state.properties[index].rating.toString(),
                             rooms: state.properties[index].apartmentCount
                                     ?.toInt() ??
                                 0,
@@ -64,7 +64,7 @@ class PropertyCardWidget extends StatelessWidget {
       required this.price,
       required this.address,
       required this.name,
-      required this.rating,
+      // required this.rating,
       required this.rooms,
       required this.area,
       required this.onDetailsTap});
@@ -74,7 +74,7 @@ class PropertyCardWidget extends StatelessWidget {
   final String price;
   final String address;
   final String name;
-  final String rating;
+  // final String rating;
   final int rooms;
   final String area;
   final VoidCallback onDetailsTap;

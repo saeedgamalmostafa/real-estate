@@ -1,15 +1,15 @@
 part of '../imports/presentaion_imports.dart';
 
-class RealEsateDetailsBody extends StatefulWidget {
-  const RealEsateDetailsBody({super.key, required this.property});
+class RealEstateDetailsBody extends StatefulWidget {
+  const RealEstateDetailsBody({super.key, required this.property});
 
   final PropertyDetailsModel property;
 
   @override
-  State<RealEsateDetailsBody> createState() => _RealEsateDetailsBodyState();
+  State<RealEstateDetailsBody> createState() => _RealEstateDetailsBodyState();
 }
 
-class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
+class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
   late TextEditingController _propertyNameController;
   late TextEditingController _areaController;
   late TextEditingController _priceController;
@@ -128,8 +128,7 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                             const Icon(Icons.home_work_outlined,
                                 color: AppColors.white),
                             Text(
-                              property.title ??
-                                  LocaleKeys.propertyInformation,
+                              property.title ?? LocaleKeys.propertyInformation,
                               style: const TextStyle(color: AppColors.white)
                                   .medium
                                   .s16,
@@ -168,8 +167,7 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                                         onChanged: state.isEditMode
                                             ? (v) => cubit.onRegionSelected(v)
                                             : null,
-                                        itemAsString: (v) =>
-                                            v?.localName ?? '',
+                                        itemAsString: (v) => v?.localName ?? '',
                                         asyncItems: (filter) async {
                                           return state.regions;
                                         },
@@ -188,8 +186,7 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                                         onChanged: state.isEditMode
                                             ? (v) => cubit.onCitySelected(v)
                                             : null,
-                                        itemAsString: (v) =>
-                                            v?.localName ?? '',
+                                        itemAsString: (v) => v?.localName ?? '',
                                         asyncItems: (f) async {
                                           return state.cities;
                                         },
@@ -212,11 +209,10 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                                         selectedItem:
                                             state.selectedNeighborhood,
                                         onChanged: state.isEditMode
-                                            ? (v) => cubit
-                                                .onNeighborhoodSelected(v)
+                                            ? (v) =>
+                                                cubit.onNeighborhoodSelected(v)
                                             : null,
-                                        itemAsString: (v) =>
-                                            v?.localName ?? '',
+                                        itemAsString: (v) => v?.localName ?? '',
                                         asyncItems: (f) async {
                                           return state.neighborhoods;
                                         },
@@ -231,14 +227,12 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                                         label: LocaleKeys.propertyType,
                                         hint: LocaleKeys.propertyType,
                                         dropDownType: DropDownType.menu,
-                                        selectedItem:
-                                            state.selectedEstateType,
+                                        selectedItem: state.selectedEstateType,
                                         onChanged: state.isEditMode
                                             ? (v) =>
                                                 cubit.onEstateTypeSelected(v)
                                             : null,
-                                        itemAsString: (v) =>
-                                            v?.localName ?? '',
+                                        itemAsString: (v) => v?.localName ?? '',
                                         asyncItems: (f) async {
                                           return state.estateTypes;
                                         },
@@ -260,11 +254,9 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                                         dropDownType: DropDownType.menu,
                                         selectedItem: state.selectedDeedType,
                                         onChanged: state.isEditMode
-                                            ? (v) =>
-                                                cubit.onDeedTypeSelected(v)
+                                            ? (v) => cubit.onDeedTypeSelected(v)
                                             : null,
-                                        itemAsString: (v) =>
-                                            v?.localName ?? '',
+                                        itemAsString: (v) => v?.localName ?? '',
                                         asyncItems: (f) async {
                                           return state.deedTypes;
                                         },
@@ -299,11 +291,10 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                                         selectedItem:
                                             state.selectedEntranceType,
                                         onChanged: state.isEditMode
-                                            ? (v) => cubit
-                                                .onEntranceTypeSelected(v)
+                                            ? (v) =>
+                                                cubit.onEntranceTypeSelected(v)
                                             : null,
-                                        itemAsString: (v) =>
-                                            v?.localName ?? '',
+                                        itemAsString: (v) => v?.localName ?? '',
                                         asyncItems: (f) async {
                                           return state.entranceTypes;
                                         },
@@ -382,8 +373,7 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                                           children: [
                                             Expanded(
                                               child: DefaultTextField(
-                                                inputType:
-                                                    TextInputType.number,
+                                                inputType: TextInputType.number,
                                                 label:
                                                     '${LocaleKeys.streetWidth} 3 (${LocaleKeys.squareMeter})',
                                                 title: LocaleKeys.squareMeter,
@@ -395,8 +385,7 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                                             ),
                                             Expanded(
                                               child: DefaultTextField(
-                                                inputType:
-                                                    TextInputType.number,
+                                                inputType: TextInputType.number,
                                                 label:
                                                     '${LocaleKeys.streetWidth} 4 (${LocaleKeys.squareMeter})',
                                                 title: LocaleKeys.squareMeter,
@@ -494,8 +483,7 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                             margin: EdgeInsets.zero,
                             buttonTitle: LocaleKeys.attachImages,
                             allowMultiple: true,
-                            multiImageSelector: (state) =>
-                                state.propertyImages,
+                            multiImageSelector: (state) => state.propertyImages,
                             onTap: () =>
                                 cubit.pickImages(ImageType.propertyImage),
                             onRemoveImage: (image) => cubit.removeImage(
@@ -510,8 +498,7 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                             allowMultiple: false,
                             singleFileSelector: (state) =>
                                 state.approvedPlanFile,
-                            onTap: () =>
-                                cubit.pickFile(FileType.approvedPlan),
+                            onTap: () => cubit.pickFile(FileType.approvedPlan),
                             onRemoveFile: (file) =>
                                 cubit.removeFile(FileType.approvedPlan),
                           ),
@@ -538,8 +525,8 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                             multiImageSelector: (state) => state.aerialImages,
                             onTap: () =>
                                 cubit.pickImages(ImageType.aerialPhoto),
-                            onRemoveImage: (image) => cubit.removeImage(
-                                image, ImageType.aerialPhoto),
+                            onRemoveImage: (image) =>
+                                cubit.removeImage(image, ImageType.aerialPhoto),
                           ),
 
                           // Other file
@@ -560,41 +547,23 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                 ),
                 // Property Details Table
                 Container(
-                  margin: EdgeInsets.symmetric(vertical: 16.h),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: Colors.grey.shade300),
-                    borderRadius: BorderRadius.circular(8.r),
-                  ),
-                  child: Table(
-                    border: TableBorder.all(color: Colors.grey.shade200),
-                    children: [
-                      // Table Header
-                      TableRow(
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).primaryColor.withOpacity(0.1),
-                        ),
-                        children: [
-                          _buildTableHeaderCell('Property Detail',context),
-                          _buildTableHeaderCell('Value',context),
-                        ],
-                      ),
-                      // Property Name
-                      _buildTableRow('Property Name', _propertyNameController.text,context),
-                      // Area
-                      _buildTableRow('Area (m²)', _areaController.text,context),
-                      // Price
-                      _buildTableRow('Price', _priceController.text.isNotEmpty ? '${_priceController.text} SAR' : '',context),
-                      // Annual Income
-                      _buildTableRow('Annual Income', _annualIncomeController.text.isNotEmpty ? '${_annualIncomeController.text} SAR' : '',context),
-                      // Street Count
-                      if (_streetCountController.text.isNotEmpty)
-                        _buildTableRow('Street Count', _streetCountController.text,context),
-                      // Entry Status
-                      if (_entryStatusController.text.isNotEmpty)
-                        _buildTableRow('Entry Status', _entryStatusController.text,context),
-                    ],
-                  ),
-                ),
+                    margin: EdgeInsets.symmetric(vertical: 16.h),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey.shade300),
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                    child: GridTableWidget(
+                        rows: property.floorCount?.toInt() ?? 0,
+                        columns: property.apartmentCount?.toInt() ?? 0,
+                        cells: List.generate(
+                          property.apartmentList?.length ?? 0,
+                          (index) => GridCellData(
+                              text: "",
+                              color: Colors.red,
+                              id: property.apartmentList?[index].realEstateId
+                                      ?.toInt() ??
+                                  0),
+                        ))),
                 BlocBuilder<RealEstateCubit, RealEstateState>(
                   builder: (context, state) {
                     return LoadingButton(
@@ -616,13 +585,11 @@ class _RealEsateDetailsBodyState extends State<RealEsateDetailsBody> {
                           Go.back();
                         }
                       },
-                      title: state.isEditMode
-                          ? LocaleKeys.save
-                          : LocaleKeys.back,
+                      title:
+                          state.isEditMode ? LocaleKeys.save : LocaleKeys.back,
                     );
                   },
                 ),
-
               ],
             ),
           ),
@@ -656,41 +623,210 @@ class ContainerWidget extends StatelessWidget {
     );
   }
 }
-// Table row widget
-TableRow _buildTableRow(String label, String value,BuildContext context) {
-  return TableRow(
-    children: [
-      Padding(
-        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
-        child: Text(
-          label,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.w500,
-            color: Colors.grey.shade700,
+
+class GridTableWidget extends StatelessWidget {
+  final int rows;
+  final int columns;
+  final List<GridCellData> cells;
+
+  const GridTableWidget({
+    super.key,
+    required this.rows,
+    required this.columns,
+    required this.cells,
+  });
+
+  void _showApartmentDetailsDialog(BuildContext context, int apartmentNumber) {
+    final field1Controller = TextEditingController();
+    final field2Controller = TextEditingController();
+    final field3Controller = TextEditingController();
+    final notesController = TextEditingController();
+
+    // Get cubit and state
+    final cubit = context.read<RealEstateCubit>();
+    final state = cubit.state;
+
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          insetPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16.r),
           ),
-        ),
+          child: SingleChildScrollView(
+            child: Container(
+              padding: EdgeInsets.all(16.r),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'شقة $apartmentNumber',
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: 24.h),
+                  DefaultTextField(
+                    title: 'اسم المستأجر',
+                    label: 'أدخل اسم المستأجر',
+                    controller: field1Controller,
+                    prefixIcon: Icon(Icons.person_outline, size: 20.r),
+                  ),
+                  SizedBox(height: 16.h),
+                  DefaultTextField(
+                    title: 'رقم الهاتف',
+                    label: 'أدخل رقم الهاتف',
+                    controller: field2Controller,
+                    inputType: TextInputType.phone,
+                    prefixIcon: Icon(Icons.phone_android_outlined, size: 20.r),
+                  ),
+                  SizedBox(height: 16.h),
+                  DefaultTextField(
+                    title: 'قيمة الإيجار',
+                    label: 'أدخل قيمة الإيجار',
+                    controller: field3Controller,
+                    inputType: TextInputType.number,
+                    prefixIcon: Icon(Icons.attach_money_outlined, size: 20.r),
+                  ),
+                  SizedBox(height: 16.h),
+                  DefaultDropDownField<DataModel>(
+                    label: 'نوع العقد',
+                    hint: 'اختر نوع العقد',
+                    dropDownType: DropDownType.menu,
+                    selectedItem: state.selectedEntranceType,
+                    onChanged: (v) {
+                      // Handle contract type change
+                    },
+                    itemAsString: (v) => v?.localName ?? '',
+                    asyncItems: (_) async => state.entranceTypes,
+                    prefixIcon: Icon(Icons.article_outlined,
+                        size: 20.r, color: AppColors.grey),
+                    suffixIcon: Icon(
+                      Icons.arrow_drop_down,
+                      color: AppColors.secondary,
+                      size: 24.r,
+                    ),
+                  ),
+                  SizedBox(height: 16.h),
+                  DefaultTextField(
+                    title: 'ملاحظات إضافية',
+                    label: 'أدخل أي ملاحظات إضافية',
+                    controller: notesController,
+                    maxLines: 3,
+                    prefixIcon: Icon(Icons.notes_outlined, size: 20.r),
+                  ),
+                  SizedBox(height: 24.h),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          style: OutlinedButton.styleFrom(
+                            padding: EdgeInsets.symmetric(vertical: 12.h),
+                            side: BorderSide(color: AppColors.primary),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8.r),
+                            ),
+                          ),
+                          child: Text(
+                            'إلغاء',
+                            style: TextStyle(
+                              color: AppColors.primary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 12.w),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            // Handle save
+                            // Access field values using:
+                            // field1Controller.text, field2Controller.text, etc.
+                            Navigator.of(context).pop();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.primary,
+                            padding: EdgeInsets.symmetric(vertical: 12.h),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8.r),
+                            ),
+                            elevation: 0,
+                          ),
+                          child: Text(
+                            'حفظ',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: columns,
+        crossAxisSpacing: 8.0,
+        mainAxisSpacing: 8.0,
+        childAspectRatio: 1.5,
       ),
-      Padding(
-        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
-        child: Text(
-          value.isNotEmpty ? value : 'N/A',
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-      ),
-    ],
-  );
+      itemCount: rows * columns,
+      itemBuilder: (context, index) {
+        final cell = index < cells.length ? cells[index] : null;
+        return GestureDetector(
+          onTap: () => _showApartmentDetailsDialog(context, index + 1),
+          child: Container(
+            decoration: BoxDecoration(
+              color: cell?.color ?? Colors.grey[200],
+              borderRadius: BorderRadius.circular(8.0),
+              border: Border.all(color: Colors.grey[300]!),
+            ),
+            child: Center(
+              child: Text(
+                'شقة ${index + 1}',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: cell?.textColor ?? Colors.black,
+                      fontWeight: FontWeight.w500,
+                    ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
 }
 
-// Table header cell widget
-Widget _buildTableHeaderCell(String text,BuildContext context) {
-  return Padding(
-    padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
-    child: Text(
-      text,
-      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-        fontWeight: FontWeight.bold,
-        color: Theme.of(context).primaryColor,
-      ),
-    ),
-  );
+class GridCellData {
+  final String text;
+  final Color color;
+  final Color? textColor;
+  final int id;
+
+  GridCellData({
+    required this.text,
+    required this.color,
+    required this.id,
+    this.textColor,
+  });
 }

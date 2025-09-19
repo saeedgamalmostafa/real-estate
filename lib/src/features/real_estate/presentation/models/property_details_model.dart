@@ -1,51 +1,7 @@
-/// id : 15
-/// title : "1212"
-/// cityId : 1
-/// cityLocalName : "جدة"
-/// cityLatinName : "جدة"
-/// regionId : 1
-/// regionLocalName : "المنطقة 1"
-/// regionLatinName : "المنطقة 1"
-/// districtId : 1
-/// districLocalName : "حي الريان"
-/// districLatinName : "حي الريان"
-/// eStatTypeLookupId : 1
-/// eStatTypeLookupLocalName : "عقار خاص"
-/// eStatTypeLookupLatinName : "عقار خاص"
-/// stateTypeId : 1
-/// stateTypeLocalName : "عمارة"
-/// stateTypeLatinName : "عمارة"
-/// deedTypeId : 1
-/// deedTypeLocalName : "صك ملكية سكني"
-/// deedTypeLatinName : "صك ملكية سكني"
-/// area : 150
-/// propertyFacadeId : 1
-/// entranceTypeId : 1
-/// entranceTypeLocalName : "مدخل مستقل"
-/// entranceTypeLatinName : "مدخل مستقل"
-/// streetCount : 2
-/// streetWidth1 : 2
-/// streetWidth2 : 2
-/// streetWidth3 : 0
-/// streetWidth4 : 0
-/// apartmentCount : 0
-/// price : 150
-/// annualIncome : 150
-/// details : "1313"
-/// stateImgsCollection : "https://estate.dars360.com/FilesStorage/c4d8828e-3b34-460e-9f28-31ebcc84d575/c4d8828e-3b34-460e-9f28-31ebcc84d575.png"
-/// approvedPlanImg : "https://estate.dars360.com/FilesStorage/026dfb20-a9f1-4848-b0b5-10dcd02bbc8b/026dfb20-a9f1-4848-b0b5-10dcd02bbc8b.png"
-/// propertySketchImg : "https://estate.dars360.com/FilesStorage/355b8d7f-fe7b-45f4-acc5-a7f586b482cc/355b8d7f-fe7b-45f4-acc5-a7f586b482cc.jpg"
-/// aerialPhotoImg : "https://estate.dars360.com/FilesStorage/5326707e-8f76-468e-9a2d-7c79134b86ff/5326707e-8f76-468e-9a2d-7c79134b86ff.png"
-/// additionalFilesCollection : "https://estate.dars360.com/FilesStorage/eefe54f7-1cd0-4c1b-ab58-c2123cf3b93c/eefe54f7-1cd0-4c1b-ab58-c2123cf3b93c.jpg"
-/// floorCount : 0
-/// lat : 0
-/// lng : 0
-
 class PropertyDetailsModel {
   PropertyDetailsModel({
       this.id, 
-      this.imageUrl,
-      this.title,
+      this.title, 
       this.cityId, 
       this.cityLocalName, 
       this.cityLatinName, 
@@ -64,6 +20,7 @@ class PropertyDetailsModel {
       this.deedTypeId, 
       this.deedTypeLocalName, 
       this.deedTypeLatinName, 
+      this.apartmentList, 
       this.area, 
       this.propertyFacadeId, 
       this.entranceTypeId, 
@@ -79,21 +36,18 @@ class PropertyDetailsModel {
       this.annualIncome, 
       this.details, 
       this.stateImgsCollection, 
+      this.imgList, 
       this.approvedPlanImg, 
       this.propertySketchImg, 
       this.aerialPhotoImg, 
       this.additionalFilesCollection, 
       this.floorCount, 
       this.lat, 
-      this.address,
-      this.rating,
-      this.colorCode,
-      this.lng,});
+      this.lng, 
+      this.colorCode,});
 
   PropertyDetailsModel.fromJson(dynamic json) {
     id = json['id'];
-    imageUrl = json['imageUrl'];
-    rating = json['rating'];
     title = json['title'];
     cityId = json['cityId'];
     cityLocalName = json['cityLocalName'];
@@ -113,6 +67,12 @@ class PropertyDetailsModel {
     deedTypeId = json['deedTypeId'];
     deedTypeLocalName = json['deedTypeLocalName'];
     deedTypeLatinName = json['deedTypeLatinName'];
+    if (json['apartmentList'] != null) {
+      apartmentList = [];
+      json['apartmentList'].forEach((v) {
+        apartmentList?.add(ApartmentList.fromJson(v));
+      });
+    }
     area = json['area'];
     propertyFacadeId = json['propertyFacadeId'];
     entranceTypeId = json['entranceTypeId'];
@@ -128,6 +88,7 @@ class PropertyDetailsModel {
     annualIncome = json['annualIncome'];
     details = json['details'];
     stateImgsCollection = json['stateImgsCollection'];
+    imgList = json['imgList'] != null ? json['imgList'].cast<String>() : [];
     approvedPlanImg = json['approvedPlanImg'];
     propertySketchImg = json['propertySketchImg'];
     aerialPhotoImg = json['aerialPhotoImg'];
@@ -135,12 +96,9 @@ class PropertyDetailsModel {
     floorCount = json['floorCount'];
     lat = json['lat'];
     lng = json['lng'];
-    address = json['address'];
     colorCode = json['colorCode'];
   }
   num? id;
-  String? imageUrl;
-  String? rating;
   String? title;
   num? cityId;
   String? cityLocalName;
@@ -160,12 +118,12 @@ class PropertyDetailsModel {
   num? deedTypeId;
   String? deedTypeLocalName;
   String? deedTypeLatinName;
+  List<ApartmentList>? apartmentList;
   num? area;
   num? propertyFacadeId;
   num? entranceTypeId;
   String? entranceTypeLocalName;
   String? entranceTypeLatinName;
-  String? address;
   num? streetCount;
   num? streetWidth1;
   num? streetWidth2;
@@ -176,6 +134,7 @@ class PropertyDetailsModel {
   num? annualIncome;
   String? details;
   String? stateImgsCollection;
+  List<String>? imgList;
   String? approvedPlanImg;
   String? propertySketchImg;
   String? aerialPhotoImg;
@@ -185,8 +144,6 @@ class PropertyDetailsModel {
   num? lng;
   String? colorCode;
 PropertyDetailsModel copyWith({  num? id,
-  String? rating,
-  String? imageUrl,
   String? title,
   num? cityId,
   String? cityLocalName,
@@ -206,6 +163,7 @@ PropertyDetailsModel copyWith({  num? id,
   num? deedTypeId,
   String? deedTypeLocalName,
   String? deedTypeLatinName,
+  List<ApartmentList>? apartmentList,
   num? area,
   num? propertyFacadeId,
   num? entranceTypeId,
@@ -221,19 +179,17 @@ PropertyDetailsModel copyWith({  num? id,
   num? annualIncome,
   String? details,
   String? stateImgsCollection,
+  List<String>? imgList,
   String? approvedPlanImg,
   String? propertySketchImg,
   String? aerialPhotoImg,
   String? additionalFilesCollection,
-  String? address,
   num? floorCount,
   num? lat,
   num? lng,
   String? colorCode,
 }) => PropertyDetailsModel(  id: id ?? this.id,
-  imageUrl: imageUrl ?? this.imageUrl,
   title: title ?? this.title,
-  rating: rating ?? this.rating,
   cityId: cityId ?? this.cityId,
   cityLocalName: cityLocalName ?? this.cityLocalName,
   cityLatinName: cityLatinName ?? this.cityLatinName,
@@ -252,6 +208,7 @@ PropertyDetailsModel copyWith({  num? id,
   deedTypeId: deedTypeId ?? this.deedTypeId,
   deedTypeLocalName: deedTypeLocalName ?? this.deedTypeLocalName,
   deedTypeLatinName: deedTypeLatinName ?? this.deedTypeLatinName,
+  apartmentList: apartmentList ?? this.apartmentList,
   area: area ?? this.area,
   propertyFacadeId: propertyFacadeId ?? this.propertyFacadeId,
   entranceTypeId: entranceTypeId ?? this.entranceTypeId,
@@ -267,6 +224,7 @@ PropertyDetailsModel copyWith({  num? id,
   annualIncome: annualIncome ?? this.annualIncome,
   details: details ?? this.details,
   stateImgsCollection: stateImgsCollection ?? this.stateImgsCollection,
+  imgList: imgList ?? this.imgList,
   approvedPlanImg: approvedPlanImg ?? this.approvedPlanImg,
   propertySketchImg: propertySketchImg ?? this.propertySketchImg,
   aerialPhotoImg: aerialPhotoImg ?? this.aerialPhotoImg,
@@ -274,15 +232,11 @@ PropertyDetailsModel copyWith({  num? id,
   floorCount: floorCount ?? this.floorCount,
   lat: lat ?? this.lat,
   lng: lng ?? this.lng,
-  address: address ?? this.address,
   colorCode: colorCode ?? this.colorCode,
 );
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['id'] = id;
-    map['imageUrl'] = imageUrl;
-    map['rating'] = rating;
-    map['address'] = address;
     map['title'] = title;
     map['cityId'] = cityId;
     map['cityLocalName'] = cityLocalName;
@@ -302,6 +256,9 @@ PropertyDetailsModel copyWith({  num? id,
     map['deedTypeId'] = deedTypeId;
     map['deedTypeLocalName'] = deedTypeLocalName;
     map['deedTypeLatinName'] = deedTypeLatinName;
+    if (apartmentList != null) {
+      map['apartmentList'] = apartmentList?.map((v) => v.toJson()).toList();
+    }
     map['area'] = area;
     map['propertyFacadeId'] = propertyFacadeId;
     map['entranceTypeId'] = entranceTypeId;
@@ -317,6 +274,7 @@ PropertyDetailsModel copyWith({  num? id,
     map['annualIncome'] = annualIncome;
     map['details'] = details;
     map['stateImgsCollection'] = stateImgsCollection;
+    map['imgList'] = imgList;
     map['approvedPlanImg'] = approvedPlanImg;
     map['propertySketchImg'] = propertySketchImg;
     map['aerialPhotoImg'] = aerialPhotoImg;
@@ -324,6 +282,86 @@ PropertyDetailsModel copyWith({  num? id,
     map['floorCount'] = floorCount;
     map['lat'] = lat;
     map['lng'] = lng;
+    map['colorCode'] = colorCode;
+    return map;
+  }
+
+}
+
+class ApartmentList {
+  ApartmentList({
+      this.realEstateId, 
+      this.title, 
+      this.unitNumber, 
+      this.unitFace, 
+      this.area, 
+      this.customerName, 
+      this.customerPhone, 
+      this.price, 
+      this.unitCount, 
+      this.bathroomCount, 
+      this.apartmentState,});
+
+  ApartmentList.fromJson(dynamic json) {
+    realEstateId = json['realEstateId'];
+    title = json['title'];
+    unitNumber = json['unitNumber'];
+    unitFace = json['unitFace'];
+    area = json['area'];
+    customerName = json['customerName'];
+    customerPhone = json['customerPhone'];
+    price = json['price'];
+    unitCount = json['unitCount'];
+    bathroomCount = json['bathroomCount'];
+    apartmentState = json['apartmentState'];
+  }
+  num? realEstateId;
+  String? title;
+  num? unitNumber;
+  String? unitFace;
+  num? area;
+  String? customerName;
+  String? customerPhone;
+  num? price;
+  num? unitCount;
+  num? bathroomCount;
+  num? apartmentState;
+ApartmentList copyWith({  num? realEstateId,
+  String? title,
+  num? unitNumber,
+  String? unitFace,
+  num? area,
+  String? customerName,
+  String? customerPhone,
+  num? price,
+  num? unitCount,
+  num? bathroomCount,
+  num? apartmentState,
+}) => ApartmentList(  realEstateId: realEstateId ?? this.realEstateId,
+  title: title ?? this.title,
+  unitNumber: unitNumber ?? this.unitNumber,
+  unitFace: unitFace ?? this.unitFace,
+  area: area ?? this.area,
+  customerName: customerName ?? this.customerName,
+  customerPhone: customerPhone ?? this.customerPhone,
+  price: price ?? this.price,
+  unitCount: unitCount ?? this.unitCount,
+  bathroomCount: bathroomCount ?? this.bathroomCount,
+  apartmentState: apartmentState ?? this.apartmentState,
+);
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['realEstateId'] = realEstateId;
+    map['title'] = title;
+    map['unitNumber'] = unitNumber;
+    map['unitFace'] = unitFace;
+    map['area'] = area;
+    map['customerName'] = customerName;
+    map['customerPhone'] = customerPhone;
+    map['price'] = price;
+    map['unitCount'] = unitCount;
+    map['bathroomCount'] = bathroomCount;
+    map['apartmentState'] = apartmentState;
     return map;
   }
 

@@ -2,7 +2,9 @@ part of '../imports/presentaion_imports.dart';
 
 class RealEsateDetailsScreen extends StatelessWidget {
   const RealEsateDetailsScreen({super.key, required this.property});
+
   final PropertyDetailsModel property;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -14,7 +16,7 @@ class RealEsateDetailsScreen extends StatelessWidget {
         iconTheme: const IconThemeData(color: Colors.black),
         flexibleSpace: Stack(
           children: [
-            const GalleryCollage(),
+            GalleryCollage(property: property),
             Positioned(
               top: MediaQuery.of(context).padding.top + 8, // below status bar
               child: Directionality(
@@ -52,7 +54,7 @@ class RealEsateDetailsScreen extends StatelessWidget {
         child: Column(
           children: [
             Expanded(
-              child: RealEsateDetailsBody(property: property),
+              child: RealEstateDetailsBody(property: property),
             ),
           ],
         ),
@@ -62,19 +64,13 @@ class RealEsateDetailsScreen extends StatelessWidget {
 }
 
 class GalleryCollage extends StatelessWidget {
-  const GalleryCollage({super.key});
+  const GalleryCollage({super.key, required this.property});
+  final PropertyDetailsModel property;
 
   @override
   Widget build(BuildContext context) {
     // 6 static images to match the mock
-    const urls = [
-      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200',
-      'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1200',
-      'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1200',
-      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200',
-      'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1200',
-      'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1200',
-    ];
+    final List<String> urls = property.imgList ?? [];
 
     return Directionality(
       textDirection: context.textDirectionReversed,
@@ -141,6 +137,7 @@ class GalleryCollage extends StatelessWidget {
 
 class WatchImagesWidget extends StatelessWidget {
   final int imagesLentgh;
+
   const WatchImagesWidget({
     super.key,
     required this.imagesLentgh,
