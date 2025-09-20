@@ -11,6 +11,7 @@ class RealEstateCubit extends Cubit<RealEstateState> {
     required this.getCitiesUseCase,
     required this.getNeighborhoodsUseCase,
     required this.addPropertyUseCase,
+    required this.updateApartmentUseCase,
   }) : super(const RealEstateState());
 
   final GetAllPropertiesUseCase getAllPropertiesUseCase;
@@ -24,7 +25,68 @@ class RealEstateCubit extends Cubit<RealEstateState> {
   final GetCitiesUseCase getCitiesUseCase;
   final GetNeberhoodUseCase getNeighborhoodsUseCase;
   final AddPropertyUseCase addPropertyUseCase;
+  final UpdateApartmentUseCase updateApartmentUseCase;
   final DownloadService _downloadService = sl<DownloadService>();
+
+  Future<void> updateApartment(ApartmentListItem apartment) async {
+    // emit(state.copyWith(status: BaseStatus.loading));
+    print("Updating apartment: ${apartment.id}");
+    
+    try {
+      final result = await updateApartmentUseCase(apartment);
+      
+      await result.when(
+        (success) async {
+          Go.back();
+          print("sd;lfjasd;lfkja;ldfjkl;akfjd");
+          AppSnackBar.show(success.responseMessage, kind: SnackKind.success);
+          // Update the property in the state if it matches the updated apartment
+          if (state.property != null && state.property!.id == apartment.realEstateId) {
+            final updatedApartments = List<ApartmentListItem>.from(state.property!.apartmentList ?? []);
+            final index = updatedApartments.indexWhere((element) => element.id == apartment.id);
+            
+            if (index != -1) {
+              updatedApartments[index] = updatedApartments[index].copyWith(
+                title: apartment.title,
+                unitNumber: apartment.unitNumber,
+                area: apartment.area,
+                customerName: apartment.customerName,
+                customerPhone: apartment.customerPhone,
+                price: apartment.price,
+                unitCount: apartment.unitCount,
+                bathroomCount: apartment.bathroomCount,
+                apartmentState: apartment.apartmentState,
+              );
+              
+              final updatedProperty = state.property!.copyWith(
+                apartmentList: updatedApartments,
+              );
+              emit(state.copyWith(
+                status: BaseStatus.success,
+                property: updatedProperty,
+              ));
+              return;
+            }
+          }
+          
+          // If we get here, we couldn't find the apartment to update
+          emit(state.copyWith(status: BaseStatus.error));
+        },
+        (failure) {
+          emit(state.copyWith(
+            status: BaseStatus.error,
+            // errorMessage: failure.message,
+          ));
+        },
+      );
+    } catch (e) {
+      print('Error updating apartment: $e');
+      emit(state.copyWith(
+        status: BaseStatus.error,
+        // errorMessage: 'Failed to update apartment',
+      ));
+    }
+  }
 
   // Initialize cubit with property details
   void init({PropertyDetailsModel? property}) async {

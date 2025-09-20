@@ -9,6 +9,7 @@ import 'package:multiple_result/multiple_result.dart';
 import '../../../../core/shared/base_model.dart';
 import '../../../../core/standard/use_case.dart';
 import '../../data/imports/data_imports.dart';
-import '../../presentation/models/property_details_model.dart';
+import '../../data/models/property_details_model.dart';
 
 part '../use_case/real_esates_use_case.dart';
+part '../use_case/update_apartment_use_case.dart';

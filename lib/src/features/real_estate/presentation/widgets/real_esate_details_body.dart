@@ -573,16 +573,17 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                         columns: property.apartmentCount?.toInt() ?? 0,
                         cells: List.generate(
                             property.apartmentList?.length ?? 0, (index) {
-                          final id = property.apartmentList?[index].realEstateId
+                          final id = property
+                                  .apartmentList?[index].apartmentState
                                   ?.toInt() ??
                               0;
                           Color getCellColor(int id) {
                             switch (id) {
-                              case 1:
+                              case 0:
                                 return Colors.green;
-                              case 2:
+                              case 1:
                                 return Colors.yellow;
-                              case 3:
+                              case 2:
                                 return Colors.red;
                               default:
                                 return Colors.grey;
@@ -592,7 +593,8 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                           return GridCellData(
                             text: "",
                             color: getCellColor(id),
-                            id: id,
+                            apartment: state.property?.apartmentList?[index] ??
+                                ApartmentListItem(customerName: "_"),
                           );
                         }),
                       )),
@@ -668,18 +670,118 @@ class GridTableWidget extends StatelessWidget {
     required this.cells,
   });
 
-  void _showApartmentDetailsDialog(BuildContext context, int apartmentNumber) {
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: columns,
+        crossAxisSpacing: 8.0,
+        mainAxisSpacing: 8.0,
+        childAspectRatio: 1.5,
+      ),
+      itemCount: rows * columns,
+      itemBuilder: (context, index) {
+        final cell = index < cells.length
+            ? cells[index]
+            : GridCellData(
+                text: '',
+                color: Colors.grey[200]!,
+                apartment: ApartmentListItem(),
+              );
+        return GestureDetector(
+          onTap: () {
+            _showApartmentDetailsDialog(context, index + 1, cell);
+          },
+          child: Container(
+            decoration: BoxDecoration(
+              color: cell.color,
+              borderRadius: BorderRadius.circular(8.0),
+              border: Border.all(color: Colors.grey[300]!),
+            ),
+            child: Center(
+              child: Text(
+                'شقة ${index + 1}',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: cell.textColor ?? Colors.black,
+                      fontWeight: FontWeight.w500,
+                    ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _updateApartmentData({
+    required BuildContext context,
+    required ApartmentListItem apartment,
+    required String title,
+    required String unitNumber,
+    required String area,
+    required String customerName,
+    required String customerPhone,
+    required String price,
+    required String unitCount,
+    required String bathroomCount,
+    required String? apartmentState,
+  }) async {
+    try {
+
+
+      // Create updated apartment object
+      final updatedApartment = apartment.copyWith(
+        title: title.isNotEmpty ? title : null,
+        unitNumber: unitNumber.isNotEmpty ? int.tryParse(unitNumber) : null,
+        area: area.isNotEmpty ? double.tryParse(area) : null,
+        customerName: customerName.isNotEmpty ? customerName : null,
+        customerPhone: customerPhone.isNotEmpty ? customerPhone : null,
+        price: price.isNotEmpty ? double.tryParse(price) : null,
+        unitCount: unitCount.isNotEmpty ? int.tryParse(unitCount) : null,
+        bathroomCount:
+            bathroomCount.isNotEmpty ? int.tryParse(bathroomCount) : null,
+        apartmentState: apartmentState == 'تم الحجز' ? 1 : 2,
+      );
+      // Call the API to update the apartment
+      print("updating apartment out");
+      final cubit = sl<RealEstateCubit>();
+      await cubit.updateApartment(updatedApartment);
+    } catch (e) {
+    }
+  }
+
+  void _showApartmentDetailsDialog(
+      BuildContext context, int apartmentNumber, GridCellData cell) {
     // Controllers for the form fields
-    final titleController = TextEditingController();
-    final unitNumberController =
-        TextEditingController(text: apartmentNumber.toString());
-    final areaController = TextEditingController();
-    final customerNameController = TextEditingController();
-    final customerPhoneController = TextEditingController();
-    final priceController = TextEditingController();
-    final unitCountController = TextEditingController();
-    final bathroomCountController = TextEditingController();
+    final titleController =
+        TextEditingController(text: cell.apartment.title ?? '');
+    final unitNumberController = TextEditingController(
+        text: cell.apartment.unitNumber?.toString() ??
+            apartmentNumber.toString());
+    final areaController =
+        TextEditingController(text: cell.apartment.area?.toString() ?? '');
+    final customerNameController =
+        TextEditingController(text: cell.apartment.customerName ?? '');
+    final customerPhoneController =
+        TextEditingController(text: cell.apartment.customerPhone ?? '');
+    final priceController =
+        TextEditingController(text: cell.apartment.price?.toString() ?? '');
+    final unitCountController =
+        TextEditingController(text: cell.apartment.unitCount?.toString() ?? '');
+    final bathroomCountController = TextEditingController(
+        text: cell.apartment.bathroomCount?.toString() ?? '');
     final notesController = TextEditingController();
+
+    // Initialize selected apartment state
+    String? selectedApartmentState;
+    if (cell.apartment.apartmentState != null) {
+      selectedApartmentState = cell.apartment.apartmentState == 1
+          ? 'تم الحجز'
+          : 'تم البيع او الايجار';
+    }
 
     // Get cubit and state
     final cubit = context.read<RealEstateCubit>();
@@ -830,104 +932,93 @@ class GridTableWidget extends StatelessWidget {
                       );
                     },
                   ),
-                  // SizedBox(height: 12.h),
-                  // SizedBox(height: 16.h),
-                  // DefaultTextField(
-                  //   title: 'ملاحظات إضافية',
-                  //   label: 'أي ملاحظات إضافية',
-                  //   controller: notesController,
-                  //   maxLines: 3,
-                  //   prefixIcon: Icon(Icons.notes_outlined, size: 20.r),
-                  // ),
+
                   SizedBox(height: 24.h),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: () => Navigator.of(context).pop(),
-                          style: OutlinedButton.styleFrom(
-                            padding: EdgeInsets.symmetric(vertical: 12.h),
-                            side: BorderSide(color: AppColors.primary),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8.r),
+                  StatefulBuilder(
+                    builder: (context, setState) {
+                      bool isLoading = false;
+
+                      return Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton(
+                              onPressed: isLoading
+                                  ? null
+                                  : () => Navigator.of(context).pop(),
+                              style: OutlinedButton.styleFrom(
+                                padding: EdgeInsets.symmetric(vertical: 12.h),
+                                side: BorderSide(color: AppColors.primary),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                ),
+                              ),
+                              child: Text(
+                                'إلغاء',
+                                style: TextStyle(
+                                  color: AppColors.primary,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ),
                           ),
-                          child: Text(
-                            'إلغاء',
-                            style: TextStyle(
-                              color: AppColors.primary,
-                              fontWeight: FontWeight.bold,
+                          SizedBox(width: 12.w),
+                          Expanded(
+                            child: ElevatedButton(
+                              onPressed: isLoading
+                                  ? null
+                                  : () {
+                                      setState(() => isLoading = true);
+                                      print("sdfsdf");
+                                      _updateApartmentData(
+                                        context: context,
+                                        apartment: cell.apartment,
+                                        title: titleController.text,
+                                        unitNumber: unitNumberController.text,
+                                        area: areaController.text,
+                                        customerName:
+                                            customerNameController.text,
+                                        customerPhone:
+                                            customerPhoneController.text,
+                                        price: priceController.text,
+                                        unitCount: unitCountController.text,
+                                        bathroomCount:
+                                            bathroomCountController.text,
+                                        apartmentState: selectedApartmentState,
+                                      );
+                                      if (context.mounted) {
+                                        setState(() => isLoading = false);
+                                      }
+                                    },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.primary,
+                                padding: EdgeInsets.symmetric(vertical: 12.h),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                ),
+                              ),
+                              child: isLoading
+                                  ? SizedBox(
+                                      width: 20.r,
+                                      height: 20.r,
+                                      child: CircularProgressIndicator(
+                                        color: Colors.white,
+                                        strokeWidth: 2,
+                                      ),
+                                    )
+                                  : Text(
+                                      'حفظ',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
                             ),
                           ),
-                        ),
-                      ),
-                      SizedBox(width: 12.w),
-                      Expanded(
-                        child: ElevatedButton(
-                          onPressed: () {
-                            // Handle save
-                            // Access field values using:
-                            // field1Controller.text, field2Controller.text, etc.
-                            Navigator.of(context).pop();
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primary,
-                            padding: EdgeInsets.symmetric(vertical: 12.h),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
-                            elevation: 0,
-                          ),
-                          child: Text(
-                            'حفظ',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+                        ],
+                      );
+                    },
                   ),
                 ],
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: columns,
-        crossAxisSpacing: 8.0,
-        mainAxisSpacing: 8.0,
-        childAspectRatio: 1.5,
-      ),
-      itemCount: rows * columns,
-      itemBuilder: (context, index) {
-        final cell = index < cells.length ? cells[index] : null;
-        return GestureDetector(
-          onTap: () => _showApartmentDetailsDialog(context, index + 1),
-          child: Container(
-            decoration: BoxDecoration(
-              color: cell?.color ?? Colors.grey[200],
-              borderRadius: BorderRadius.circular(8.0),
-              border: Border.all(color: Colors.grey[300]!),
-            ),
-            child: Center(
-              child: Text(
-                'شقة ${index + 1}',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: cell?.textColor ?? Colors.black,
-                      fontWeight: FontWeight.w500,
-                    ),
-                textAlign: TextAlign.center,
               ),
             ),
           ),
@@ -941,12 +1032,12 @@ class GridCellData {
   final String text;
   final Color color;
   final Color? textColor;
-  final int id;
+  final ApartmentListItem apartment;
 
   GridCellData({
     required this.text,
     required this.color,
-    required this.id,
+    required this.apartment,
     this.textColor,
   });
 }

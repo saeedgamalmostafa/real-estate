@@ -20,6 +20,8 @@ abstract class RealEstateRemoteDataSource {
       GetAllPropertiesUseCaseWithFilter params);
 
   Future<BaseModel> addProperty(AddPropertyParams params);
+
+  Future<BaseModel<String>> updateApartment(ApartmentListItem apartment);
 }
 
 class RealEstateRemoteDataSourceImpl implements RealEstateRemoteDataSource {
@@ -197,6 +199,20 @@ class RealEstateRemoteDataSourceImpl implements RealEstateRemoteDataSource {
         body: params.toJson(),
       ),
       mapper: (json) => BaseModel.fromJson(json, jsonToModel: (rawData) {}),
+    );
+  }
+
+  @override
+  Future<BaseModel<String>> updateApartment(ApartmentListItem apartment) async {
+    return _dioService.callApi<BaseModel<String>>(
+      NetworkRequest(
+        path: ApiConstants.updateApartment,
+        method: RequestMethod.post,
+        body: apartment.toJson(),
+      ),
+      mapper: (json) => BaseModel.fromJson(json, jsonToModel: (rawData) {
+        return "";
+      }),
     );
   }
 }

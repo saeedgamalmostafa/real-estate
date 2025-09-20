@@ -30,7 +30,7 @@ import '../../../../core/shared/cubits/user_cubit/user_cubit.dart';
 import '../../../../core/widgets/base_status_buidler.dart';
 import '../../../auth/data/models/city_model.dart';
 import '../../../real_estate/domain/imports/domain_imports.dart';
-import '../../../real_estate/presentation/models/property_details_model.dart';
+import '../../../real_estate/data/models/property_details_model.dart';
 import '../../domain/imports/domain_imports.dart';
 
 part '../cubit/map_cubit.dart';

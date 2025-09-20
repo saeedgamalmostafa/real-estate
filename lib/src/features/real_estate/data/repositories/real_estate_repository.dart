@@ -20,6 +20,8 @@ abstract class RealEstateRepository {
       getAllProperties(GetAllPropertiesUseCaseWithFilter params);
 
   Future<Result<BaseModel, Failure>> addProperty(AddPropertyParams param);
+  
+  Future<Result<BaseModel<String>, Failure>> updateApartment(ApartmentListItem apartment);
 }
 
 class RealEstateRepositoryImpl implements RealEstateRepository {
@@ -76,5 +78,11 @@ class RealEstateRepositoryImpl implements RealEstateRepository {
   Future<Result<BaseModel, Failure>> addProperty(
       AddPropertyParams param) async {
     return remoteDataSource.addProperty(param).handleCallbackWithFailure();
+  }
+
+  @override
+  Future<Result<BaseModel<String>, Failure>> updateApartment(
+      ApartmentListItem apartment) async {
+    return remoteDataSource.updateApartment(apartment).handleCallbackWithFailure();
   }
 }

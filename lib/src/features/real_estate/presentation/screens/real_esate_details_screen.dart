@@ -46,6 +46,7 @@ class RealEsateDetailsScreen extends StatelessWidget {
             getCitiesUseCase: sl(),
             getNeighborhoodsUseCase: sl(),
             addPropertyUseCase: sl(),
+            updateApartmentUseCase: sl(),
           );
           // Initialize cubit with property data
           cubit.init(property: property);

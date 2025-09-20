@@ -49,7 +49,7 @@ import '../../../../config/res/app_sizes.dart';
 import '../../../../core/helpers/download_media_service.dart';
 import '../../../converted_links/presentation/screens/converted_links_screen.dart';
 import '../../data/imports/data_imports.dart';
-import '../models/property_details_model.dart';
+import '../../data/models/property_details_model.dart';
 
 part '../cubit/real_esate/real_esate_cubit.dart';
 part '../cubit/real_esate/real_esate_state.dart';
