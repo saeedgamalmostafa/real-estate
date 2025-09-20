@@ -74,300 +74,278 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
         final cubit = context.read<RealEstateCubit>();
 
         return Padding(
-          padding: EdgeInsets.all(16.sp),
-          child: SingleChildScrollView(
-            child: Column(
-              spacing: 10.sp,
-              children: [
-                // Edit Mode Switch
-                ContainerWidget(
-                  child: Row(
-                    children: [
-                      Text(
-                        LocaleKeys.editMode,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.black,
+            padding: EdgeInsets.all(16.sp),
+            child: SingleChildScrollView(
+              child: Column(
+                spacing: 10.sp,
+                children: [
+                  // Edit Mode Switch
+                  ContainerWidget(
+                    child: Row(
+                      children: [
+                        Text(
+                          LocaleKeys.editMode,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.black,
+                          ),
                         ),
-                      ),
-                      const Spacer(),
-                      BlocBuilder<RealEstateCubit, RealEstateState>(
-                        builder: (context, state) {
-                          return Switch(
-                            value: state.isEditMode,
-                            onChanged: (value) {
-                              context
-                                  .read<RealEstateCubit>()
-                                  .toggleEditMode(value);
-                            },
-                            activeColor: AppColors.primary,
-                            inactiveThumbColor: Colors.grey,
-                            inactiveTrackColor: Colors.grey.shade300,
-                          );
-                        },
-                      ),
-                    ],
+                        const Spacer(),
+                        BlocBuilder<RealEstateCubit, RealEstateState>(
+                          builder: (context, state) {
+                            return Switch(
+                              value: state.isEditMode,
+                              onChanged: (value) {
+                                context
+                                    .read<RealEstateCubit>()
+                                    .toggleEditMode(value);
+                              },
+                              activeColor: AppColors.primary,
+                              inactiveThumbColor: Colors.grey,
+                              inactiveTrackColor: Colors.grey.shade300,
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                // Header with property information
-                AbsorbPointer(
-                  absorbing: !state.isEditMode,
-                  child: Column(
-                    children: [
-                      Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10.r),
-                          color: AppColors.primary,
+                  // Header with property information
+                  AbsorbPointer(
+                    absorbing: !state.isEditMode,
+                    child: Column(
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10.r),
+                            color: AppColors.primary,
+                          ),
+                          height: 30.h,
+                          child: Row(
+                            spacing: 6.sp,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(Icons.home_work_outlined,
+                                  color: AppColors.white),
+                              Text(
+                                property.title ??
+                                    LocaleKeys.propertyInformation,
+                                style: const TextStyle(color: AppColors.white)
+                                    .medium
+                                    .s16,
+                              ),
+                            ],
+                          ),
                         ),
-                        height: 30.h,
-                        child: Row(
-                          spacing: 6.sp,
-                          mainAxisAlignment: MainAxisAlignment.center,
+                        Column(
+                          spacing: 10.sp,
                           children: [
-                            const Icon(Icons.home_work_outlined,
-                                color: AppColors.white),
-                            Text(
-                              property.title ?? LocaleKeys.propertyInformation,
-                              style: const TextStyle(color: AppColors.white)
-                                  .medium
-                                  .s16,
+                            // Property Name Field
+                            ContainerWidget(
+                              child: DefaultTextField(
+                                title: LocaleKeys.propertyName,
+                                label: LocaleKeys.propertyName,
+                                controller: _propertyNameController,
+                                readOnly: !state
+                                    .isEditMode, // Editable only in edit mode
+                              ),
                             ),
-                          ],
-                        ),
-                      ),
-                      Column(
-                        spacing: 10.sp,
-                        children: [
-                          // Property Name Field
-                          ContainerWidget(
-                            child: DefaultTextField(
-                              title: LocaleKeys.propertyName,
-                              label: LocaleKeys.propertyName,
-                              controller: _propertyNameController,
-                              readOnly: !state
-                                  .isEditMode, // Editable only in edit mode
-                            ),
-                          ),
 
-                          // Dropdown Fields
-                          ContainerWidget(
-                            child: Column(
-                              spacing: 16.sp,
-                              children: [
-                                Row(
-                                  spacing: 8.sp,
-                                  children: [
-                                    Expanded(
-                                      child: DefaultDropDownField<DataModel>(
-                                        label: LocaleKeys.region,
-                                        hint: LocaleKeys.region,
-                                        dropDownType: DropDownType.menu,
-                                        selectedItem: state.selectedRegion,
-                                        onChanged: state.isEditMode
-                                            ? (v) => cubit.onRegionSelected(v)
-                                            : null,
-                                        itemAsString: (v) => v?.localName ?? '',
-                                        asyncItems: (filter) async {
-                                          return state.regions;
-                                        },
-                                        suffixIcon: const Icon(
-                                          Icons.arrow_drop_down,
-                                          color: AppColors.secondary,
-                                        ),
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: DefaultDropDownField<DataModel>(
-                                        label: LocaleKeys.city,
-                                        hint: LocaleKeys.city,
-                                        dropDownType: DropDownType.menu,
-                                        selectedItem: state.selectedCity,
-                                        onChanged: state.isEditMode
-                                            ? (v) => cubit.onCitySelected(v)
-                                            : null,
-                                        itemAsString: (v) => v?.localName ?? '',
-                                        asyncItems: (f) async {
-                                          return state.cities;
-                                        },
-                                        suffixIcon: const Icon(
-                                          Icons.arrow_drop_down,
-                                          color: AppColors.secondary,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  spacing: 8.sp,
-                                  children: [
-                                    Expanded(
-                                      child: DefaultDropDownField<DataModel>(
-                                        label: LocaleKeys.district,
-                                        hint: LocaleKeys.district,
-                                        dropDownType: DropDownType.menu,
-                                        selectedItem:
-                                            state.selectedNeighborhood,
-                                        onChanged: state.isEditMode
-                                            ? (v) =>
-                                                cubit.onNeighborhoodSelected(v)
-                                            : null,
-                                        itemAsString: (v) => v?.localName ?? '',
-                                        asyncItems: (f) async {
-                                          return state.neighborhoods;
-                                        },
-                                        suffixIcon: const Icon(
-                                          Icons.arrow_drop_down,
-                                          color: AppColors.secondary,
-                                        ),
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: DefaultDropDownField<DataModel>(
-                                        label: LocaleKeys.propertyType,
-                                        hint: LocaleKeys.propertyType,
-                                        dropDownType: DropDownType.menu,
-                                        selectedItem: state.selectedEstateType,
-                                        onChanged: state.isEditMode
-                                            ? (v) =>
-                                                cubit.onEstateTypeSelected(v)
-                                            : null,
-                                        itemAsString: (v) => v?.localName ?? '',
-                                        asyncItems: (f) async {
-                                          return state.estateTypes;
-                                        },
-                                        suffixIcon: const Icon(
-                                          Icons.arrow_drop_down,
-                                          color: AppColors.secondary,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  spacing: 8.sp,
-                                  children: [
-                                    Expanded(
-                                      child: DefaultDropDownField<DataModel>(
-                                        label: LocaleKeys.ownershipType,
-                                        hint: LocaleKeys.ownershipType,
-                                        dropDownType: DropDownType.menu,
-                                        selectedItem: state.selectedDeedType,
-                                        onChanged: state.isEditMode
-                                            ? (v) => cubit.onDeedTypeSelected(v)
-                                            : null,
-                                        itemAsString: (v) => v?.localName ?? '',
-                                        asyncItems: (f) async {
-                                          return state.deedTypes;
-                                        },
-                                        suffixIcon: const Icon(
-                                          Icons.arrow_drop_down,
-                                          color: AppColors.secondary,
-                                        ),
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: DefaultTextField(
-                                        inputType: TextInputType.number,
-                                        label:
-                                            '${LocaleKeys.area} (${LocaleKeys.squareMeter})',
-                                        title: LocaleKeys.squareMeter,
-                                        controller: _areaController,
-                                        readOnly:
-                                            true, // Read-only for details view
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  spacing: 8.sp,
-                                  children: [
-                                    Expanded(
-                                      child: DefaultDropDownField<DataModel>(
-                                        label: LocaleKeys.propertyFacing,
-                                        hint: LocaleKeys.propertyFacing,
-                                        dropDownType: DropDownType.menu,
-                                        selectedItem:
-                                            state.selectedEntranceType,
-                                        onChanged: state.isEditMode
-                                            ? (v) =>
-                                                cubit.onEntranceTypeSelected(v)
-                                            : null,
-                                        itemAsString: (v) => v?.localName ?? '',
-                                        asyncItems: (f) async {
-                                          return state.entranceTypes;
-                                        },
-                                        suffixIcon: const Icon(
-                                          Icons.arrow_drop_down,
-                                          color: AppColors.secondary,
-                                        ),
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: DefaultTextField(
-                                        title: LocaleKeys.entryStatus,
-                                        label: LocaleKeys.entryStatus,
-                                        controller: _entryStatusController,
-                                        readOnly:
-                                            true, // Read-only for details view
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-
-                          // Street Information
-                          ContainerWidget(
-                            child: Column(
-                              spacing: 16.sp,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                DefaultTextField(
-                                  label: LocaleKeys.numberOfStreets,
-                                  title: LocaleKeys.numberOfStreets,
-                                  controller: _streetCountController,
-                                  readOnly: !state
-                                      .isEditMode, // Editable only in edit mode
-                                ),
-                                if (property.streetWidth1 != null ||
-                                    property.streetWidth2 != null)
-                                  Column(
-                                    spacing: 16.sp,
+                            // Dropdown Fields
+                            ContainerWidget(
+                              child: Column(
+                                spacing: 16.sp,
+                                children: [
+                                  Row(
+                                    spacing: 8.sp,
                                     children: [
-                                      Row(
-                                        spacing: 8.sp,
-                                        children: [
-                                          Expanded(
-                                            child: DefaultTextField(
-                                              inputType: TextInputType.number,
-                                              label:
-                                                  '${LocaleKeys.streetWidth} 1 (${LocaleKeys.squareMeter})',
-                                              title: LocaleKeys.squareMeter,
-                                              controller:
-                                                  _streetWidth1Controller,
-                                              readOnly:
-                                                  true, // Read-only for details view
-                                            ),
+                                      Expanded(
+                                        child: DefaultDropDownField<DataModel>(
+                                          label: LocaleKeys.region,
+                                          hint: LocaleKeys.region,
+                                          dropDownType: DropDownType.menu,
+                                          selectedItem: state.selectedRegion,
+                                          onChanged: state.isEditMode
+                                              ? (v) => cubit.onRegionSelected(v)
+                                              : null,
+                                          itemAsString: (v) =>
+                                              v?.localName ?? '',
+                                          asyncItems: (filter) async {
+                                            return state.regions;
+                                          },
+                                          suffixIcon: const Icon(
+                                            Icons.arrow_drop_down,
+                                            color: AppColors.secondary,
                                           ),
-                                          Expanded(
-                                            child: DefaultTextField(
-                                              inputType: TextInputType.number,
-                                              label:
-                                                  '${LocaleKeys.streetWidth} 2 (${LocaleKeys.squareMeter})',
-                                              title: LocaleKeys.squareMeter,
-                                              controller:
-                                                  _streetWidth2Controller,
-                                              readOnly:
-                                                  true, // Read-only for details view
-                                            ),
-                                          ),
-                                        ],
+                                        ),
                                       ),
-                                      if (property.streetWidth3 != null ||
-                                          property.streetWidth4 != null)
+                                      Expanded(
+                                        child: DefaultDropDownField<DataModel>(
+                                          label: LocaleKeys.city,
+                                          hint: LocaleKeys.city,
+                                          dropDownType: DropDownType.menu,
+                                          selectedItem: state.selectedCity,
+                                          onChanged: state.isEditMode
+                                              ? (v) => cubit.onCitySelected(v)
+                                              : null,
+                                          itemAsString: (v) =>
+                                              v?.localName ?? '',
+                                          asyncItems: (f) async {
+                                            return state.cities;
+                                          },
+                                          suffixIcon: const Icon(
+                                            Icons.arrow_drop_down,
+                                            color: AppColors.secondary,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Row(
+                                    spacing: 8.sp,
+                                    children: [
+                                      Expanded(
+                                        child: DefaultDropDownField<DataModel>(
+                                          label: LocaleKeys.district,
+                                          hint: LocaleKeys.district,
+                                          dropDownType: DropDownType.menu,
+                                          selectedItem:
+                                              state.selectedNeighborhood,
+                                          onChanged: state.isEditMode
+                                              ? (v) => cubit
+                                                  .onNeighborhoodSelected(v)
+                                              : null,
+                                          itemAsString: (v) =>
+                                              v?.localName ?? '',
+                                          asyncItems: (f) async {
+                                            return state.neighborhoods;
+                                          },
+                                          suffixIcon: const Icon(
+                                            Icons.arrow_drop_down,
+                                            color: AppColors.secondary,
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: DefaultDropDownField<DataModel>(
+                                          label: LocaleKeys.propertyType,
+                                          hint: LocaleKeys.propertyType,
+                                          dropDownType: DropDownType.menu,
+                                          selectedItem:
+                                              state.selectedEstateType,
+                                          onChanged: state.isEditMode
+                                              ? (v) =>
+                                                  cubit.onEstateTypeSelected(v)
+                                              : null,
+                                          itemAsString: (v) =>
+                                              v?.localName ?? '',
+                                          asyncItems: (f) async {
+                                            return state.estateTypes;
+                                          },
+                                          suffixIcon: const Icon(
+                                            Icons.arrow_drop_down,
+                                            color: AppColors.secondary,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Row(
+                                    spacing: 8.sp,
+                                    children: [
+                                      Expanded(
+                                        child: DefaultDropDownField<DataModel>(
+                                          label: LocaleKeys.ownershipType,
+                                          hint: LocaleKeys.ownershipType,
+                                          dropDownType: DropDownType.menu,
+                                          selectedItem: state.selectedDeedType,
+                                          onChanged: state.isEditMode
+                                              ? (v) =>
+                                                  cubit.onDeedTypeSelected(v)
+                                              : null,
+                                          itemAsString: (v) =>
+                                              v?.localName ?? '',
+                                          asyncItems: (f) async {
+                                            return state.deedTypes;
+                                          },
+                                          suffixIcon: const Icon(
+                                            Icons.arrow_drop_down,
+                                            color: AppColors.secondary,
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: DefaultTextField(
+                                          inputType: TextInputType.number,
+                                          label:
+                                              '${LocaleKeys.area} (${LocaleKeys.squareMeter})',
+                                          title: LocaleKeys.squareMeter,
+                                          controller: _areaController,
+                                          readOnly:
+                                              true, // Read-only for details view
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    spacing: 8.sp,
+                                    children: [
+                                      Expanded(
+                                        child: DefaultDropDownField<DataModel>(
+                                          label: LocaleKeys.propertyFacing,
+                                          hint: LocaleKeys.propertyFacing,
+                                          dropDownType: DropDownType.menu,
+                                          selectedItem:
+                                              state.selectedEntranceType,
+                                          onChanged: state.isEditMode
+                                              ? (v) => cubit
+                                                  .onEntranceTypeSelected(v)
+                                              : null,
+                                          itemAsString: (v) =>
+                                              v?.localName ?? '',
+                                          asyncItems: (f) async {
+                                            return state.entranceTypes;
+                                          },
+                                          suffixIcon: const Icon(
+                                            Icons.arrow_drop_down,
+                                            color: AppColors.secondary,
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: DefaultTextField(
+                                          title: LocaleKeys.entryStatus,
+                                          label: LocaleKeys.entryStatus,
+                                          controller: _entryStatusController,
+                                          readOnly:
+                                              true, // Read-only for details view
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                            // Street Information
+                            ContainerWidget(
+                              child: Column(
+                                spacing: 16.sp,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  DefaultTextField(
+                                    label: LocaleKeys.numberOfStreets,
+                                    title: LocaleKeys.numberOfStreets,
+                                    controller: _streetCountController,
+                                    readOnly: !state
+                                        .isEditMode, // Editable only in edit mode
+                                  ),
+                                  if (property.streetWidth1 != null ||
+                                      property.streetWidth2 != null)
+                                    Column(
+                                      spacing: 16.sp,
+                                      children: [
                                         Row(
                                           spacing: 8.sp,
                                           children: [
@@ -375,10 +353,10 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                               child: DefaultTextField(
                                                 inputType: TextInputType.number,
                                                 label:
-                                                    '${LocaleKeys.streetWidth} 3 (${LocaleKeys.squareMeter})',
+                                                    '${LocaleKeys.streetWidth} 1 (${LocaleKeys.squareMeter})',
                                                 title: LocaleKeys.squareMeter,
                                                 controller:
-                                                    _streetWidth3Controller,
+                                                    _streetWidth1Controller,
                                                 readOnly:
                                                     true, // Read-only for details view
                                               ),
@@ -387,217 +365,267 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                               child: DefaultTextField(
                                                 inputType: TextInputType.number,
                                                 label:
-                                                    '${LocaleKeys.streetWidth} 4 (${LocaleKeys.squareMeter})',
+                                                    '${LocaleKeys.streetWidth} 2 (${LocaleKeys.squareMeter})',
                                                 title: LocaleKeys.squareMeter,
                                                 controller:
-                                                    _streetWidth4Controller,
+                                                    _streetWidth2Controller,
                                                 readOnly:
                                                     true, // Read-only for details view
                                               ),
                                             ),
                                           ],
                                         ),
+                                        if (property.streetWidth3 != null ||
+                                            property.streetWidth4 != null)
+                                          Row(
+                                            spacing: 8.sp,
+                                            children: [
+                                              Expanded(
+                                                child: DefaultTextField(
+                                                  inputType:
+                                                      TextInputType.number,
+                                                  label:
+                                                      '${LocaleKeys.streetWidth} 3 (${LocaleKeys.squareMeter})',
+                                                  title: LocaleKeys.squareMeter,
+                                                  controller:
+                                                      _streetWidth3Controller,
+                                                  readOnly:
+                                                      true, // Read-only for details view
+                                                ),
+                                              ),
+                                              Expanded(
+                                                child: DefaultTextField(
+                                                  inputType:
+                                                      TextInputType.number,
+                                                  label:
+                                                      '${LocaleKeys.streetWidth} 4 (${LocaleKeys.squareMeter})',
+                                                  title: LocaleKeys.squareMeter,
+                                                  controller:
+                                                      _streetWidth4Controller,
+                                                  readOnly:
+                                                      true, // Read-only for details view
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                      ],
+                                    ),
+                                ],
+                              ),
+                            ),
+
+                            // Price Fields
+                            ContainerWidget(
+                              child: Column(
+                                spacing: 16.sp,
+                                children: [
+                                  Row(
+                                    spacing: 8.sp,
+                                    children: [
+                                      Expanded(
+                                        child: DefaultTextField(
+                                          title: LocaleKeys.annualIncome,
+                                          label: LocaleKeys.annualIncome,
+                                          inputType: TextInputType.number,
+                                          controller: _annualIncomeController,
+                                          readOnly:
+                                              true, // Read-only for details view
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: DefaultTextField(
+                                          title: LocaleKeys.propertyPrice,
+                                          label: LocaleKeys.propertyPrice,
+                                          inputType: TextInputType.number,
+                                          controller: _priceController,
+                                          readOnly:
+                                              true, // Read-only for details view
+                                        ),
+                                      ),
                                     ],
                                   ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
 
-                          // Price Fields
-                          ContainerWidget(
-                            child: Column(
-                              spacing: 16.sp,
-                              children: [
-                                Row(
-                                  spacing: 8.sp,
-                                  children: [
-                                    Expanded(
-                                      child: DefaultTextField(
-                                        title: LocaleKeys.annualIncome,
-                                        label: LocaleKeys.annualIncome,
-                                        inputType: TextInputType.number,
-                                        controller: _annualIncomeController,
-                                        readOnly:
-                                            true, // Read-only for details view
+                            // Description Field
+                            ContainerWidget(
+                              child: DefaultTextField(
+                                inputType: TextInputType.multiline,
+                                title: LocaleKeys.description,
+                                label: LocaleKeys.description,
+                                controller: _descriptionController,
+                                maxLines: 3,
+                                readOnly: !state
+                                    .isEditMode, // Editable only in edit mode
+                              ),
+                            ),
+
+                            // Attachments Section
+                            ContainerWidget(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    spacing: 8.sp,
+                                    children: [
+                                      Text(
+                                        LocaleKeys.attachments,
+                                        style: const TextStyle(
+                                                color: AppColors.primary)
+                                            .medium
+                                            .s12,
                                       ),
-                                    ),
-                                    Expanded(
-                                      child: DefaultTextField(
-                                        title: LocaleKeys.propertyPrice,
-                                        label: LocaleKeys.propertyPrice,
-                                        inputType: TextInputType.number,
-                                        controller: _priceController,
-                                        readOnly:
-                                            true, // Read-only for details view
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
+                                      Expanded(
+                                        child: Container(
+                                          height: 1.50.h,
+                                          color: Colors.grey.shade300,
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
 
-                          // Description Field
-                          ContainerWidget(
-                            child: DefaultTextField(
-                              inputType: TextInputType.multiline,
-                              title: LocaleKeys.description,
-                              label: LocaleKeys.description,
-                              controller: _descriptionController,
-                              maxLines: 3,
-                              readOnly: !state
-                                  .isEditMode, // Editable only in edit mode
+                            // Property Images
+                            PickFilesWidget<RealEstateCubit, RealEstateState>(
+                              title: LocaleKeys.propertyImages,
+                              margin: EdgeInsets.zero,
+                              buttonTitle: LocaleKeys.downloadTheImages,
+                              allowMultiple: true,
+                              multiImageSelector: (state) =>
+                                  state.propertyImages,
+                              onTap: () => cubit.downloadMedia(
+                                  state.property?.stateImgsCollection ?? ""),
+                              onRemoveImage: (image) => cubit.removeImage(
+                                  image, ImageType.propertyImage),
                             ),
-                          ),
 
-                          // Attachments Section
-                          ContainerWidget(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  spacing: 8.sp,
-                                  children: [
-                                    Text(
-                                      LocaleKeys.attachments,
-                                      style: const TextStyle(
-                                              color: AppColors.primary)
-                                          .medium
-                                          .s12,
-                                    ),
-                                    Expanded(
-                                      child: Container(
-                                        height: 1.50.h,
-                                        color: Colors.grey.shade300,
-                                      ),
-                                    )
-                                  ],
-                                ),
-                              ],
+                            // Approved Plan file
+                            PickFilesWidget<RealEstateCubit, RealEstateState>(
+                              title: LocaleKeys.approvedPlan,
+                              margin: EdgeInsets.zero,
+                              buttonTitle: LocaleKeys.downloadTheFile,
+                              allowMultiple: false,
+                              singleFileSelector: (state) =>
+                                  state.approvedPlanFile,
+                              onTap: () => cubit.downloadMedia(
+                                  state.property?.approvedPlanImg ?? ""),
+                              onRemoveFile: (file) =>
+                                  cubit.removeFile(FileType.approvedPlan),
                             ),
-                          ),
 
-                          // Property Images
-                          PickFilesWidget<RealEstateCubit, RealEstateState>(
-                            title: LocaleKeys.propertyImages,
-                            margin: EdgeInsets.zero,
-                            buttonTitle: LocaleKeys.downloadTheImages,
-                            allowMultiple: true,
-                            multiImageSelector: (state) => state.propertyImages,
-                            onTap: () => cubit.downloadMedia(
-                                state.property?.stateImgsCollection ?? ""),
-                            onRemoveImage: (image) => cubit.removeImage(
-                                image, ImageType.propertyImage),
-                          ),
+                            // Property Map file
+                            PickFilesWidget<RealEstateCubit, RealEstateState>(
+                              title: LocaleKeys.propertyMap,
+                              margin: EdgeInsets.zero,
+                              buttonTitle: LocaleKeys.downloadTheFile,
+                              allowMultiple: false,
+                              singleFileSelector: (state) =>
+                                  state.propertyMapFile,
+                              onTap: () => cubit.downloadMedia(
+                                  state.property?.propertySketchImg ?? ""),
+                              onRemoveFile: (file) =>
+                                  cubit.removeFile(FileType.propertyMap),
+                            ),
 
-                          // Approved Plan file
-                          PickFilesWidget<RealEstateCubit, RealEstateState>(
-                            title: LocaleKeys.approvedPlan,
-                            margin: EdgeInsets.zero,
-                            buttonTitle: LocaleKeys.downloadTheFile,
-                            allowMultiple: false,
-                            singleFileSelector: (state) =>
-                                state.approvedPlanFile,
-                            onTap: () => cubit.downloadMedia(
-                                state.property?.approvedPlanImg ?? ""),
-                            onRemoveFile: (file) =>
-                                cubit.removeFile(FileType.approvedPlan),
-                          ),
+                            // Aerial Images
+                            PickFilesWidget<RealEstateCubit, RealEstateState>(
+                              title: LocaleKeys.aerialPhoto,
+                              margin: EdgeInsets.zero,
+                              buttonTitle: LocaleKeys.downloadTheImages,
+                              allowMultiple: true,
+                              multiImageSelector: (state) => state.aerialImages,
+                              onTap: () => cubit.downloadMedia(
+                                  state.property?.aerialPhotoImg ?? ""),
+                              onRemoveImage: (image) => cubit.removeImage(
+                                  image, ImageType.aerialPhoto),
+                            ),
 
-                          // Property Map file
-                          PickFilesWidget<RealEstateCubit, RealEstateState>(
-                            title: LocaleKeys.propertyMap,
-                            margin: EdgeInsets.zero,
-                            buttonTitle: LocaleKeys.downloadTheFile,
-                            allowMultiple: false,
-                            singleFileSelector: (state) =>
-                                state.propertyMapFile,
-                            onTap: () => cubit.downloadMedia(
-                                state.property?.propertySketchImg ?? ""),
-                            onRemoveFile: (file) =>
-                                cubit.removeFile(FileType.propertyMap),
-                          ),
-
-                          // Aerial Images
-                          PickFilesWidget<RealEstateCubit, RealEstateState>(
-                            title: LocaleKeys.aerialPhoto,
-                            margin: EdgeInsets.zero,
-                            buttonTitle: LocaleKeys.downloadTheImages,
-                            allowMultiple: true,
-                            multiImageSelector: (state) => state.aerialImages,
-                            onTap: () => cubit.downloadMedia(
-                                state.property?.aerialPhotoImg ?? ""),
-                            onRemoveImage: (image) =>
-                                cubit.removeImage(image, ImageType.aerialPhoto),
-                          ),
-
-                          // Other file
-                          PickFilesWidget<RealEstateCubit, RealEstateState>(
-                            title: LocaleKeys.otherAttachments,
-                            margin: EdgeInsets.zero,
-                            buttonTitle: LocaleKeys.download,
-                            allowMultiple: false,
-                            singleFileSelector: (state) => state.otherFile,
-                            onTap: () => cubit.downloadMedia(
-                                state.property?.additionalFilesCollection ??
-                                    ""),
-                            onRemoveFile: (file) =>
-                                cubit.removeFile(FileType.other),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                // Property Details Table
-                Container(
-                    margin: EdgeInsets.symmetric(vertical: 16.h),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey.shade300),
-                      borderRadius: BorderRadius.circular(8.r),
+                            // Other file
+                            PickFilesWidget<RealEstateCubit, RealEstateState>(
+                              title: LocaleKeys.otherAttachments,
+                              margin: EdgeInsets.zero,
+                              buttonTitle: LocaleKeys.download,
+                              allowMultiple: false,
+                              singleFileSelector: (state) => state.otherFile,
+                              onTap: () => cubit.downloadMedia(
+                                  state.property?.additionalFilesCollection ??
+                                      ""),
+                              onRemoveFile: (file) =>
+                                  cubit.removeFile(FileType.other),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                    child: GridTableWidget(
+                  ),
+                  // Property Details Table
+                  Container(
+                      margin: EdgeInsets.symmetric(vertical: 16.h),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: Colors.grey.shade300),
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      child: GridTableWidget(
                         rows: property.floorCount?.toInt() ?? 0,
                         columns: property.apartmentCount?.toInt() ?? 0,
                         cells: List.generate(
-                          property.apartmentList?.length ?? 0,
-                          (index) => GridCellData(
-                              text: "",
-                              color: Colors.red,
-                              id: property.apartmentList?[index].realEstateId
-                                      ?.toInt() ??
-                                  0),
-                        ))),
-                BlocBuilder<RealEstateCubit, RealEstateState>(
-                  builder: (context, state) {
-                    return LoadingButton(
-                      onTap: () async {
-                        if (state.isEditMode) {
-                          await cubit.updateProperty(
-                            title: _propertyNameController.text,
-                            area: _areaController.text,
-                            price: _priceController.text,
-                            annualIncome: _annualIncomeController.text,
-                            description: _descriptionController.text,
-                            streetCount: _streetCountController.text,
-                            streetWidth1: _streetWidth1Controller.text,
-                            streetWidth2: _streetWidth2Controller.text,
-                            streetWidth3: _streetWidth3Controller.text,
-                            streetWidth4: _streetWidth4Controller.text,
+                            property.apartmentList?.length ?? 0, (index) {
+                          final id = property.apartmentList?[index].realEstateId
+                                  ?.toInt() ??
+                              0;
+                          Color getCellColor(int id) {
+                            switch (id) {
+                              case 1:
+                                return Colors.green;
+                              case 2:
+                                return Colors.yellow;
+                              case 3:
+                                return Colors.red;
+                              default:
+                                return Colors.grey;
+                            }
+                          }
+
+                          return GridCellData(
+                            text: "",
+                            color: getCellColor(id),
+                            id: id,
                           );
-                        } else {
-                          Go.back();
-                        }
-                      },
-                      title:
-                          state.isEditMode ? LocaleKeys.save : LocaleKeys.back,
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
-        );
+                        }),
+                      )),
+                  BlocBuilder<RealEstateCubit, RealEstateState>(
+                    builder: (context, state) {
+                      return LoadingButton(
+                        onTap: () async {
+                          if (state.isEditMode) {
+                            await cubit.updateProperty(
+                              title: _propertyNameController.text,
+                              area: _areaController.text,
+                              price: _priceController.text,
+                              annualIncome: _annualIncomeController.text,
+                              description: _descriptionController.text,
+                              streetCount: _streetCountController.text,
+                              streetWidth1: _streetWidth1Controller.text,
+                              streetWidth2: _streetWidth2Controller.text,
+                              streetWidth3: _streetWidth3Controller.text,
+                              streetWidth4: _streetWidth4Controller.text,
+                            );
+                          } else {
+                            Go.back();
+                          }
+                        },
+                        title: state.isEditMode
+                            ? LocaleKeys.save
+                            : LocaleKeys.back,
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ));
       },
     );
   }
@@ -641,9 +669,16 @@ class GridTableWidget extends StatelessWidget {
   });
 
   void _showApartmentDetailsDialog(BuildContext context, int apartmentNumber) {
-    final field1Controller = TextEditingController();
-    final field2Controller = TextEditingController();
-    final field3Controller = TextEditingController();
+    // Controllers for the form fields
+    final titleController = TextEditingController();
+    final unitNumberController =
+        TextEditingController(text: apartmentNumber.toString());
+    final areaController = TextEditingController();
+    final customerNameController = TextEditingController();
+    final customerPhoneController = TextEditingController();
+    final priceController = TextEditingController();
+    final unitCountController = TextEditingController();
+    final bathroomCountController = TextEditingController();
     final notesController = TextEditingController();
 
     // Get cubit and state
@@ -654,6 +689,7 @@ class GridTableWidget extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return Dialog(
+          backgroundColor: AppColors.scaffoldBackground,
           insetPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16.r),
@@ -666,63 +702,143 @@ class GridTableWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'شقة $apartmentNumber',
+                    'تفاصيل الشقة ${unitNumberController.text}',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                           color: AppColors.primary,
                           fontWeight: FontWeight.bold,
                         ),
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: 24.h),
+                  SizedBox(height: 16.h),
+
+                  // Title
                   DefaultTextField(
-                    title: 'اسم المستأجر',
-                    label: 'أدخل اسم المستأجر',
-                    controller: field1Controller,
+                    title: 'العنوان',
+                    label: 'عنوان الشقة',
+                    controller: titleController,
+                    prefixIcon: Icon(Icons.title_outlined, size: 20.r),
+                  ),
+                  SizedBox(height: 12.h),
+
+                  // Customer Name
+                  DefaultTextField(
+                    title: 'اسم العميل',
+                    label: 'اسم العميل',
+                    controller: customerNameController,
                     prefixIcon: Icon(Icons.person_outline, size: 20.r),
                   ),
-                  SizedBox(height: 16.h),
+                  SizedBox(height: 12.h),
+
+                  // Customer Phone
                   DefaultTextField(
-                    title: 'رقم الهاتف',
-                    label: 'أدخل رقم الهاتف',
-                    controller: field2Controller,
+                    title: 'رقم الجوال',
+                    label: 'رقم الجوال',
+                    controller: customerPhoneController,
                     inputType: TextInputType.phone,
                     prefixIcon: Icon(Icons.phone_android_outlined, size: 20.r),
                   ),
-                  SizedBox(height: 16.h),
-                  DefaultTextField(
-                    title: 'قيمة الإيجار',
-                    label: 'أدخل قيمة الإيجار',
-                    controller: field3Controller,
-                    inputType: TextInputType.number,
-                    prefixIcon: Icon(Icons.attach_money_outlined, size: 20.r),
+                  SizedBox(height: 12.h),
+
+                  // Price
+                  Row(
+                    children: [
+                      Expanded(
+                        flex: 100,
+                        child: DefaultTextField(
+                          title: 'السعر',
+                          label: 'السعر',
+                          controller: priceController,
+                          inputType: TextInputType.number,
+                          prefixIcon:
+                              Icon(Icons.attach_money_outlined, size: 20.r),
+                        ),
+                      ),
+
+                      const Spacer(flex: 10),
+                      // Area
+                      Expanded(
+                        flex: 100,
+                        child: DefaultTextField(
+                          title: 'المساحة',
+                          label: 'المساحة',
+                          controller: areaController,
+                          inputType: TextInputType.number,
+                          prefixIcon:
+                              Icon(Icons.aspect_ratio_outlined, size: 20.r),
+                          suffixText: 'م²',
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(height: 16.h),
-                  DefaultDropDownField<DataModel>(
-                    label: 'نوع العقد',
-                    hint: 'اختر نوع العقد',
-                    dropDownType: DropDownType.menu,
-                    selectedItem: state.selectedEntranceType,
-                    onChanged: (v) {
-                      // Handle contract type change
+                  SizedBox(height: 12.h),
+
+                  // Unit Count (Number of Rooms)
+                  Row(
+                    children: [
+                      Expanded(
+                        flex: 100,
+                        child: DefaultTextField(
+                          title: 'عدد الغرف',
+                          label: 'عدد الغرف',
+                          controller: unitCountController,
+                          inputType: TextInputType.number,
+                          prefixIcon:
+                              Icon(Icons.meeting_room_outlined, size: 20.r),
+                        ),
+                      ),
+                      const Spacer(flex: 10),
+                      // Bathroom Count
+                      Expanded(
+                        flex: 100,
+                        child: DefaultTextField(
+                          title: 'عدد الحمامات',
+                          label: 'عدد الحمامات',
+                          controller: bathroomCountController,
+                          inputType: TextInputType.number,
+                          prefixIcon: Icon(Icons.bathtub_outlined, size: 20.r),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 12.h),
+
+                  // Apartment State
+                  StatefulBuilder(
+                    builder: (context, setState) {
+                      String? selectedValue;
+                      final options = ['تم الحجز', 'تم البيع او الايجار'];
+
+                      return DefaultDropDownField<String>(
+                        label: 'حالة الشقة',
+                        hint: 'اختر حالة الشقة',
+                        dropDownType: DropDownType.menu,
+                        selectedItem: selectedValue,
+                        onChanged: (value) {
+                          setState(() {
+                            selectedValue = value;
+                          });
+                        },
+                        itemAsString: (value) => value ?? '',
+                        asyncItems: (_) async => options,
+                        prefixIcon: Icon(Icons.home_outlined,
+                            size: 20.r, color: AppColors.grey),
+                        suffixIcon: Icon(
+                          Icons.arrow_drop_down,
+                          color: AppColors.secondary,
+                          size: 24.r,
+                        ),
+                      );
                     },
-                    itemAsString: (v) => v?.localName ?? '',
-                    asyncItems: (_) async => state.entranceTypes,
-                    prefixIcon: Icon(Icons.article_outlined,
-                        size: 20.r, color: AppColors.grey),
-                    suffixIcon: Icon(
-                      Icons.arrow_drop_down,
-                      color: AppColors.secondary,
-                      size: 24.r,
-                    ),
                   ),
-                  SizedBox(height: 16.h),
-                  DefaultTextField(
-                    title: 'ملاحظات إضافية',
-                    label: 'أدخل أي ملاحظات إضافية',
-                    controller: notesController,
-                    maxLines: 3,
-                    prefixIcon: Icon(Icons.notes_outlined, size: 20.r),
-                  ),
+                  // SizedBox(height: 12.h),
+                  // SizedBox(height: 16.h),
+                  // DefaultTextField(
+                  //   title: 'ملاحظات إضافية',
+                  //   label: 'أي ملاحظات إضافية',
+                  //   controller: notesController,
+                  //   maxLines: 3,
+                  //   prefixIcon: Icon(Icons.notes_outlined, size: 20.r),
+                  // ),
                   SizedBox(height: 24.h),
                   Row(
                     children: [

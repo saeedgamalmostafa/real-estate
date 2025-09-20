@@ -156,7 +156,8 @@ class AddPropertyCubit extends Cubit<AddPropertyState>
       propertySketchImg: state.propertyMapFile,
       aerialPhotoImgs: state.aerialImages,
       additionalFile: state.otherFile,
-
+      lat: state.initialLocation?.latitude,
+      lng: state.initialLocation?.longitude,
       /// TODO : add property appartment number and floot number.
     ));
     result.when(

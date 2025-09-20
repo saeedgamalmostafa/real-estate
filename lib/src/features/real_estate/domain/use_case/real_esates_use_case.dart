@@ -148,35 +148,40 @@ class AddPropertyParams {
   final File? propertySketchImg;
   final List<File> aerialPhotoImgs; // multiple or one
   final File? additionalFile;
+  final double? lat;
+  final double? lng;
 
-  AddPropertyParams(
-      {this.id = 0,
-      required this.title,
-      required this.cityId,
-      required this.regionId,
-      required this.districtId,
-      required this.estateTypeLookupId,
-      required this.stateTypeId,
-      required this.deedTypeId,
-      required this.area,
-      required this.propertyFacadeId,
-      required this.entranceTypeId,
-      required this.streetCount,
-      this.streetWidth1,
-      this.streetWidth2,
-      this.streetWidth3,
-      this.streetWidth4,
-      required this.userId,
-      required this.price,
-      required this.annualIncome,
-      this.details,
-      this.floorCount,
-      this.apartmentCount,
-      this.stateImgsCollection = const [],
-      this.approvedPlanImg,
-      this.propertySketchImg,
-      this.aerialPhotoImgs = const [],
-      this.additionalFile});
+  AddPropertyParams({
+    this.id = 0,
+    required this.title,
+    required this.cityId,
+    required this.regionId,
+    required this.districtId,
+    required this.estateTypeLookupId,
+    required this.stateTypeId,
+    required this.deedTypeId,
+    required this.area,
+    required this.propertyFacadeId,
+    required this.entranceTypeId,
+    required this.streetCount,
+    this.streetWidth1,
+    this.streetWidth2,
+    this.streetWidth3,
+    this.streetWidth4,
+    required this.userId,
+    required this.price,
+    required this.annualIncome,
+    this.details,
+    this.floorCount,
+    this.apartmentCount,
+    this.stateImgsCollection = const [],
+    this.approvedPlanImg,
+    this.propertySketchImg,
+    this.aerialPhotoImgs = const [],
+    this.additionalFile,
+    this.lat,
+    this.lng,
+  });
 
   Map<String, dynamic> toJson() {
     return {
@@ -207,6 +212,8 @@ class AddPropertyParams {
       "PropertySketchImg": propertySketchImg?.path,
       "AerialPhotoImg": aerialPhotoImgs.map((f) => f.path).toList(),
       "AdditionalFilesCollection": additionalFile?.path,
+      "Lat": lat,
+      "Lng": lng
     };
   }
 }

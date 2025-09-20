@@ -68,7 +68,7 @@ class _ConvertedLinksScreenState extends State<ConvertedLinksScreen> {
         crossAxisCount: 2,
         crossAxisSpacing: 16.w,
         mainAxisSpacing: 16.h,
-        childAspectRatio: 0.8,
+        childAspectRatio: 1,
       ),
       itemCount: links.length,
       itemBuilder: (context, index) {

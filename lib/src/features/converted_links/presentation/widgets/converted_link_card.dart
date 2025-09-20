@@ -40,7 +40,8 @@ class ConvertedLinkCard extends StatelessWidget {
           // 1. Map Image (as the background)
           Positioned.fill(
             child: Image.network(
-              link.imageUrl ?? "",
+              "https://media.wired.com/photos/59269cd37034dc5f91bec0f1/191:100/w_1280,c_limit/GoogleMapTA.jpg?mbid=social_retweet",
+              // link.imageUrl ?? "",
               fit: BoxFit.cover,
               // Fallback in case of an error loading the image
               errorBuilder: (context, error, stackTrace) => Container(
