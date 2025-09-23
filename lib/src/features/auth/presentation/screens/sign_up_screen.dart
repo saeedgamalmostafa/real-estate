@@ -148,14 +148,14 @@ class SignUpForm extends StatelessWidget {
             inputType: TextInputType.name,
             title: LocaleKeys.name,
             prefixIcon:
-                AppAssets.icons.perosnGreen.image(scale: 5, height: 20.h),
+                AppAssets.icons.perosnGreen.image(scale: 5, height: 20.h,color: AppColors.primary),
           ),
           DefaultTextField(
             controller: cubit.emailController,
             validator: (val) => Validators.validateEmail(val),
             inputType: TextInputType.emailAddress,
             title: LocaleKeys.email,
-            prefixIcon: AppAssets.icons.email.svg().paddingAll(8.w),
+            prefixIcon: AppAssets.icons.email.svg(color: AppColors.primary).paddingAll(8.w),
           ),
           Row(
             spacing: 10.sp,
@@ -167,7 +167,7 @@ class SignUpForm extends StatelessWidget {
                   controller: cubit.phoneController,
                   inputType: TextInputType.phone,
                   title: LocaleKeys.phoneNumber,
-                  prefixIcon: AppAssets.icons.phone.svg().paddingAll(10.w),
+                  prefixIcon: AppAssets.icons.phone.svg(color: AppColors.primary).paddingAll(10.w),
                 ),
               ),
               Expanded(
@@ -175,7 +175,7 @@ class SignUpForm extends StatelessWidget {
                   borderColor: Colors.transparent,
                   title: '966',
                   readOnly: true,
-                  suffixIcon: AppAssets.icons.flag.svg().paddingAll(10.w),
+                  suffixIcon: AppAssets.icons.flag.svg(color: AppColors.primary).paddingAll(10.w),
                 ),
               )
             ],
@@ -199,7 +199,7 @@ class SignUpForm extends StatelessWidget {
             validator: (val) => Validators.validateEmpty(val),
             controller: cubit.entityNameController,
             title: LocaleKeys.entityName,
-            prefixIcon: AppAssets.svg.house.svg().paddingAll(10.w),
+            prefixIcon: AppAssets.svg.house.svg(color: AppColors.primary).paddingAll(10.w),
           ),
         ],
       ),

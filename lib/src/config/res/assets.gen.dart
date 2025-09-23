@@ -109,17 +109,23 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/logo.png
+  AssetGenImage get logo => const AssetGenImage('assets/images/logo.png');
+
   /// File path: assets/images/logo2.png
   AssetGenImage get logo2 => const AssetGenImage('assets/images/logo2.png');
 
   /// File path: assets/images/map.png
   AssetGenImage get map => const AssetGenImage('assets/images/map.png');
 
+  /// File path: assets/images/splash.png
+  AssetGenImage get splash => const AssetGenImage('assets/images/splash.png');
+
   /// File path: assets/images/waves2.png
   AssetGenImage get waves2 => const AssetGenImage('assets/images/waves2.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [logo2, map, waves2];
+  List<AssetGenImage> get values => [logo, logo2, map, splash, waves2];
 }
 
 class $AssetsLottieGen {
@@ -155,6 +161,10 @@ class $AssetsLottieGen {
   LottieGenImage get noInternet =>
       const LottieGenImage('assets/lottie/no_internet.json');
 
+  /// File path: assets/lottie/not_found.json
+  LottieGenImage get notFound =>
+      const LottieGenImage('assets/lottie/not_found.json');
+
   /// File path: assets/lottie/success.json
   LottieGenImage get success =>
       const LottieGenImage('assets/lottie/success.json');
@@ -173,6 +183,7 @@ class $AssetsLottieGen {
         logout,
         noData,
         noInternet,
+        notFound,
         success,
         successfullOrder
       ];

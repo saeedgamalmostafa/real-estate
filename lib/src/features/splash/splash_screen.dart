@@ -50,28 +50,12 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        color: const Color(0xFFC0EECE),
-        child: Column(
-          children: [
-            AppAssets.images.map.image(),
-            const Spacer(),
-            Align(
-              alignment: Alignment.center,
-              child: Column(
-                spacing: 20.sp,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AppAssets.images.logo2.image(
-                      height: 150.h, width: 200.w, color: AppColors.primary),
-                ],
-              ),
-            ),
-            const Spacer(),
-            const BottomWaves(),
-          ],
+      body: SizedBox(
+        height: 1.sh,
+        width: 1.sw,
+        child: AppAssets.images.splash.image(
+          height: 1.sh,
+          width: 1.sw,
         ),
       ),
     );

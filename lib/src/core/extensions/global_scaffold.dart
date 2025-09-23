@@ -229,7 +229,7 @@ class CustomAppBarBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 4.h),
+      padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 4.h).copyWith(bottom: 15.h),
       child: Align(
         alignment: Alignment.bottomCenter,
         child: Row(
@@ -250,7 +250,7 @@ class CustomAppBarBody extends StatelessWidget {
               ],
             ),
             AppAssets.images.logo2
-                .image(height: 50.h, width: 80.w, color: AppColors.primary),
+                .image(height: 35.h, width: 70.w, color: AppColors.primary),
           ],
         ),
       ),

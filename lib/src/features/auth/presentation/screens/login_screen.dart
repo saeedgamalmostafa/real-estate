@@ -23,7 +23,7 @@ class LoginBodyWidget extends StatelessWidget {
     context.locale;
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      backgroundColor: AppColors.appBarBackground,
+      backgroundColor: AppColors.white,
       body: SafeArea(
         child: Column(
           children: [
@@ -103,7 +103,7 @@ class LangWidget extends StatelessWidget {
             ),
           ),
           AppAssets.images.logo2
-              .image(height: 50.h, width: 80.w, color: AppColors.primary),
+              .image(height: 35.h, width: 70.w, color: AppColors.primary),
         ],
       ),
     );
@@ -119,7 +119,7 @@ class LoginForm extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 24),
       decoration: BoxDecoration(
-        color: const Color(0xFFE5F6EA),
+        color: Colors.black12,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white, width: 1),
       ),
@@ -158,7 +158,7 @@ class LoginForm extends StatelessWidget {
               child: DefaultTextField(
                 controller: context.read<LoginCubit>().emailOrPhoneController,
                 title: LocaleKeys.enterYourEmailOrMobileNumber,
-                prefixIcon: AppAssets.icons.perosnGreen.image(scale: 4),
+                prefixIcon: AppAssets.icons.perosnGreen.image(scale: 4,color: AppColors.primary),
                 validator: (val) => Validators.validateEmpty(val),
               ),
             ),

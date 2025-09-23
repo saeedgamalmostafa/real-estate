@@ -14,7 +14,7 @@ class PropertiesAppBarFilterMap extends StatelessWidget
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(0.233.sh);
+  Size get preferredSize => Size.fromHeight(0.238.sh);
 }
 
 class MapAppBarBodyMap extends StatelessWidget {
