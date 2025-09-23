@@ -22,7 +22,6 @@ class LoginCubit extends Cubit<LoginState> with LoginControllers {
           AppSnackBar.show(success.responseMessage, kind: SnackKind.error);
           return;
         }
-
         AppSnackBar.show(success.responseMessage, kind: SnackKind.success);
         Go.offAll(const HomeScreen());
       },

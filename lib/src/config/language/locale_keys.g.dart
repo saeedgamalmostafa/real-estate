@@ -478,4 +478,10 @@ abstract class LocaleKeys {
   static const String _add = 'add';
   static String get add => _add.tr();
 
+  static const String _loginAsGuest = 'login_as_guest';
+  static String get loginAsGuest => _loginAsGuest.tr();
+
+  static const String _apartmentCount = 'apartment_count';
+  static String get apartmentCount => _apartmentCount.tr();
+
 }

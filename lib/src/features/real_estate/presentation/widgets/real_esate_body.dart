@@ -19,10 +19,10 @@ class RealEstateBody extends StatelessWidget {
                               Go.to(RealEsateDetailsScreen(property: state.properties[index]));
                             },
                             name: state.properties[index].title ?? "",
-                            address: state.properties[index].regionLocalName ?? "",
+                            address: state.properties[index].cityLatinName ?? "",
                             area: state.properties[index].area.toString(),
                             // rating: state.properties[index].rating.toString(),
-                            rooms: state.properties[index].apartmentCount
+                            apartmentCount: state.properties[index].apartmentCount
                                     ?.toInt() ??
                                 0,
                             price: state.properties[index].price.toString(),
@@ -65,7 +65,7 @@ class PropertyCardWidget extends StatelessWidget {
       required this.address,
       required this.name,
       // required this.rating,
-      required this.rooms,
+      required this.apartmentCount,
       required this.area,
       required this.onDetailsTap});
 
@@ -75,7 +75,7 @@ class PropertyCardWidget extends StatelessWidget {
   final String address;
   final String name;
   // final String rating;
-  final int rooms;
+  final int apartmentCount;
   final String area;
   final VoidCallback onDetailsTap;
 
@@ -185,9 +185,9 @@ class PropertyCardWidget extends StatelessWidget {
                 Row(
                   spacing: 10.sp,
                   children: [
-                    _Spec(icon: Icons.square_foot, text: area.toString()),
-                    // _Spec(icon: Icons.weekend, text: livingRooms.toString()),
-                    _Spec(icon: Icons.bed, text: rooms.toString()),
+                    _Spec(title: LocaleKeys.apartmentCount, text: area.toString()),
+                    _Spec(title: LocaleKeys.city, text: address.toString()),
+                    _Spec(title: LocaleKeys.area, text: area.toString()),
                   ],
                 ),
 
@@ -203,19 +203,11 @@ class PropertyCardWidget extends StatelessWidget {
                       onTap: onDetailsTap,
                       title: LocaleKeys.details,
                     ),
-                    Expanded(
+                    const Expanded(
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(Icons.place, size: 18, color: Colors.grey),
-                          Expanded(
-                            child: Text(
-                                textAlign: TextAlign.right,
-                                address,
-                                style: TextStyle(
-                                    color: Colors.grey.shade700,
-                                    fontWeight: FontWeight.w600)),
-                          ),
+
                         ],
                       ),
                     ),
@@ -231,17 +223,16 @@ class PropertyCardWidget extends StatelessWidget {
 }
 
 class _Spec extends StatelessWidget {
-  const _Spec({required this.icon, required this.text});
+  const _Spec({required this.title, required this.text});
 
-  final IconData icon;
+  final String title;
   final String text;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 18, color: Colors.grey.shade500),
-        const SizedBox(width: 6),
+        Text("$title : ", style: const TextStyle().medium.s14.copyWith(color: Colors.grey.shade500),),
         Text(text, style: TextStyle(color: Colors.grey.shade500).medium),
       ],
     );

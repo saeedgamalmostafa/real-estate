@@ -159,5 +159,7 @@
   "no_properties": "لم تقم بإضافة عقارات",
   "edit_mode": "تعديل",
   "back": "رجوع",
-  "add": "إضافة"
+  "add": "إضافة",
+  "login_as_guest": "الدخول كزائر",
+  "apartment_count": "عدد الشقق"
 }

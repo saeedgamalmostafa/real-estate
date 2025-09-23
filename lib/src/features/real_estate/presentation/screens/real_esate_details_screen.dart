@@ -7,52 +7,50 @@ class RealEsateDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        automaticallyImplyLeading: false,
-        toolbarHeight: 200.h,
-        iconTheme: const IconThemeData(color: Colors.black),
-        flexibleSpace: Stack(
-          children: [
-            GalleryCollage(property: property),
-            Positioned(
-              top: MediaQuery.of(context).padding.top + 8, // below status bar
-              child: Directionality(
-                textDirection: context.textDirectionReversed,
-                child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 25.w, vertical: 8.h),
-                        child: AppAssets.svg.arrowBack
-                            .svg(matchTextDirection: true))
-                    .onClick(() => Go.back()),
+    return BlocProvider(
+      create: (context) {
+        final cubit = RealEstateCubit(
+          getAllPropertiesUseCase: sl(),
+          getEstateUseCase: sl(),
+          getDeedTypesUseCase: sl(),
+          getEntranceTypesUseCase: sl(),
+          getEstatTypeLookupUseCase: sl(),
+          getRegionsUseCase: sl(),
+          getCitiesUseCase: sl(),
+          getNeighborhoodsUseCase: sl(),
+          addPropertyUseCase: sl(),
+          updateApartmentUseCase: sl(),
+        );
+        // Initialize cubit with property data
+        cubit.init(property: property);
+        return cubit;
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: Colors.white,
+          elevation: 0,
+          automaticallyImplyLeading: false,
+          toolbarHeight: 200.h,
+          iconTheme: const IconThemeData(color: Colors.black),
+          flexibleSpace: Stack(
+            children: [
+              GalleryCollage(property: property),
+              Positioned(
+                top: MediaQuery.of(context).padding.top + 8, // below status bar
+                child: Directionality(
+                  textDirection: context.textDirectionReversed,
+                  child: Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 25.w, vertical: 8.h),
+                          child: AppAssets.svg.arrowBack
+                              .svg(matchTextDirection: true))
+                      .onClick(() => Go.back()),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
-
-      // Only body scrolls
-      body: BlocProvider(
-        create: (context) {
-          final cubit = RealEstateCubit(
-            getAllPropertiesUseCase: sl(),
-            getEstateUseCase: sl(),
-            getDeedTypesUseCase: sl(),
-            getEntranceTypesUseCase: sl(),
-            getEstatTypeLookupUseCase: sl(),
-            getRegionsUseCase: sl(),
-            getCitiesUseCase: sl(),
-            getNeighborhoodsUseCase: sl(),
-            addPropertyUseCase: sl(),
-            updateApartmentUseCase: sl(),
-          );
-          // Initialize cubit with property data
-          cubit.init(property: property);
-          return cubit;
-        },
-        child: Column(
+        body: Column(
           children: [
             Expanded(
               child: RealEstateDetailsBody(property: property),
@@ -66,6 +64,7 @@ class RealEsateDetailsScreen extends StatelessWidget {
 
 class GalleryCollage extends StatelessWidget {
   const GalleryCollage({super.key, required this.property});
+
   final PropertyDetailsModel property;
 
   @override
@@ -102,25 +101,37 @@ class GalleryCollage extends StatelessWidget {
               left: 8,
               top: 150,
               bottom: 0,
-              child: Row(
-                spacing: 8.sp,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SquareFab(
-                    icon: Icons.share_outlined,
-                    iconColor: const Color(0xFF4169E1),
-                    onTap: () {
-                      Go.to(const ShareImagesScreen());
-                    }, // TODO: share
-                  ),
-                  SquareFab(
-                    icon: Icons.delete_outline,
-                    iconColor: const Color(0xFFDB3B2E),
-                    onTap: () {}, // TODO: delete
-                  ),
-                  const SizedBox(height: 10),
-                ],
-              ),
+              child: BlocBuilder<RealEstateCubit, RealEstateState>(
+                  builder: (context, state) {
+                return Row(
+                  spacing: 8.sp,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SquareFab(
+                      icon: Icons.share_outlined,
+                      iconColor: const Color(0xFF4169E1),
+                      onTap: () {
+                        Go.to(const ShareImagesScreen());
+                      }, // TODO: share
+                    ),
+                    SquareFab(
+                      icon: Icons.delete_outline,
+                      iconColor: const Color(0xFFDB3B2E),
+                      onTap: () {}, // TODO: delete
+                    ),
+                    SquareFab(
+                      icon: Icons.edit,
+                      iconColor: state.isEditMode ? Colors.green : Colors.grey,
+                      onTap: () {
+                        context
+                            .read<RealEstateCubit>()
+                            .toggleEditMode(!state.isEditMode);
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                );
+              }),
             ),
             Positioned(
               right: 8,

@@ -106,7 +106,7 @@ class ContactUsScreenBody extends StatelessWidget {
                                     radius: 25.r,
                                     child: CachedImage(
                                       borderColor: AppColors.primary,
-                                      borderWidth: 2,
+                                      borderWidth: 0,
                                       borderRadius: BorderRadius.circular(30.r),
                                       url: social.img,
                                       fit: BoxFit.cover,
@@ -147,12 +147,12 @@ class ContactUsForm extends StatelessWidget {
         DefaultTextField(
           inputType: TextInputType.name,
           title: LocaleKeys.name,
-          prefixIcon: AppAssets.icons.perosnGreen.image(scale: 5, height: 20.h),
+          prefixIcon: AppAssets.icons.perosnGreen.image(scale: 5, height: 20.h,color: AppColors.primary),
         ),
         DefaultTextField(
           inputType: TextInputType.emailAddress,
           title: LocaleKeys.email,
-          prefixIcon: AppAssets.icons.email.svg().paddingAll(8.w),
+          prefixIcon: AppAssets.icons.email.svg(color: AppColors.primary).paddingAll(8.w),
         ),
         DefaultTextField(
           title: LocaleKeys.message,

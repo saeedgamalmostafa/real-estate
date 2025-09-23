@@ -159,5 +159,7 @@
   "no_properties": "No Properties",
   "edit_mode": "Edit Mode",
   "back": "back",
-  "add": "add"
+  "add": "add",
+  "login_as_guest": "Login As Guest",
+  "apartment_count": "Apartment Count"
 }

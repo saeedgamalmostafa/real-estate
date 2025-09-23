@@ -29,6 +29,10 @@ class ProfileCubit extends Cubit<ProfileState> with SignUpContrllers {
     emit(state.copyWith(selectedCityId: city.id));
   }
 
+  void toggleEditMode([bool? value]) {
+    emit(state.copyWith(isEditMode: value ?? !state.isEditMode));
+  }
+
   Future<void> getCities() async {
     emit(state.copyWith(baseStatus: BaseStatus.loading));
     final result = await getCitiesUseCase(1);

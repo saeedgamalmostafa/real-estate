@@ -79,64 +79,32 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
               child: Column(
                 spacing: 10.sp,
                 children: [
-                  // Edit Mode Switch
-                  ContainerWidget(
-                    child: Row(
-                      children: [
-                        Text(
-                          LocaleKeys.editMode,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.black,
-                          ),
-                        ),
-                        const Spacer(),
-                        BlocBuilder<RealEstateCubit, RealEstateState>(
-                          builder: (context, state) {
-                            return Switch(
-                              value: state.isEditMode,
-                              onChanged: (value) {
-                                context
-                                    .read<RealEstateCubit>()
-                                    .toggleEditMode(value);
-                              },
-                              activeColor: AppColors.primary,
-                              inactiveThumbColor: Colors.grey,
-                              inactiveTrackColor: Colors.grey.shade300,
-                            );
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                  // Header with property information
                   AbsorbPointer(
                     absorbing: !state.isEditMode,
                     child: Column(
                       children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10.r),
-                            color: AppColors.primary,
-                          ),
-                          height: 30.h,
-                          child: Row(
-                            spacing: 6.sp,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(Icons.home_work_outlined,
-                                  color: AppColors.white),
-                              Text(
-                                property.title ??
-                                    LocaleKeys.propertyInformation,
-                                style: const TextStyle(color: AppColors.white)
-                                    .medium
-                                    .s16,
-                              ),
-                            ],
-                          ),
-                        ),
+                        // Container(
+                        //   decoration: BoxDecoration(
+                        //     borderRadius: BorderRadius.circular(10.r),
+                        //     color: AppColors.primary,
+                        //   ),
+                        //   height: 30.h,
+                        //   child: Row(
+                        //     spacing: 6.sp,
+                        //     mainAxisAlignment: MainAxisAlignment.center,
+                        //     children: [
+                        //       const Icon(Icons.home_work_outlined,
+                        //           color: AppColors.white),
+                        //       Text(
+                        //         property.title ??
+                        //             LocaleKeys.propertyInformation,
+                        //         style: const TextStyle(color: AppColors.white)
+                        //             .medium
+                        //             .s16,
+                        //       ),
+                        //     ],
+                        //   ),
+                        // ),
                         Column(
                           spacing: 10.sp,
                           children: [
@@ -173,9 +141,11 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                           asyncItems: (filter) async {
                                             return state.regions;
                                           },
-                                          suffixIcon: const Icon(
+                                          suffixIcon:  Icon(
                                             Icons.arrow_drop_down,
-                                            color: AppColors.secondary,
+                                            color: state.isEditMode
+                                                ? AppColors.secondary
+                                                : AppColors.white,
                                           ),
                                         ),
                                       ),
@@ -193,9 +163,11 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                           asyncItems: (f) async {
                                             return state.cities;
                                           },
-                                          suffixIcon: const Icon(
+                                          suffixIcon:  Icon(
                                             Icons.arrow_drop_down,
-                                            color: AppColors.secondary,
+                                            color: state.isEditMode
+                                                ? AppColors.secondary
+                                                : AppColors.white,
                                           ),
                                         ),
                                       ),
@@ -220,9 +192,11 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                           asyncItems: (f) async {
                                             return state.neighborhoods;
                                           },
-                                          suffixIcon: const Icon(
+                                          suffixIcon:  Icon(
                                             Icons.arrow_drop_down,
-                                            color: AppColors.secondary,
+                                            color: state.isEditMode
+                                                ? AppColors.secondary
+                                                : AppColors.white,
                                           ),
                                         ),
                                       ),
@@ -242,9 +216,11 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                           asyncItems: (f) async {
                                             return state.estateTypes;
                                           },
-                                          suffixIcon: const Icon(
+                                          suffixIcon:  Icon(
                                             Icons.arrow_drop_down,
-                                            color: AppColors.secondary,
+                                            color: state.isEditMode
+                                                ? AppColors.secondary
+                                                : AppColors.white,
                                           ),
                                         ),
                                       ),
@@ -268,9 +244,11 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                           asyncItems: (f) async {
                                             return state.deedTypes;
                                           },
-                                          suffixIcon: const Icon(
+                                          suffixIcon:  Icon(
                                             Icons.arrow_drop_down,
-                                            color: AppColors.secondary,
+                                            color: state.isEditMode
+                                                ? AppColors.secondary
+                                                : AppColors.white,
                                           ),
                                         ),
                                       ),
@@ -307,9 +285,11 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                           asyncItems: (f) async {
                                             return state.entranceTypes;
                                           },
-                                          suffixIcon: const Icon(
+                                          suffixIcon:  Icon(
                                             Icons.arrow_drop_down,
-                                            color: AppColors.secondary,
+                                            color: state.isEditMode
+                                                ? AppColors.secondary
+                                                : AppColors.white,
                                           ),
                                         ),
                                       ),
@@ -730,8 +710,6 @@ class GridTableWidget extends StatelessWidget {
     required String? apartmentState,
   }) async {
     try {
-
-
       // Create updated apartment object
       final updatedApartment = apartment.copyWith(
         title: title.isNotEmpty ? title : null,
@@ -749,8 +727,7 @@ class GridTableWidget extends StatelessWidget {
       print("updating apartment out");
       final cubit = sl<RealEstateCubit>();
       await cubit.updateApartment(updatedApartment);
-    } catch (e) {
-    }
+    } catch (e) {}
   }
 
   void _showApartmentDetailsDialog(
@@ -803,24 +780,24 @@ class GridTableWidget extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    'تفاصيل الشقة ${unitNumberController.text}',
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
-                    textAlign: TextAlign.center,
-                  ),
-                  SizedBox(height: 16.h),
-
-                  // Title
-                  DefaultTextField(
-                    title: 'العنوان',
-                    label: 'عنوان الشقة',
-                    controller: titleController,
-                    prefixIcon: Icon(Icons.title_outlined, size: 20.r),
-                  ),
-                  SizedBox(height: 12.h),
+                  // Text(
+                  //   'تفاصيل الشقة ${unitNumberController.text}',
+                  //   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  //         color: AppColors.primary,
+                  //         fontWeight: FontWeight.bold,
+                  //       ),
+                  //   textAlign: TextAlign.center,
+                  // ),
+                  // SizedBox(height: 16.h),
+                  //
+                  // // Title
+                  // DefaultTextField(
+                  //   title: 'العنوان',
+                  //   label: 'عنوان الشقة',
+                  //   controller: titleController,
+                  //   prefixIcon: Icon(Icons.title_outlined, size: 20.r),
+                  // ),
+                  // SizedBox(height: 12.h),
 
                   // Customer Name
                   DefaultTextField(
@@ -926,7 +903,9 @@ class GridTableWidget extends StatelessWidget {
                             size: 20.r, color: AppColors.grey),
                         suffixIcon: Icon(
                           Icons.arrow_drop_down,
-                          color: AppColors.secondary,
+                          color: state.isEditMode
+                              ? AppColors.secondary
+                              : AppColors.white,
                           size: 24.r,
                         ),
                       );

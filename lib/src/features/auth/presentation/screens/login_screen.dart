@@ -102,7 +102,8 @@ class LangWidget extends StatelessWidget {
               ),
             ),
           ),
-          AppAssets.images.logo2.image(height: 50.h, width: 80.w,color: AppColors.primary),
+          AppAssets.images.logo2
+              .image(height: 50.h, width: 80.w, color: AppColors.primary),
         ],
       ),
     );
@@ -208,7 +209,16 @@ class Actions extends StatelessWidget {
                     value: context.read<LoginCubit>(),
                     child: const CheckCodeWidget(),
                   ));
-            })
+            }),
+        SizedBox(height: AppSize.sH10),
+        TextButton(
+            onPressed: () {
+              Go.offAll(const HomeScreen());
+            },
+            child: Text(
+              LocaleKeys.loginAsGuest,
+              style: const TextStyle(color: Colors.black).medium.s14,
+            ))
       ],
     ).padding(EdgeInsets.all(12.sp));
   }

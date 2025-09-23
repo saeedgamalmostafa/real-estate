@@ -5,20 +5,24 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const MainAppBar(),
-      body: BlocProvider(
-        create: (context) => sl<ProfileCubit>(),
-        child: const ProfileScreenBody(),
+    return BlocProvider(
+      create: (context) => sl<ProfileCubit>(),
+      child: BlocBuilder<ProfileCubit, ProfileState>(
+        builder: (context, state) {
+          return const Scaffold(
+            appBar: MainAppBar(
+              canBack: true,
+            ),
+            body: ProfileScreenBody(),
+          );
+        },
       ),
     );
   }
 }
 
 class ProfileScreenBody extends StatelessWidget {
-  const ProfileScreenBody({
-    super.key,
-  });
+  const ProfileScreenBody({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -33,21 +37,42 @@ class ProfileScreenBody extends StatelessWidget {
                 child: Column(
                   spacing: 10.sp,
                   children: [
-                    // SettingContainerWidget(
-                    //   showLine: true,
-                    //   subTitle: LocaleKeys.profile,
-                    // ),
-                    HeaderContinerWidget(
-                        icon: AppAssets.icons.perosnGreen.image(color: Colors.white,height: 14.h),
-                        titleSize: 16,
-                        title: LocaleKeys.profile
+                    Stack(
+                      alignment:Alignment.centerLeft,
+                      children: [
+                        HeaderContinerWidget(
+                          icon: AppAssets.icons.perosnGreen.image(
+                            color: Colors.white,
+                            height: 14.h,
+                          ),
+                          titleSize: 16,
+                          title: LocaleKeys.profile,
+                        ),
+                        IconButton(
+                          color: AppColors.white,
+                          icon: Icon(
+                            Icons.edit,
+                            color:
+                                state.isEditMode ? Colors.green : Colors.grey,
+                          ),
+                          onPressed: () {
+                            context
+                                .read<ProfileCubit>()
+                                .toggleEditMode(!state.isEditMode);
+                          },
+                        ),
+                      ],
                     ),
-                    const ProfileForm(),
-                    LoadingButton(
+                    AbsorbPointer(
+                        absorbing: !state.isEditMode,
+                        child: const ProfileForm()),
+                    if (state.isEditMode)
+                      LoadingButton(
                         onTap: () async {
                           await context.read<ProfileCubit>().editProfile();
                         },
-                        title: LocaleKeys.save),
+                        title: LocaleKeys.save,
+                      ),
                   ],
                 ),
               );
@@ -101,7 +126,7 @@ class ProfileForm extends StatelessWidget {
               Expanded(
                 child: DefaultTextField(
                   borderColor: Colors.transparent,
-                  title: '00966',
+                  title: '966',
                   readOnly: true,
                   suffixIcon: AppAssets.icons.flag.svg().paddingAll(10.w),
                 ),
@@ -121,7 +146,7 @@ class ProfileForm extends StatelessWidget {
             itemAsString: (city) => city?.localName ?? '',
             asyncItems: (_) async => state.cities,
             suffixIcon:
-                const Icon(Icons.arrow_drop_down, color: AppColors.secondary),
+                Icon(Icons.arrow_drop_down, color: state.isEditMode ? AppColors.secondary:AppColors.white),
             validator: (v) => Validators.validateDropDown(v),
           ),
           DefaultTextField(
