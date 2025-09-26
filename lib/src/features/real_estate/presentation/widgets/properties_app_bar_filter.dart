@@ -13,7 +13,7 @@ class PropertiesAppBarFilter extends StatelessWidget
     );
   }
 
-  @override
+  @override|
   Size get preferredSize => Size.fromHeight(0.238.sh);
 }
 
