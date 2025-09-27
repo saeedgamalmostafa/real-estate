@@ -251,8 +251,8 @@ class DropDownFieldsWidget extends StatelessWidget {
           ),
           if (state.selectedEstate?.id == 1 || state.selectedEstate?.id == 2)
             DefaultDropDownField<DataModel>(
-              label: "النوع",
-              hint: "النوع",
+              label: "تفاصيل العقار",
+              hint: "تفاصيل العقار",
               dropDownType: DropDownType.menu,
               selectedItem: state.selectedEstateType,
               onChanged: (v) => cubit.onEstateTypeSelected(v),

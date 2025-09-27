@@ -130,7 +130,7 @@
   "entry_status": "صفة المُدخل",
   "number_of_streets": "عدد الشوارع",
   "street_width": "عرض الشارع",
-  "annual_income": "الدخل السانوي العقاري",
+  "annual_income": "الدخل السنوي العقاري",
   "property_price": "سعر العقار",
   "description": "الوصف",
   "property_images": "صور العقار",
@@ -161,5 +161,8 @@
   "back": "رجوع",
   "add": "إضافة",
   "login_as_guest": "الدخول كزائر",
-  "apartment_count": "عدد الشقق"
+  "apartment_count": "عدد الشقق",
+  "choose_the_elements_you_want_to_share": "اختر العناصر المراد مشاركتها",
+  "financial_information": "معلومات المالية",
+  "location_information": "معلومات الموقع"
 }

@@ -48,10 +48,21 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
         TextEditingController(text: property.streetWidth4?.toString() ?? '');
     _entryStatusController =
         TextEditingController(text: property.entranceTypeLocalName ?? '');
+
+    // Add listener to update UI when street count changes
+    _streetCountController.addListener(_onStreetCountChanged);
+  }
+
+  void _onStreetCountChanged() {
+    // This will trigger a rebuild when the street count changes
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   @override
   void dispose() {
+    _streetCountController.removeListener(_onStreetCountChanged);
     _propertyNameController.dispose();
     _areaController.dispose();
     _priceController.dispose();
@@ -141,7 +152,7 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                           asyncItems: (filter) async {
                                             return state.regions;
                                           },
-                                          suffixIcon:  Icon(
+                                          suffixIcon: Icon(
                                             Icons.arrow_drop_down,
                                             color: state.isEditMode
                                                 ? AppColors.secondary
@@ -163,7 +174,7 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                           asyncItems: (f) async {
                                             return state.cities;
                                           },
-                                          suffixIcon:  Icon(
+                                          suffixIcon: Icon(
                                             Icons.arrow_drop_down,
                                             color: state.isEditMode
                                                 ? AppColors.secondary
@@ -192,7 +203,7 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                           asyncItems: (f) async {
                                             return state.neighborhoods;
                                           },
-                                          suffixIcon:  Icon(
+                                          suffixIcon: Icon(
                                             Icons.arrow_drop_down,
                                             color: state.isEditMode
                                                 ? AppColors.secondary
@@ -216,7 +227,7 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                           asyncItems: (f) async {
                                             return state.estateTypes;
                                           },
-                                          suffixIcon:  Icon(
+                                          suffixIcon: Icon(
                                             Icons.arrow_drop_down,
                                             color: state.isEditMode
                                                 ? AppColors.secondary
@@ -244,7 +255,7 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                           asyncItems: (f) async {
                                             return state.deedTypes;
                                           },
-                                          suffixIcon:  Icon(
+                                          suffixIcon: Icon(
                                             Icons.arrow_drop_down,
                                             color: state.isEditMode
                                                 ? AppColors.secondary
@@ -285,7 +296,7 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                           asyncItems: (f) async {
                                             return state.entranceTypes;
                                           },
-                                          suffixIcon:  Icon(
+                                          suffixIcon: Icon(
                                             Icons.arrow_drop_down,
                                             color: state.isEditMode
                                                 ? AppColors.secondary
@@ -317,6 +328,10 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                   DefaultTextField(
                                     label: LocaleKeys.numberOfStreets,
                                     title: LocaleKeys.numberOfStreets,
+                                    onChanged: (p0) {
+                                      _onStreetCountChanged();
+                                      print(_streetCountController.text);
+                                    },
                                     controller: _streetCountController,
                                     readOnly: !state
                                         .isEditMode, // Editable only in edit mode
@@ -329,30 +344,53 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                         Row(
                                           spacing: 8.sp,
                                           children: [
-                                            Expanded(
-                                              child: DefaultTextField(
-                                                inputType: TextInputType.number,
-                                                label:
-                                                    '${LocaleKeys.streetWidth} 1 (${LocaleKeys.squareMeter})',
-                                                title: LocaleKeys.squareMeter,
-                                                controller:
-                                                    _streetWidth1Controller,
-                                                readOnly:
-                                                    true, // Read-only for details view
+                                            if (property.streetWidth1 != 0 ||
+                                                (_streetCountController.text ==
+                                                        "1" ||
+                                                    _streetCountController
+                                                            .text ==
+                                                        "2" ||
+                                                    _streetCountController
+                                                            .text ==
+                                                        "3" ||
+                                                    _streetCountController
+                                                            .text ==
+                                                        "4"))
+                                              Expanded(
+                                                child: DefaultTextField(
+                                                  inputType:
+                                                      TextInputType.number,
+                                                  label:
+                                                      '${LocaleKeys.streetWidth} 1 (${LocaleKeys.squareMeter})',
+                                                  title: LocaleKeys.squareMeter,
+                                                  controller:
+                                                      _streetWidth1Controller,
+                                                  readOnly:
+                                                      true, // Read-only for details view
+                                                ),
                                               ),
-                                            ),
-                                            Expanded(
-                                              child: DefaultTextField(
-                                                inputType: TextInputType.number,
-                                                label:
-                                                    '${LocaleKeys.streetWidth} 2 (${LocaleKeys.squareMeter})',
-                                                title: LocaleKeys.squareMeter,
-                                                controller:
-                                                    _streetWidth2Controller,
-                                                readOnly:
-                                                    true, // Read-only for details view
+                                            if (property.streetWidth2 != 0 ||
+                                                (_streetCountController.text ==
+                                                        "2" ||
+                                                    _streetCountController
+                                                            .text ==
+                                                        "3" ||
+                                                    _streetCountController
+                                                            .text ==
+                                                        "4"))
+                                              Expanded(
+                                                child: DefaultTextField(
+                                                  inputType:
+                                                      TextInputType.number,
+                                                  label:
+                                                      '${LocaleKeys.streetWidth} 2 (${LocaleKeys.squareMeter})',
+                                                  title: LocaleKeys.squareMeter,
+                                                  controller:
+                                                      _streetWidth2Controller,
+                                                  readOnly:
+                                                      true, // Read-only for details view
+                                                ),
                                               ),
-                                            ),
                                           ],
                                         ),
                                         if (property.streetWidth3 != null ||
@@ -360,32 +398,45 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                                           Row(
                                             spacing: 8.sp,
                                             children: [
-                                              Expanded(
-                                                child: DefaultTextField(
-                                                  inputType:
-                                                      TextInputType.number,
-                                                  label:
-                                                      '${LocaleKeys.streetWidth} 3 (${LocaleKeys.squareMeter})',
-                                                  title: LocaleKeys.squareMeter,
-                                                  controller:
-                                                      _streetWidth3Controller,
-                                                  readOnly:
-                                                      true, // Read-only for details view
+                                              if (property.streetWidth3 != 0 ||
+                                                  (_streetCountController
+                                                              .text ==
+                                                          "3" ||
+                                                      _streetCountController
+                                                              .text ==
+                                                          "4"))
+                                                Expanded(
+                                                  child: DefaultTextField(
+                                                    inputType:
+                                                        TextInputType.number,
+                                                    label:
+                                                        '${LocaleKeys.streetWidth} 3 (${LocaleKeys.squareMeter})',
+                                                    title:
+                                                        LocaleKeys.squareMeter,
+                                                    controller:
+                                                        _streetWidth3Controller,
+                                                    readOnly:
+                                                        true, // Read-only for details view
+                                                  ),
                                                 ),
-                                              ),
-                                              Expanded(
-                                                child: DefaultTextField(
-                                                  inputType:
-                                                      TextInputType.number,
-                                                  label:
-                                                      '${LocaleKeys.streetWidth} 4 (${LocaleKeys.squareMeter})',
-                                                  title: LocaleKeys.squareMeter,
-                                                  controller:
-                                                      _streetWidth4Controller,
-                                                  readOnly:
-                                                      true, // Read-only for details view
+                                              if (property.streetWidth4 != 0 ||
+                                                  (_streetCountController
+                                                          .text ==
+                                                      "4"))
+                                                Expanded(
+                                                  child: DefaultTextField(
+                                                    inputType:
+                                                        TextInputType.number,
+                                                    label:
+                                                        '${LocaleKeys.streetWidth} 4 (${LocaleKeys.squareMeter})',
+                                                    title:
+                                                        LocaleKeys.squareMeter,
+                                                    controller:
+                                                        _streetWidth4Controller,
+                                                    readOnly:
+                                                        true, // Read-only for details view
+                                                  ),
                                                 ),
-                                              ),
                                             ],
                                           ),
                                       ],

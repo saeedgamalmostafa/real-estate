@@ -484,4 +484,13 @@ abstract class LocaleKeys {
   static const String _apartmentCount = 'apartment_count';
   static String get apartmentCount => _apartmentCount.tr();
 
+  static const String _chooseTheElementsYouWantToShare = 'choose_the_elements_you_want_to_share';
+  static String get chooseTheElementsYouWantToShare => _chooseTheElementsYouWantToShare.tr();
+
+  static const String _financialInformation = 'financial_information';
+  static String get financialInformation => _financialInformation.tr();
+
+  static const String _locationInformation = 'location_information';
+  static String get locationInformation => _locationInformation.tr();
+
 }

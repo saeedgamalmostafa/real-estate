@@ -6,6 +6,7 @@ import 'package:flutter_base/src/core/extensions/sized_box_helper.dart';
 import 'package:flutter_base/src/core/widgets/login_required_dialog.dart';
 import 'package:flutter_base/src/core/widgets/url_paste_bottom_sheet.dart' hide LatLng;
 import 'package:flutter_base/src/features/real_estate/data/models/init_property_by_location_model.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:cached_network_image/cached_network_image.dart';

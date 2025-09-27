@@ -130,7 +130,7 @@
   "Entry status": "صفة المُدخل",
   "Number of streets": "عدد الشوارع",
   "Street width": "عرض الشارع",
-  "Annual income": "الدخل السانوي العقاري",
+  "Annual income": "الدخل السنوي العقاري",
   "Property price": "سعر العقار",
   "Description": "الوصف",
   "Property images": "صور العقار",
@@ -158,8 +158,11 @@
   "General Information": "معلومات عامه",
   "No Properties": "لم تقم بإضافة عقارات",
   "Edit Mode": "تعديل",
-  "back": "رجوع",
+  "back": "رجوع", 
   "add": "إضافة",
   "Login As Guest": "الدخول كزائر",
-  "Apartment Count": "عدد الشقق"
+  "Apartment Count": "عدد الشقق",
+  "Choose the elements you want to share": "اختر العناصر المراد مشاركتها",
+  "Financial Information": "معلومات المالية",
+  "Location Information": "معلومات الموقع"
 }

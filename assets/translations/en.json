@@ -161,5 +161,8 @@
   "back": "back",
   "add": "add",
   "login_as_guest": "Login As Guest",
-  "apartment_count": "Apartment Count"
+  "apartment_count": "Apartment Count",
+  "choose_the_elements_you_want_to_share": "Choose the elements you want to share",
+  "financial_information": "Financial Information",
+  "location_information": "Location Information"
 }
