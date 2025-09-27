@@ -493,4 +493,7 @@ abstract class LocaleKeys {
   static const String _locationInformation = 'location_information';
   static String get locationInformation => _locationInformation.tr();
 
+  static const String _processing = 'processing';
+  static String get processing => _processing.tr();
+
 }

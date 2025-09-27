@@ -48,6 +48,7 @@ dependencies:
   shared_preferences: ^2.2.3
   shimmer: ^3.0.0
   skeletonizer: ^1.4.2
+  open_file: ^3.3.3
   sliver_tools: ^0.2.12
   url_launcher: ^6.3.2
   watcher: ^1.1.0

@@ -8,7 +8,6 @@ import 'package:flutter_base/src/core/widgets/url_paste_bottom_sheet.dart' hide 
 import 'package:flutter_base/src/features/real_estate/data/models/init_property_by_location_model.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:intl/intl.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +19,6 @@ import 'package:flutter_base/src/core/extensions/context_extension.dart';
 import 'package:flutter_base/src/core/extensions/global_scaffold.dart';
 
 import 'package:flutter_base/src/core/extensions/text_style_extensions.dart';
-import 'package:flutter_base/src/core/extensions/validate_form_field.dart';
 import 'package:flutter_base/src/core/extensions/widget_extension.dart';
 import 'package:flutter_base/src/core/helpers/helpers.dart';
 import 'package:flutter_base/src/core/helpers/validators.dart';
@@ -49,9 +47,11 @@ import 'package:photo_view/photo_view_gallery.dart';
 import '../../../../config/res/app_sizes.dart';
 import '../../../../core/helpers/download_media_service.dart';
 import '../../../converted_links/presentation/screens/converted_links_screen.dart';
-import '../../data/imports/data_imports.dart';
 import '../../data/models/property_details_model.dart';
-
+import 'dart:io';
+import 'package:path_provider/path_provider.dart';
+import 'package:open_file/open_file.dart' as open_file;
+import 'package:dio/dio.dart';
 part '../cubit/real_esate/real_esate_cubit.dart';
 part '../cubit/real_esate/real_esate_state.dart';
 part '../cubit/add_proberty/add_property_cubit.dart';

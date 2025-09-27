@@ -164,5 +164,6 @@
   "apartment_count": "عدد الشقق",
   "choose_the_elements_you_want_to_share": "اختر العناصر المراد مشاركتها",
   "financial_information": "معلومات المالية",
-  "location_information": "معلومات الموقع"
+  "location_information": "معلومات الموقع",
+  "processing": "جار المعالجة ..."
 }
