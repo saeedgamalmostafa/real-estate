@@ -250,22 +250,22 @@ class _ShareImagesScreenState extends State<ShareImagesScreen> {
       ];
     } else if (apartment != null) {
       _basicInfoAttributes = [
-        PropertyAttribute(label: 'Apartment Number', value: apartment.unitNumber?.toString() ?? 'N/A', isSelected: false),
-        PropertyAttribute(label: 'Unit Face', value: apartment.unitFace ?? 'N/A', isSelected: false),
-        PropertyAttribute(label: 'Area', value: '${apartment.area ?? 'N/A'} m²', isSelected: false),
-        PropertyAttribute(label: 'Bedrooms', value: apartment.unitCount?.toString() ?? 'N/A', isSelected: false),
-        PropertyAttribute(label: 'Bathrooms', value: apartment.bathroomCount?.toString() ?? 'N/A', isSelected: false),
-        PropertyAttribute(label: 'Status', value: _getApartmentStatus(apartment.apartmentState), isSelected: false),
+        PropertyAttribute(label: "رقم الشقه", value: apartment.unitNumber?.toString() ?? 'N/A', isSelected: false),
+        PropertyAttribute(label: 'واجهة الشقه', value: apartment.unitFace ?? 'N/A', isSelected: false),
+        PropertyAttribute(label: LocaleKeys.area, value: '${apartment.area ?? 'N/A'} m²', isSelected: false),
+        PropertyAttribute(label: "عدد الغرف", value: apartment.unitCount?.toString() ?? 'N/A', isSelected: false),
+        PropertyAttribute(label: "عدد الحمامات", value: apartment.bathroomCount?.toString() ?? 'N/A', isSelected: false),
+        PropertyAttribute(label: "حالة الشقة", value: _getApartmentStatus(apartment.apartmentState), isSelected: false),
       ];
       
       _financialInfoAttributes = [
-        PropertyAttribute(label: 'Price', value: '${apartment.price?.toStringAsFixed(2) ?? 'N/A'} SAR', isSelected: false),
-        PropertyAttribute(label: 'Customer Name', value: apartment.customerName ?? 'N/A', isSelected: false),
+        PropertyAttribute(label: LocaleKeys.price, value: '${apartment.price?.toStringAsFixed(2) ?? 'N/A'} SAR', isSelected: false),
+        PropertyAttribute(label: "اسم العميل", value: apartment.customerName ?? 'N/A', isSelected: false),
       ];
       
       if (apartment.customerPhone != null) {
         _financialInfoAttributes.add(
-          PropertyAttribute(label: 'Customer Phone', value: apartment.customerPhone!, isSelected: false),
+          PropertyAttribute(label: LocaleKeys.phoneNumber, value: apartment.customerPhone!, isSelected: false),
         );
       }
     }
@@ -283,58 +283,74 @@ class _ShareImagesScreenState extends State<ShareImagesScreen> {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(12.0),
-          child: LoadingButton(
-            onTap: () {
-              final List<Map<String, dynamic>> selectedAttributes = [];
-              
-              // Add basic info attributes
-              for (final attr in _basicInfoAttributes) {
-                if (attr.isSelected) {
-                  selectedAttributes.add({
-                    'label': attr.label,
-                    'value': attr.value,
-                  });
-                }
-              }
-              
-              // Add location attributes if available
-              if (widget.property != null) {
-                for (final attr in _locationInfoAttributes) {
-                  if (attr.isSelected) {
-                    selectedAttributes.add({
-                      'label': attr.label,
-                      'value': attr.value,
-                    });
-                  }
-                }
-              }
-              
-              // Add financial attributes
-              for (final attr in _financialInfoAttributes) {
-                if (attr.isSelected) {
-                  selectedAttributes.add({
-                    'label': attr.label,
-                    'value': attr.value,
-                  });
-                }
-              }
-              
-              print('Selected attributes: $selectedAttributes');
-              if (selectedAttributes.isNotEmpty) {
-                _shareRealEstate(selectedAttributes);
-              } else {
-                // Show error if no attributes are selected
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Please select at least one attribute to share')),
-                );
-              }
-            }, 
-            title: _isLoading ?  LocaleKeys.processing: LocaleKeys.share,
+          child: ElevatedButton(
+            onPressed: _isLoading ? null : _onSharePressed,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Theme.of(context).primaryColor,
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            child: _isLoading
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
+                    ),
+                  )
+                : Text(
+                    LocaleKeys.share,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
+                  ),
           ),
         ),
       ),
     );
   } 
+
+  Future<void> _onSharePressed() async {
+    final selectedAttributes = [
+      ..._basicInfoAttributes.where((attr) => attr.isSelected).map((attr) => {'label': attr.label, 'value': attr.value}),
+      ..._locationInfoAttributes.where((attr) => attr.isSelected).map((attr) => {'label': attr.label, 'value': attr.value}),
+      ..._financialInfoAttributes.where((attr) => attr.isSelected).map((attr) => {'label': attr.label, 'value': attr.value}),
+    ];
+
+    if (selectedAttributes.isEmpty) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Please select at least one attribute to share')),
+        );
+      }
+      return;
+    }
+
+    try {
+      setState(() => _isLoading = true);
+      
+      if (widget.property != null) { 
+        await _shareRealEstate(selectedAttributes);
+      } else if (widget.apartment != null) {
+        await _shareApartment(selectedAttributes);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: ${e.toString()}')),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
+  }
 
   Widget _buildCheckboxList(List<PropertyAttribute> attributes, int sectionIndex) {
     return Padding(
@@ -547,6 +563,106 @@ class _ShareImagesScreenState extends State<ShareImagesScreen> {
   }
 
 
+
+  Future<void> _shareApartment(List<Map<String, dynamic>> selectedAttributes) async {
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      // Create request body based on selected attributes
+      final requestBody = {
+        'id': widget.apartment?.id,
+        'title': selectedAttributes.any((attr) => ['Apartment Number', 'Unit Face'].contains(attr['label'])),
+        'imgs': true, // Always include images
+        'price': selectedAttributes.any((attr) => attr['label'] == 'Price'),
+        'area': selectedAttributes.any((attr) => attr['label'] == 'Area'),
+        'bathroomCount': selectedAttributes.any((attr) => attr['label'] == 'Bathrooms'),
+        'roomCount': selectedAttributes.any((attr) => attr['label'] == 'Bedrooms'),
+        'customerName': widget.apartment?.customerName ?? '',
+        'customerPhone': widget.apartment?.customerPhone ?? '',
+      };
+
+      debugPrint('Sending apartment share request with body: $requestBody');
+      
+      final response = await _dio.post(
+        '/Systeam/Systeam/ShareApartment',
+        data: requestBody,
+        options: Options(
+          responseType: ResponseType.bytes,
+          headers: {
+            'Content-Type': 'application/json',
+            // 'Authorization': 'Bearer YOUR_ACCESS_TOKEN',
+          },
+          validateStatus: (status) => status! < 500,
+        ),
+      );
+
+      if (response.data == null) {
+        throw Exception('No data received from server');
+      }
+
+      // Save PDF file
+      try {
+        final directory = await getApplicationDocumentsDirectory();
+        final fileName = 'apartment_${DateTime.now().millisecondsSinceEpoch}.pdf';
+        final filePath = '${directory.path}/$fileName';
+        final file = File(filePath);
+        
+        if (!await directory.exists()) {
+          await directory.create(recursive: true);
+        }
+        
+        await file.writeAsBytes(response.data as List<int>);
+        
+        debugPrint('PDF saved to: $filePath');
+        
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: const Text('PDF saved successfully'),
+              action: SnackBarAction(
+                label: 'Open',
+                onPressed: () async {
+                  try {
+                    final result = await open_file.OpenFile.open(filePath);
+                    debugPrint('Open result: $result');
+                  } catch (e) {
+                    debugPrint('Error opening file: $e');
+                    if (mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('Error opening file: $e')),
+                      );
+                    }
+                  }
+                },
+              ),
+            ),
+          );
+        }
+      } catch (e) {
+        debugPrint('Error saving file: $e');
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Error saving file: $e')),
+          );
+        }
+      }
+    } catch (e) {
+      debugPrint('Error sharing apartment: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: ${e.toString()}')),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
 
   Future<void> _shareRealEstate(List<Map<String, dynamic>> selectedAttributes) async {
     setState(() {

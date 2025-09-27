@@ -27,6 +27,7 @@ import 'package:flutter_base/src/core/shared/base_state.dart';
 import 'package:flutter_base/src/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:flutter_base/src/core/widgets/base_status_buidler.dart';
 import 'package:flutter_base/src/core/widgets/buttons/loading_button.dart';
+import 'package:flutter_base/src/core/widgets/buttons/default_button.dart';
 import 'package:flutter_base/src/core/widgets/custom_messages.dart';
 import 'package:flutter_base/src/core/widgets/drop_down_button.dart';
 import 'package:flutter_base/src/core/widgets/image_widgets/cached_image.dart';
@@ -52,6 +53,7 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:open_file/open_file.dart' as open_file;
 import 'package:dio/dio.dart';
+
 part '../cubit/real_esate/real_esate_cubit.dart';
 part '../cubit/real_esate/real_esate_state.dart';
 part '../cubit/add_proberty/add_property_cubit.dart';

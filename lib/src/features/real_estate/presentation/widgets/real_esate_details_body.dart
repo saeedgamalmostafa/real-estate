@@ -831,25 +831,17 @@ class GridTableWidget extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // Text(
-                  //   'تفاصيل الشقة ${unitNumberController.text}',
-                  //   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  //         color: AppColors.primary,
-                  //         fontWeight: FontWeight.bold,
-                  //       ),
-                  //   textAlign: TextAlign.center,
-                  // ),
-                  // SizedBox(height: 16.h),
-                  //
-                  // // Title
-                  // DefaultTextField(
-                  //   title: 'العنوان',
-                  //   label: 'عنوان الشقة',
-                  //   controller: titleController,
-                  //   prefixIcon: Icon(Icons.title_outlined, size: 20.r),
-                  // ),
-                  // SizedBox(height: 12.h),
-
+              
+                  // Share button
+                  IconButton(
+                    onPressed: () {
+                      Navigator.pop(context); // Close the dialog
+                      Go.to(ShareImagesScreen(apartment: cell.apartment));
+                    },
+                    icon: const Icon(Icons.share,color: AppColors.primary,),
+                  ),
+                  SizedBox(height: 16.h),
+              
                   // Customer Name
                   DefaultTextField(
                     title: 'اسم العميل',
