@@ -65,7 +65,7 @@ void setUpPropertyDependencies() {
 
 // cubits
 
-  sl.registerFactory<AddPropertyCubit>(() => AddPropertyCubit(
+  sl.registerLazySingleton<AddPropertyCubit>(() => AddPropertyCubit(
       addPropertyUseCase: sl<AddPropertyUseCase>(),
       getDeedTypesUseCase: sl<GetDeedTypesUseCase>(),
       getEntranceTypesUseCase: sl<GetEntranceTypesUseCase>(),
@@ -75,7 +75,7 @@ void setUpPropertyDependencies() {
       getNeberhoodUseCase: sl<GetNeberhoodUseCase>(),
       getPropertyByLocationUseCase: sl<GetPropertyByLocationUseCase>(),
       getCitiesUseCase: sl<GetCitiesUseCase>()));
-  sl.registerFactory<RealEstateCubit>(() => RealEstateCubit(
+  sl.registerLazySingleton<RealEstateCubit>(() => RealEstateCubit(
     addPropertyUseCase: sl<AddPropertyUseCase>(),
         getAllPropertiesUseCase: sl<GetAllPropertiesUseCase>(),
         getEstateUseCase: sl<GetEstateUseCase>(),

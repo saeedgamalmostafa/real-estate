@@ -617,7 +617,7 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                               case 2:
                                 return Colors.red;
                               default:
-                                return Colors.grey;
+                                return Colors.green;
                             }
                           }
 
@@ -777,7 +777,7 @@ class GridTableWidget extends StatelessWidget {
         images: images,
       );
       // Call the API to update the apartment
-      print("updating apartment out");
+
       final cubit = sl<RealEstateCubit>();
       await cubit.updateApartment(updatedApartment);
     } catch (e) {}
@@ -821,279 +821,282 @@ class GridTableWidget extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         final imagesNotifier = ValueNotifier<List<File>>([]);
-        return Dialog(
-          backgroundColor: AppColors.scaffoldBackground,
-          insetPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16.r),
-          ),
-          child: SingleChildScrollView(
-            child: Container(
-              padding: EdgeInsets.all(16.r),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // Share button
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      InkWell(
-                        onTap: () {
-                          Navigator.pop(context); // Close the dialog
-                          Go.to(ShareImagesScreen(apartment: cell.apartment));
-                        },
-                        child: const Icon(
-                          Icons.share,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 16.h),
-
-                  // Customer Name
-                  DefaultTextField(
-                    title: 'اسم العميل',
-                    label: 'اسم العميل',
-                    controller: customerNameController,
-                    prefixIcon: Icon(Icons.person_outline, size: 20.r),
-                  ),
-                  SizedBox(height: 12.h),
-
-                  // Customer Phone
-                  DefaultTextField(
-                    title: 'رقم الجوال',
-                    label: 'رقم الجوال',
-                    controller: customerPhoneController,
-                    inputType: TextInputType.phone,
-                    prefixIcon: Icon(Icons.phone_android_outlined, size: 20.r),
-                  ),
-                  SizedBox(height: 12.h),
-                  // Price
-                  Row(
-                    children: [
-                      Expanded(
-                        flex: 100,
-                        child: DefaultTextField(
-                          title: 'السعر',
-                          label: 'السعر',
-                          controller: priceController,
-                          inputType: TextInputType.number,
-                          prefixIcon:
-                              Icon(Icons.attach_money_outlined, size: 20.r),
-                        ),
-                      ),
-
-                      const Spacer(flex: 10),
-                      // Area
-                      Expanded(
-                        flex: 100,
-                        child: DefaultTextField(
-                          title: 'المساحة',
-                          label: 'المساحة',
-                          controller: areaController,
-                          inputType: TextInputType.number,
-                          prefixIcon:
-                              Icon(Icons.aspect_ratio_outlined, size: 20.r),
-                          suffixText: 'م²',
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 12.h),
-
-                  // Unit Count (Number of Rooms)
-                  Row(
-                    children: [
-                      Expanded(
-                        flex: 100,
-                        child: DefaultTextField(
-                          title: 'عدد الغرف',
-                          label: 'عدد الغرف',
-                          controller: unitCountController,
-                          inputType: TextInputType.number,
-                          prefixIcon:
-                              Icon(Icons.meeting_room_outlined, size: 20.r),
-                        ),
-                      ),
-                      const Spacer(flex: 10),
-                      // Bathroom Count
-                      Expanded(
-                        flex: 100,
-                        child: DefaultTextField(
-                          title: 'عدد الحمامات',
-                          label: 'عدد الحمامات',
-                          controller: bathroomCountController,
-                          inputType: TextInputType.number,
-                          prefixIcon: Icon(Icons.bathtub_outlined, size: 20.r),
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 12.h),
-
-                  // Apartment State
-                  StatefulBuilder(
-                    builder: (context, setState) {
-                      String? selectedValue;
-                      final options = ['تم الحجز', 'تم البيع او الايجار'];
-
-                      return DefaultDropDownField<String>(
-                        label: 'حالة الشقة',
-                        hint: 'اختر حالة الشقة',
-                        dropDownType: DropDownType.menu,
-                        selectedItem: selectedValue,
-                        onChanged: (value) {
-                          setState(() {
-                            selectedValue = value;
-                          });
-                        },
-                        itemAsString: (value) => value ?? '',
-                        asyncItems: (_) async => options,
-                        prefixIcon: Icon(Icons.home_outlined,
-                            size: 20.r, color: AppColors.grey),
-                        suffixIcon: Icon(
-                          Icons.arrow_drop_down,
-                          color: state.isEditMode
-                              ? AppColors.secondary
-                              : AppColors.white,
-                          size: 24.r,
-                        ),
-                      );
-                    },
-                  ),
-                  SizedBox(height: 12.h),
-                  ValueListenableBuilder<List<File>>(
-                    valueListenable: imagesNotifier,
-                    builder: (context, images, _) {
-                      Future<void> pickImages() async {
-                        final pickedFiles = await Helpers.getImages();
-                        if (pickedFiles.isEmpty) return;
-
-                        final updatedImages = List<File>.from(images)
-                          ..addAll(pickedFiles);
-                        imagesNotifier.value = updatedImages;
-                      }
-
-                      void removeFile(File file) {
-                        final updatedImages = List<File>.from(images)
-                          ..remove(file);
-                        imagesNotifier.value = updatedImages;
-                      }
-
-                      return Column(
-                        children: [
-                          BlocProvider.value(
-                            value: sl<AddPropertyCubit>(),
-                            child: PickFilesWidget<AddPropertyCubit,
-                                AddPropertyState>(
-                              title: 'الصور',
-                              margin: EdgeInsets.zero,
-                              buttonTitle: LocaleKeys.attachImages,
-                              isImagesRequired: false,
-                              allowMultiple: true,
-                              multiImageSelector: (state) => images,
-                              onTap: pickImages,
-                              onRemoveImage: removeFile,
-                            ),
+        return BlocProvider.value(
+          value: sl<RealEstateCubit>(),
+          child: Dialog(
+            backgroundColor: AppColors.scaffoldBackground,
+            insetPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+            child: SingleChildScrollView(
+              child: Container(
+                padding: EdgeInsets.all(16.r),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Share button
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        InkWell(
+                          onTap: () {
+                            Navigator.pop(context); // Close the dialog
+                            Go.to(ShareImagesScreen(apartment: cell.apartment));
+                          },
+                          child: const Icon(
+                            Icons.share,
+                            color: AppColors.primary,
                           ),
-                        ],
-                      );
-                    },
-                  ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 16.h),
 
-                  SizedBox(height: 24.h),
-                  StatefulBuilder(
-                    builder: (context, setState) {
-                      bool isLoading = false;
+                    // Customer Name
+                    DefaultTextField(
+                      title: 'اسم العميل',
+                      label: 'اسم العميل',
+                      controller: customerNameController,
+                      prefixIcon: Icon(Icons.person_outline, size: 20.r),
+                    ),
+                    SizedBox(height: 12.h),
 
-                      return Row(
-                        children: [
-                          Expanded(
-                            child: OutlinedButton(
-                              onPressed: isLoading
-                                  ? null
-                                  : () => Navigator.of(context).pop(),
-                              style: OutlinedButton.styleFrom(
-                                padding: EdgeInsets.symmetric(vertical: 12.h),
-                                side:
-                                    const BorderSide(color: AppColors.primary),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(8.r),
-                                ),
-                              ),
-                              child: const Text(
-                                'إلغاء',
-                                style: TextStyle(
-                                  color: AppColors.primary,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                    // Customer Phone
+                    DefaultTextField(
+                      title: 'رقم الجوال',
+                      label: 'رقم الجوال',
+                      controller: customerPhoneController,
+                      inputType: TextInputType.phone,
+                      prefixIcon: Icon(Icons.phone_android_outlined, size: 20.r),
+                    ),
+                    SizedBox(height: 12.h),
+                    // Price
+                    Row(
+                      children: [
+                        Expanded(
+                          flex: 100,
+                          child: DefaultTextField(
+                            title: 'السعر',
+                            label: 'السعر',
+                            controller: priceController,
+                            inputType: TextInputType.number,
+                            prefixIcon:
+                            Icon(Icons.attach_money_outlined, size: 20.r),
+                          ),
+                        ),
+
+                        const Spacer(flex: 10),
+                        // Area
+                        Expanded(
+                          flex: 100,
+                          child: DefaultTextField(
+                            title: 'المساحة',
+                            label: 'المساحة',
+                            controller: areaController,
+                            inputType: TextInputType.number,
+                            prefixIcon:
+                            Icon(Icons.aspect_ratio_outlined, size: 20.r),
+                            suffixText: 'م²',
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 12.h),
+
+                    // Unit Count (Number of Rooms)
+                    Row(
+                      children: [
+                        Expanded(
+                          flex: 100,
+                          child: DefaultTextField(
+                            title: 'عدد الغرف',
+                            label: 'عدد الغرف',
+                            controller: unitCountController,
+                            inputType: TextInputType.number,
+                            prefixIcon:
+                            Icon(Icons.meeting_room_outlined, size: 20.r),
+                          ),
+                        ),
+                        const Spacer(flex: 10),
+                        // Bathroom Count
+                        Expanded(
+                          flex: 100,
+                          child: DefaultTextField(
+                            title: 'عدد الحمامات',
+                            label: 'عدد الحمامات',
+                            controller: bathroomCountController,
+                            inputType: TextInputType.number,
+                            prefixIcon: Icon(Icons.bathtub_outlined, size: 20.r),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 12.h),
+
+                    // Apartment State
+                    StatefulBuilder(
+                      builder: (context, setState) {
+                        String? selectedValue;
+                        final options = ['تم الحجز', 'تم البيع او الايجار'];
+
+                        return DefaultDropDownField<String>(
+                          label: 'حالة الشقة',
+                          hint: 'اختر حالة الشقة',
+                          dropDownType: DropDownType.menu,
+                          selectedItem: selectedValue,
+                          onChanged: (value) {
+                            setState(() {
+                              selectedValue = value;
+                            });
+                          },
+                          itemAsString: (value) => value ?? '',
+                          asyncItems: (_) async => options,
+                          prefixIcon: Icon(Icons.home_outlined,
+                              size: 20.r, color: AppColors.grey),
+                          suffixIcon: Icon(
+                            Icons.arrow_drop_down,
+                            color: state.isEditMode
+                                ? AppColors.secondary
+                                : AppColors.white,
+                            size: 24.r,
+                          ),
+                        );
+                      },
+                    ),
+                    SizedBox(height: 12.h),
+                    ValueListenableBuilder<List<File>>(
+                      valueListenable: imagesNotifier,
+                      builder: (context, images, _) {
+                        Future<void> pickImages() async {
+                          final pickedFiles = await Helpers.getImages();
+                          if (pickedFiles.isEmpty) return;
+
+                          final updatedImages = List<File>.from(images)
+                            ..addAll(pickedFiles);
+                          imagesNotifier.value = updatedImages;
+                        }
+
+                        void removeFile(File file) {
+                          final updatedImages = List<File>.from(images)
+                            ..remove(file);
+                          imagesNotifier.value = updatedImages;
+                        }
+
+                        return Column(
+                          children: [
+                            BlocProvider.value(
+                              value: sl<AddPropertyCubit>(),
+                              child: PickFilesWidget<AddPropertyCubit,
+                                  AddPropertyState>(
+                                title: 'الصور',
+                                margin: EdgeInsets.zero,
+                                buttonTitle: LocaleKeys.attachImages,
+                                isImagesRequired: false,
+                                allowMultiple: true,
+                                multiImageSelector: (state) => images,
+                                onTap: pickImages,
+                                onRemoveImage: removeFile,
                               ),
                             ),
-                          ),
-                          SizedBox(width: 12.w),
-                          Expanded(
-                            child: ElevatedButton(
-                              onPressed: isLoading
-                                  ? null
-                                  : () {
-                                      setState(() => isLoading = true);
-                                      print("sdfsdf");
-                                      _updateApartmentData(
-                                        context: context,
-                                        apartment: cell.apartment,
-                                        title: titleController.text,
-                                        unitNumber: unitNumberController.text,
-                                        area: areaController.text,
-                                        customerName:
-                                            customerNameController.text,
-                                        customerPhone:
-                                            customerPhoneController.text,
-                                        price: priceController.text,
-                                        unitCount: unitCountController.text,
-                                        bathroomCount:
-                                            bathroomCountController.text,
-                                        apartmentState: selectedApartmentState,
-                                        images: imagesNotifier.value,
-                                      );
-                                      if (context.mounted) {
-                                        setState(() => isLoading = false);
-                                      }
-                                    },
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.primary,
-                                padding: EdgeInsets.symmetric(vertical: 12.h),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(8.r),
+                          ],
+                        );
+                      },
+                    ),
+
+                    SizedBox(height: 24.h),
+                    StatefulBuilder(
+                      builder: (context, setState) {
+                        bool isLoading = false;
+
+                        return Row(
+                          children: [
+                            Expanded(
+                              child: OutlinedButton(
+                                onPressed: isLoading
+                                    ? null
+                                    : () => Navigator.of(context).pop(),
+                                style: OutlinedButton.styleFrom(
+                                  padding: EdgeInsets.symmetric(vertical: 12.h),
+                                  side:
+                                  const BorderSide(color: AppColors.primary),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8.r),
+                                  ),
+                                ),
+                                child: const Text(
+                                  'إلغاء',
+                                  style: TextStyle(
+                                    color: AppColors.primary,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
-                              child: isLoading
-                                  ? SizedBox(
-                                      width: 20.r,
-                                      height: 20.r,
-                                      child: const CircularProgressIndicator(
-                                        color: Colors.white,
-                                        strokeWidth: 2,
-                                      ),
-                                    )
-                                  : const Text(
-                                      'حفظ',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
                             ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ],
+                            SizedBox(width: 12.w),
+                            Expanded(
+                              child: ElevatedButton(
+                                onPressed: isLoading
+                                    ? null
+                                    : () {
+                                  setState(() => isLoading = true);
+                                  print("sdfsdf");
+                                  _updateApartmentData(
+                                    context: context,
+                                    apartment: cell.apartment,
+                                    title: titleController.text,
+                                    unitNumber: unitNumberController.text,
+                                    area: areaController.text,
+                                    customerName:
+                                    customerNameController.text,
+                                    customerPhone:
+                                    customerPhoneController.text,
+                                    price: priceController.text,
+                                    unitCount: unitCountController.text,
+                                    bathroomCount:
+                                    bathroomCountController.text,
+                                    apartmentState: selectedApartmentState,
+                                    images: imagesNotifier.value,
+                                  );
+                                  if (context.mounted) {
+                                    setState(() => isLoading = false);
+                                  }
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppColors.primary,
+                                  padding: EdgeInsets.symmetric(vertical: 12.h),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8.r),
+                                  ),
+                                ),
+                                child: isLoading
+                                    ? SizedBox(
+                                  width: 20.r,
+                                  height: 20.r,
+                                  child: const CircularProgressIndicator(
+                                    color: Colors.white,
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                                    : const Text(
+                                  'حفظ',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
+          )
         );
       },
     );

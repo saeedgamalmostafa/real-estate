@@ -158,7 +158,7 @@ class RealEstateRemoteDataSourceImpl implements RealEstateRemoteDataSource {
       NetworkRequest(
         path: params.typeId == null
             ? "${ApiConstants.getProperties}?UserId=${UserCubit.instance.user.id}"
-            : "${ApiConstants.getProperties}?UserId=${UserCubit.instance.user.id}?typeId=${params.typeId}",
+            : "${ApiConstants.getProperties}?UserId=${UserCubit.instance.user.id}&TypeId=${params.typeId}",
         // path: "${ApiConstants.getProperties}?UserId=${UserCubit.instance.user.id}?typeId=${params.typeId}",
         method: RequestMethod.get,
       ),
@@ -196,7 +196,8 @@ class RealEstateRemoteDataSourceImpl implements RealEstateRemoteDataSource {
       NetworkRequest(
         path: ApiConstants.addRealEstate,
         method: RequestMethod.post,
-        body: params.toJson(),
+        // body: params.toJson(),
+        queryParameters: params.toJson()
       ),
       mapper: (json) => BaseModel.fromJson(json, jsonToModel: (rawData) {}),
     );
@@ -204,6 +205,7 @@ class RealEstateRemoteDataSourceImpl implements RealEstateRemoteDataSource {
 
   @override
   Future<BaseModel<String>> updateApartment(ApartmentListItem apartment) async {
+    print('Sending update request for apartment: ${apartment.toJson()}');
     return _dioService.callApi<BaseModel<String>>(
       NetworkRequest(
         path: ApiConstants.updateApartment,

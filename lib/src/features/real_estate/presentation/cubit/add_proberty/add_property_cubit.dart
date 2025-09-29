@@ -131,7 +131,7 @@ class AddPropertyCubit extends Cubit<AddPropertyState>
       regionId: state.selectedRegion!.id,
       districtId: state.selectedDistrict!.id,
       estateTypeLookupId: state.selectedDeedType!.id,
-      stateTypeId: state.selectedEstateType?.id ?? 1,
+      stateTypeId: state.selectedEstate?.id ?? 1,
       deedTypeId: state.selectedDeedType!.id,
       area: int.parse(areaController.text),
       propertyFacadeId: state.selectedEntranceType!.id,
@@ -158,7 +158,9 @@ class AddPropertyCubit extends Cubit<AddPropertyState>
       additionalFile: state.otherFile,
       lat: state.initialLocation?.latitude,
       lng: state.initialLocation?.longitude,
-      /// TODO : add property appartment number and floot number.
+      apartmentCount: int.parse(propertyAppartmentsNumberController.text),
+      floorCount: int.parse(propertyFloorsNumberController.text),
+      id: 0,
     ));
     result.when(
       (success) {

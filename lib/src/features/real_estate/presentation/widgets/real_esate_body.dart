@@ -27,7 +27,7 @@ class RealEstateBody extends StatelessWidget {
                                 0,
                             price: state.properties[index].price.toString(),
                             type: state.properties[index]
-                                    .eStatTypeLookupLatinName ??
+                                    .stateTypeLocalName ??
                                 "",
                             image:
                                 state.properties[index].stateImgsCollection ??

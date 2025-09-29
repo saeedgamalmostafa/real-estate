@@ -212,8 +212,8 @@ class AddPropertyParams {
       "PropertySketchImg": propertySketchImg?.path,
       "AerialPhotoImg": aerialPhotoImgs.map((f) => f.path).toList(),
       "AdditionalFilesCollection": additionalFile?.path,
-      "Lat": lat,
-      "Lng": lng
+      "Lat": 0.0,
+      "Lng": 0.0,
     };
   }
 }

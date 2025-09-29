@@ -169,7 +169,7 @@ class DropDownFieldsWidget extends StatelessWidget {
                     Icons.arrow_drop_down,
                     color: AppColors.secondary,
                   ),
-                  validator: (v) => Validators.validateDropDown(v),
+                  // validator: (v) => Validators.validateDropDown(v),
                 ),
               ),
               Expanded(
@@ -194,7 +194,7 @@ class DropDownFieldsWidget extends StatelessWidget {
                     Icons.arrow_drop_down,
                     color: AppColors.secondary,
                   ),
-                  validator: (v) => Validators.validateDropDown(v),
+                  // validator: (v) => Validators.validateDropDown(v),
                 ),
               ),
             ],
@@ -226,7 +226,7 @@ class DropDownFieldsWidget extends StatelessWidget {
                     Icons.arrow_drop_down,
                     color: AppColors.secondary,
                   ),
-                  validator: (v) => Validators.validateDropDown(v),
+                  // validator: (v) => Validators.validateDropDown(v),
                 ),
               ),
               Expanded(
@@ -269,22 +269,22 @@ class DropDownFieldsWidget extends StatelessWidget {
           if (state.selectedEstateType?.id == 4 ||
               state.selectedEstateType?.id == 5)
             DefaultTextField(
-              title: "عدد الشقق",
-              label: "عدد الشقق",
-              inputType: TextInputType.number,
-              controller: context
-                  .read<AddPropertyCubit>()
-                  .propertyAppartmentsNumberController,
-            ),
-          if (state.selectedEstateType?.id == 4 ||
-              state.selectedEstateType?.id == 5)
-            DefaultTextField(
               title: "عدد الادوار",
               label: "عدد الادوار",
               inputType: TextInputType.number,
               controller: context
                   .read<AddPropertyCubit>()
                   .propertyFloorsNumberController,
+            ),
+          if (state.selectedEstateType?.id == 4 ||
+              state.selectedEstateType?.id == 5)
+            DefaultTextField(
+              title: "عدد الشقق فى الدور",
+              label: "عدد الشقق فى الدور",
+              inputType: TextInputType.number,
+              controller: context
+                  .read<AddPropertyCubit>()
+                  .propertyAppartmentsNumberController,
             ),
           Row(
             spacing: 8.sp,

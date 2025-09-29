@@ -6,7 +6,7 @@ class UserModel {
   final String phoneNumber;
   final String companyName;
   final int cityId;
-  final String imgUrl;
+  final String? imgUrl;
   final List<int> roleIds;
   final String accessToken;
 
@@ -67,7 +67,7 @@ class UserModel {
       phoneNumber: '',
       companyName: '',
       cityId: 0,
-      imgUrl: '',
+      imgUrl: null,
       roleIds: const [],
       accessToken: '',
     );

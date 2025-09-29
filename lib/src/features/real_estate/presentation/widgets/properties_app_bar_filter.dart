@@ -14,7 +14,7 @@ class PropertiesAppBarFilter extends StatelessWidget
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(0.238.sh);
+  Size get preferredSize => Size.fromHeight(0.17.sh);
 }
 
 class MapAppBarBody extends StatelessWidget {
@@ -66,70 +66,70 @@ class MapAppBarBody extends StatelessWidget {
                         borderColor: AppColors.primary,
                         borderWidth: 2,
                         borderRadius: BorderRadius.circular(30.r),
-                        url: UserCubit.instance.user.imgUrl ?? '',
+                        url: UserCubit.instance.user.imgUrl ?? ConstantManager.userAvatar,
                         fit: BoxFit.cover,
                       ),
                     ),
                   ],
                 ),
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                child: Row(
-                  textDirection: mat.TextDirection.rtl,
-                  children: [
-                    Expanded(
-                      flex: 3,
-                      child: Container(
-                        height: 42.h,
-                        decoration: BoxDecoration(
-                          color: AppColors.white,
-                          borderRadius: BorderRadius.only(
-                            topRight: Radius.circular(10.r),
-                            bottomRight: Radius.circular(10.r),
-                          ),
-                        ),
-                        child: DefaultTextField(
-                          title: LocaleKeys.search,
-                          hasBorderRadius: false,
-                          borderColor: Colors.transparent,
-                          controller: TextEditingController(),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: Container(
-                        height: 40.h,
-                        decoration: BoxDecoration(
-                          color: AppColors.primary,
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(10.r),
-                            bottomLeft: Radius.circular(10.r),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.search,
-                              color: AppColors.white,
-                              size: 20.r,
-                            ),
-                            Text(
-                              LocaleKeys.search,
-                              style: TextStyle(
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.white,
-                              ).clip,
-                            ),
-                          ],
-                        ),
-                      ),
-                    )
-                  ],
-                ),
-              ),
+              // Padding(
+              //   padding: EdgeInsets.symmetric(horizontal: 20.w),
+              //   child: Row(
+              //     textDirection: mat.TextDirection.rtl,
+              //     children: [
+              //       Expanded(
+              //         flex: 3,
+              //         child: Container(
+              //           height: 42.h,
+              //           decoration: BoxDecoration(
+              //             color: AppColors.white,
+              //             borderRadius: BorderRadius.only(
+              //               topRight: Radius.circular(10.r),
+              //               bottomRight: Radius.circular(10.r),
+              //             ),
+              //           ),
+              //           child: DefaultTextField(
+              //             title: LocaleKeys.search,
+              //             hasBorderRadius: false,
+              //             borderColor: Colors.transparent,
+              //             controller: TextEditingController(),
+              //           ),
+              //         ),
+              //       ),
+              //       Expanded(
+              //         child: Container(
+              //           height: 40.h,
+              //           decoration: BoxDecoration(
+              //             color: AppColors.primary,
+              //             borderRadius: BorderRadius.only(
+              //               topLeft: Radius.circular(10.r),
+              //               bottomLeft: Radius.circular(10.r),
+              //             ),
+              //           ),
+              //           child: Row(
+              //             mainAxisAlignment: MainAxisAlignment.center,
+              //             children: [
+              //               Icon(
+              //                 Icons.search,
+              //                 color: AppColors.white,
+              //                 size: 20.r,
+              //               ),
+              //               Text(
+              //                 LocaleKeys.search,
+              //                 style: TextStyle(
+              //                   fontSize: 12.sp,
+              //                   fontWeight: FontWeight.bold,
+              //                   color: AppColors.white,
+              //                 ).clip,
+              //               ),
+              //             ],
+              //           ),
+              //         ),
+              //       )
+              //     ],
+              //   ),
+              // ),
               const FilterChipsBar(),
               AppSize.sH4.szH,
             ],
@@ -176,7 +176,9 @@ class _FilterChipsBarState extends State<FilterChipsBar> {
                         .read<RealEstateCubit>()
                         .state
                         .copyWith(typeId: state.estateTypes[index].id);
-                    context.read<RealEstateCubit>().getAllProperties();
+                    print(state.estateTypes[index].id);
+
+                    context.read<RealEstateCubit>().getAllProperties(id: state.estateTypes[index].id);
                   },
                   child: Container(
                     padding:

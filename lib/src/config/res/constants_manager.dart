@@ -11,6 +11,7 @@ class ConstantManager {
   static const int splashTimer = 4;
   static const String baseUrl = "https://estate.dars360.com/";
   static const String emptyText = "";
+  static const String userAvatar = "https://estate.dars360.com/FilesStorage/man2/man.png";
   static const String fakeText = """
 مرحبًا بك في تطبيقنا. قبل استخدامك لخدماتنا، يُرجى قراءة الشروط والأحكام التالية بعناية:
 

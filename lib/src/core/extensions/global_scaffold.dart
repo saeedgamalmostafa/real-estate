@@ -14,6 +14,8 @@ import 'package:flutter_base/src/core/widgets/text_fields/default_text_field.dar
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart' as mat;
 
+import '../../config/res/constants_manager.dart';
+
 class GeneralScaffold extends StatelessWidget {
   final String? title;
   final Widget child;
@@ -309,7 +311,7 @@ class MainAppBarBody extends StatelessWidget {
                       borderColor: AppColors.primary,
                       borderWidth: 2,
                       borderRadius: BorderRadius.circular(30.r),
-                      url: UserCubit.instance.user.imgUrl,
+                      url: UserCubit.instance.user.imgUrl ?? ConstantManager.userAvatar,
                       fit: BoxFit.cover,
                     ),
                   ),
