@@ -759,6 +759,7 @@ class GridTableWidget extends StatelessWidget {
     required String unitCount,
     required String bathroomCount,
     required String? apartmentState,
+    required List<File> images,
   }) async {
     try {
       // Create updated apartment object
@@ -773,6 +774,7 @@ class GridTableWidget extends StatelessWidget {
         bathroomCount:
             bathroomCount.isNotEmpty ? int.tryParse(bathroomCount) : null,
         apartmentState: apartmentState == 'تم الحجز' ? 1 : 2,
+        images: images,
       );
       // Call the API to update the apartment
       print("updating apartment out");
@@ -818,6 +820,7 @@ class GridTableWidget extends StatelessWidget {
     showDialog(
       context: context,
       builder: (BuildContext context) {
+        final imagesNotifier = ValueNotifier<List<File>>([]);
         return Dialog(
           backgroundColor: AppColors.scaffoldBackground,
           insetPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
@@ -831,17 +834,24 @@ class GridTableWidget extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-              
                   // Share button
-                  IconButton(
-                    onPressed: () {
-                      Navigator.pop(context); // Close the dialog
-                      Go.to(ShareImagesScreen(apartment: cell.apartment));
-                    },
-                    icon: const Icon(Icons.share,color: AppColors.primary,),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          Navigator.pop(context); // Close the dialog
+                          Go.to(ShareImagesScreen(apartment: cell.apartment));
+                        },
+                        child: const Icon(
+                          Icons.share,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ],
                   ),
                   SizedBox(height: 16.h),
-              
+
                   // Customer Name
                   DefaultTextField(
                     title: 'اسم العميل',
@@ -860,7 +870,6 @@ class GridTableWidget extends StatelessWidget {
                     prefixIcon: Icon(Icons.phone_android_outlined, size: 20.r),
                   ),
                   SizedBox(height: 12.h),
-
                   // Price
                   Row(
                     children: [
@@ -954,6 +963,45 @@ class GridTableWidget extends StatelessWidget {
                       );
                     },
                   ),
+                  SizedBox(height: 12.h),
+                  ValueListenableBuilder<List<File>>(
+                    valueListenable: imagesNotifier,
+                    builder: (context, images, _) {
+                      Future<void> pickImages() async {
+                        final pickedFiles = await Helpers.getImages();
+                        if (pickedFiles.isEmpty) return;
+
+                        final updatedImages = List<File>.from(images)
+                          ..addAll(pickedFiles);
+                        imagesNotifier.value = updatedImages;
+                      }
+
+                      void removeFile(File file) {
+                        final updatedImages = List<File>.from(images)
+                          ..remove(file);
+                        imagesNotifier.value = updatedImages;
+                      }
+
+                      return Column(
+                        children: [
+                          BlocProvider.value(
+                            value: sl<AddPropertyCubit>(),
+                            child: PickFilesWidget<AddPropertyCubit,
+                                AddPropertyState>(
+                              title: 'الصور',
+                              margin: EdgeInsets.zero,
+                              buttonTitle: LocaleKeys.attachImages,
+                              isImagesRequired: false,
+                              allowMultiple: true,
+                              multiImageSelector: (state) => images,
+                              onTap: pickImages,
+                              onRemoveImage: removeFile,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
 
                   SizedBox(height: 24.h),
                   StatefulBuilder(
@@ -969,12 +1017,13 @@ class GridTableWidget extends StatelessWidget {
                                   : () => Navigator.of(context).pop(),
                               style: OutlinedButton.styleFrom(
                                 padding: EdgeInsets.symmetric(vertical: 12.h),
-                                side: BorderSide(color: AppColors.primary),
+                                side:
+                                    const BorderSide(color: AppColors.primary),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8.r),
                                 ),
                               ),
-                              child: Text(
+                              child: const Text(
                                 'إلغاء',
                                 style: TextStyle(
                                   color: AppColors.primary,
@@ -1006,6 +1055,7 @@ class GridTableWidget extends StatelessWidget {
                                         bathroomCount:
                                             bathroomCountController.text,
                                         apartmentState: selectedApartmentState,
+                                        images: imagesNotifier.value,
                                       );
                                       if (context.mounted) {
                                         setState(() => isLoading = false);
@@ -1022,12 +1072,12 @@ class GridTableWidget extends StatelessWidget {
                                   ? SizedBox(
                                       width: 20.r,
                                       height: 20.r,
-                                      child: CircularProgressIndicator(
+                                      child: const CircularProgressIndicator(
                                         color: Colors.white,
                                         strokeWidth: 2,
                                       ),
                                     )
-                                  : Text(
+                                  : const Text(
                                       'حفظ',
                                       style: TextStyle(
                                         color: Colors.white,

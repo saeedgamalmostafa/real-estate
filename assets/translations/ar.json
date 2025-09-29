@@ -165,5 +165,22 @@
   "choose_the_elements_you_want_to_share": "اختر العناصر المراد مشاركتها",
   "financial_information": "معلومات المالية",
   "location_information": "معلومات الموقع",
-  "processing": "جار المعالجة ..."
+  "processing": "جار المعالجة ...",
+  "personal_information": "المعلومات الشخصية",
+  "property_details": "تفاصيل العقار",
+  "floors_count": "عدد الطوابق",
+  "aerial_photographer": "المصور الجوى",
+  "client_name": "اسم العميل",
+  "apartment_info": "بيانات الشقة",
+  "tenant_name": "اسم المستاجر",
+  "title": "العنوان",
+  "images": "الصور",
+  "number_of_bedrooms": "عدد الحمامات",
+  "roms_count": "عدد الغرف",
+  "basic_information": "المعلومات الاساسية",
+  "pdf_saved_successfully": "تم حفظ الملف بنجاح",
+  "open": "فتح",
+  "some_thing_went_wrong": "حدث خطأ ما",
+  "could_not_find_a_calculator_app": "لم يتم العثور على التطبيق",
+  "please_select_at_least_one_attribute_to_share": "الرجاء اختيار عنصر واحد على الاقل للمشاركه"
 }

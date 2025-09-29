@@ -496,4 +496,55 @@ abstract class LocaleKeys {
   static const String _processing = 'processing';
   static String get processing => _processing.tr();
 
+  static const String _personalInformation = 'personal_information';
+  static String get personalInformation => _personalInformation.tr();
+
+  static const String _propertyDetails = 'property_details';
+  static String get propertyDetails => _propertyDetails.tr();
+
+  static const String _floorsCount = 'floors_count';
+  static String get floorsCount => _floorsCount.tr();
+
+  static const String _aerialPhotographer = 'aerial_photographer';
+  static String get aerialPhotographer => _aerialPhotographer.tr();
+
+  static const String _clientName = 'client_name';
+  static String get clientName => _clientName.tr();
+
+  static const String _apartmentInfo = 'apartment_info';
+  static String get apartmentInfo => _apartmentInfo.tr();
+
+  static const String _tenantName = 'tenant_name';
+  static String get tenantName => _tenantName.tr();
+
+  static const String _title = 'title';
+  static String get title => _title.tr();
+
+  static const String _images = 'images';
+  static String get images => _images.tr();
+
+  static const String _numberOfBedrooms = 'number_of_bedrooms';
+  static String get numberOfBedrooms => _numberOfBedrooms.tr();
+
+  static const String _romsCount = 'roms_count';
+  static String get romsCount => _romsCount.tr();
+
+  static const String _basicInformation = 'basic_information';
+  static String get basicInformation => _basicInformation.tr();
+
+  static const String _pdfSavedSuccessfully = 'pdf_saved_successfully';
+  static String get pdfSavedSuccessfully => _pdfSavedSuccessfully.tr();
+
+  static const String _open = 'open';
+  static String get open => _open.tr();
+
+  static const String _someThingWentWrong = 'some_thing_went_wrong';
+  static String get someThingWentWrong => _someThingWentWrong.tr();
+
+  static const String _couldNotFindACalculatorApp = 'could_not_find_a_calculator_app';
+  static String get couldNotFindACalculatorApp => _couldNotFindACalculatorApp.tr();
+
+  static const String _pleaseSelectAtLeastOneAttributeToShare = 'please_select_at_least_one_attribute_to_share';
+  static String get pleaseSelectAtLeastOneAttributeToShare => _pleaseSelectAtLeastOneAttributeToShare.tr();
+
 }

@@ -98,8 +98,12 @@ class MapScreen extends StatelessWidget {
                         backgroundColor: AppColors.darkGreen,
                         child: const AddPropertyBottomSheet());
                   },
-                  onCalculator: () {
-                    LauncherHelper.openWebCalculator(context);
+                  onCalculator: () async {
+                    if (Platform.isAndroid) {
+                      await _launchAndroidCalculator(context);
+                    } else if (Platform.isIOS) {
+                      await _launchIOSCalculator(context);
+                    }
                   },
                 ),
               ],
@@ -108,6 +112,55 @@ class MapScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _launchAndroidCalculator(BuildContext context) async {
+    // A list of common calculator package names
+    const List<String> packageNames = [
+      'com.google.android.calculator', // Google Calculator
+      'com.sec.android.app.popupcalculator', // Samsung Calculator
+      'com.oneplus.calculator', // OnePlus Calculator
+      'com.miui.calculator', // Xiaomi Calculator
+      'com.coloros.calculator', // Oppo/Realme Calculator
+      'com.vivo.calculator', // Vivo Calculator
+      'com.motorola.calculator', // Motorola Calculator
+      'com.asus.calculator', // ASUS Calculator
+      'com.android.calculator2', // AOSP/Older Android
+      // Add any others you find
+    ];
+
+    for (final packageName in packageNames) {
+      try {
+        final intent = AndroidIntent(
+          action: 'action_main',
+          category: 'android.intent.category.LAUNCHER',
+          package: packageName,
+        );
+        await intent.launch();
+        // If launch is successful, exit the function
+        return;
+      } catch (e) {
+        // This package is not installed, continue to the next one
+        print('Could not launch $packageName: $e');
+      }
+    }
+
+    // If the loop completes without returning, no calculator was found
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(LocaleKeys.couldNotFindACalculatorApp)),
+    );
+  }
+
+  Future<void> _launchIOSCalculator(BuildContext context) async {
+    // For iOS, try the 'calshow:' scheme
+    final Uri url = Uri(scheme: 'calshow');
+    if (await canLaunchUrl(url)) {
+      await launchUrl(url);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(LocaleKeys.couldNotFindACalculatorApp)),
+      );
+    }
   }
 }
 

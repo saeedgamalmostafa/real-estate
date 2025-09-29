@@ -32,6 +32,11 @@ import '../../../auth/data/models/city_model.dart';
 import '../../../real_estate/domain/imports/domain_imports.dart';
 import '../../../real_estate/data/models/property_details_model.dart';
 import '../../domain/imports/domain_imports.dart';
+import 'dart:io' show Platform;
+import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+// Import the new package for Android
+import 'package:android_intent_plus/android_intent.dart';
 
 part '../cubit/map_cubit.dart';
 part '../cubit/map_state.dart';

@@ -165,5 +165,22 @@
   "choose_the_elements_you_want_to_share": "Choose the elements you want to share",
   "financial_information": "Financial Information",
   "location_information": "Location Information",
-  "processing": "Processing"
+  "processing": "Processing",
+  "personal_information": "Personal Information",
+  "property_details": "Property Details",
+  "floors_count": "Floors Count",
+  "aerial_photographer": "Aerial photographer",
+  "client_name": "Client Name",
+  "apartment_info": "Apartment Info",
+  "tenant_name": "Tenant Name",
+  "title": "Title",
+  "images": "Images",
+  "number_of_bedrooms": "Number Of Bedrooms",
+  "roms_count": "Roms Count",
+  "basic_information": "Basic Information",
+  "pdf_saved_successfully": "PDF saved successfully",
+  "open": "Open",
+  "some_thing_went_wrong": "Some Thing Went Wrong",
+  "could_not_find_a_calculator_app": "Could not find a calculator app",
+  "please_select_at_least_one_attribute_to_share": "Please select at least one attribute to share"
 }
