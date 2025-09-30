@@ -111,7 +111,9 @@ class GalleryCollage extends StatelessWidget {
                       icon: Icons.share_outlined,
                       iconColor: const Color(0xFF4169E1),
                       onTap: () {
-                        Go.to(ShareImagesScreen(property: property,));
+                        Go.to(ShareImagesScreen(
+                          property: property,
+                        ));
                       },
                     ),
                     SquareFab(
