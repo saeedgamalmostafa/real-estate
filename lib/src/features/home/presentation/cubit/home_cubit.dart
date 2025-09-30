@@ -26,8 +26,6 @@ class HomeCubit extends Cubit<HomeState> {
           backgroundColor: AppColors.darkGreen,
           child: const AddPropertyBottomSheet());
       return;
-    } else if (index == 3) {
-      return;
     }
     tabController.animateTo(index);
     emit(state.copyWith(index: index));
@@ -60,7 +58,7 @@ class HomeCubit extends Cubit<HomeState> {
             color: state.index == 3 ? AppColors.secondary : AppColors.white,
           ),
           title: LocaleKeys.reports,
-          page: Container(),
+          page: const ReportsScreen(),
         ),
         NavBarItemModel(
           activeIcon: AppAssets.icons.perosnGreen.image(

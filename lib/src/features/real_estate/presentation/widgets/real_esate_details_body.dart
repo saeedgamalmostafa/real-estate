@@ -10,6 +10,9 @@ class RealEstateDetailsBody extends StatefulWidget {
 }
 
 class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
+  // ValueNotifier to track apartment updates and trigger grid refresh
+  final ValueNotifier<bool> _apartmentUpdated = ValueNotifier<bool>(false);
+
   late TextEditingController _propertyNameController;
   late TextEditingController _areaController;
   late TextEditingController _priceController;
@@ -62,6 +65,7 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
 
   @override
   void dispose() {
+    _apartmentUpdated.dispose();
     _streetCountController.removeListener(_onStreetCountChanged);
     _propertyNameController.dispose();
     _areaController.dispose();
@@ -593,42 +597,49 @@ class _RealEstateDetailsBodyState extends State<RealEstateDetailsBody> {
                     ),
                   ),
                   // Property Details Table
-                  Container(
-                      margin: EdgeInsets.symmetric(vertical: 16.h),
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey.shade300),
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                      child: GridTableWidget(
-                        rows: property.floorCount?.toInt() ?? 0,
-                        columns: property.apartmentCount?.toInt() ?? 0,
-                        cells: List.generate(
-                            property.apartmentList?.length ?? 0, (index) {
-                          final id = property
-                                  .apartmentList?[index].apartmentState
-                                  ?.toInt() ??
-                              0;
-                          Color getCellColor(int id) {
-                            switch (id) {
-                              case 0:
-                                return Colors.green;
-                              case 1:
-                                return Colors.yellow;
-                              case 2:
-                                return Colors.red;
-                              default:
-                                return Colors.green;
-                            }
-                          }
+                  ValueListenableBuilder<bool>(
+                    valueListenable: _apartmentUpdated,
+                    builder: (context, _, __) {
+                      return Container(
+                          margin: EdgeInsets.symmetric(vertical: 16.h),
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.grey.shade300),
+                            borderRadius: BorderRadius.circular(8.r),
+                          ),
+                          child: GridTableWidget(
+                            apartmentUpdated: _apartmentUpdated,
+                            rows: property.floorCount?.toInt() ?? 0,
+                            columns: property.apartmentCount?.toInt() ?? 0,
+                            cells: List.generate(
+                                property.apartmentList?.length ?? 0, (index) {
+                              final id = property
+                                      .apartmentList?[index].apartmentState
+                                      ?.toInt() ??
+                                  0;
+                              Color getCellColor(int id) {
+                                switch (id) {
+                                  case 0:
+                                    return Colors.green;
+                                  case 2:
+                                    return Colors.yellow;
+                                  case 1:
+                                    return Colors.red;
+                                  default:
+                                    return Colors.green;
+                                }
+                              }
 
-                          return GridCellData(
-                            text: "",
-                            color: getCellColor(id),
-                            apartment: state.property?.apartmentList?[index] ??
-                                ApartmentListItem(customerName: "_"),
-                          );
-                        }),
-                      )),
+                              return GridCellData(
+                                text: "",
+                                color: getCellColor(id),
+                                apartment:
+                                    state.property?.apartmentList?[index] ??
+                                        ApartmentListItem(customerName: "_"),
+                              );
+                            }),
+                          ));
+                    },
+                  ),
                   BlocBuilder<RealEstateCubit, RealEstateState>(
                     builder: (context, state) {
                       return LoadingButton(
@@ -693,12 +704,13 @@ class GridTableWidget extends StatelessWidget {
   final int rows;
   final int columns;
   final List<GridCellData> cells;
-
+  final ValueNotifier<bool> apartmentUpdated;
   const GridTableWidget({
     super.key,
     required this.rows,
     required this.columns,
     required this.cells,
+    required this.apartmentUpdated,
   });
 
   @override
@@ -814,6 +826,9 @@ class GridTableWidget extends StatelessWidget {
 
   void _showApartmentDetailsDialog(
       BuildContext context, int apartmentNumber, GridCellData cell) {
+    // Capture the ValueNotifier reference to use inside the dialog
+    final apartmentUpdatedNotifier = apartmentUpdated;
+
     // Controllers for the form fields
     final titleController =
         TextEditingController(text: cell.apartment.title ?? '');
@@ -992,6 +1007,10 @@ class GridTableWidget extends StatelessWidget {
                                 // Update the apartment state immediately when changed
                                 cell.apartment.apartmentState =
                                     value == 'تم الحجز' ? 2 : 1;
+
+                                // Trigger grid refresh to update cell color
+                                apartmentUpdatedNotifier.value =
+                                    !apartmentUpdatedNotifier.value;
                               });
                             },
                             itemAsString: (value) => value ?? '',
