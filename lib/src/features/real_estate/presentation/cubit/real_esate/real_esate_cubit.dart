@@ -31,63 +31,68 @@ class RealEstateCubit extends Cubit<RealEstateState> {
   Future<void> updateApartment(ApartmentListItem updatedApartment) async {
     try {
       final result = await updateApartmentUseCase(updatedApartment);
-      
+
       await result.when(
         (success) async {
           // Navigate back and show success message
           Go.back();
           AppSnackBar.show(success.responseMessage, kind: SnackKind.success);
-          
+
           // Update the property in the state if it matches the updated apartment
-          if (state.property != null && state.property?.id == updatedApartment.realEstateId) {
-            // Create a deep copy of the apartment list to ensure immutability
-            final updatedApartments = List<ApartmentListItem>.from(state.property?.apartmentList ?? []);
-            
-            // Find the index of the apartment to update
-            final apartmentIndex = updatedApartments.indexWhere((apt) => apt.id == updatedApartment.id);
-            
-            if (apartmentIndex != -1) {
-              // Create a new apartment with updated fields
-              final currentApartment = updatedApartments[apartmentIndex];
-              final newApartment = currentApartment.copyWith(
-                title: updatedApartment.title,
-                unitNumber: updatedApartment.unitNumber,
-                area: updatedApartment.area,
-                customerName: updatedApartment.customerName,
-                customerPhone: updatedApartment.customerPhone,
-                price: updatedApartment.price,
-                unitCount: updatedApartment.unitCount,
-                bathroomCount: updatedApartment.bathroomCount,
-                apartmentState: updatedApartment.apartmentState,
-                images: updatedApartment.images,
-                unitFace: updatedApartment.unitFace,
-              );
-              
-              // Update the apartment in the list
-              updatedApartments[apartmentIndex] = newApartment;
-              
-              // Create a new property with the updated apartment list
-              final updatedProperty = state.property!.copyWith(
-                apartmentList: updatedApartments,
-              );
-              
-              // Update the state with the new property
-              emit(state.copyWith(
-                status: BaseStatus.success,
-                property: updatedProperty,
-              ));
-              
-              print('Successfully updated apartment with ID: ${updatedApartment.id}');
-              return;
-            } else {
-              print('Apartment with ID ${updatedApartment.id} not found in the property');
-            }
-          } else {
-            print('Property not found or ID mismatch');
-          }
-          
-          // If we get here, we couldn't find the apartment to update
-          emit(state.copyWith(status: BaseStatus.error));
+          // if (state.property != null &&
+          //     state.property?.id == updatedApartment.realEstateId) {
+          //   // Create a deep copy of the apartment list to ensure immutability
+          //   final updatedApartments = List<ApartmentListItem>.from(
+          //       state.property?.apartmentList ?? []);
+
+          //   // Find the index of the apartment to update
+          //   final apartmentIndex = updatedApartments
+          //       .indexWhere((apt) => apt.id == updatedApartment.id);
+
+          //   if (apartmentIndex != -1) {
+          //     // Create a new apartment with updated fields
+          //     final currentApartment = updatedApartments[apartmentIndex];
+          //     final newApartment = currentApartment.copyWith(
+          //       title: updatedApartment.title,
+          //       unitNumber: updatedApartment.unitNumber,
+          //       area: updatedApartment.area,
+          //       customerName: updatedApartment.customerName,
+          //       customerPhone: updatedApartment.customerPhone,
+          //       price: updatedApartment.price,
+          //       unitCount: updatedApartment.unitCount,
+          //       bathroomCount: updatedApartment.bathroomCount,
+          //       apartmentState: updatedApartment.apartmentState,
+          //       images: updatedApartment.images,
+          //       unitFace: updatedApartment.unitFace,
+          //     );
+
+          // Update the apartment in the list
+          // updatedApartments[apartmentIndex] = newApartment;
+
+          // // Create a new property with the updated apartment list
+          // final updatedProperty = state.property!.copyWith(
+          //   apartmentList: updatedApartments,
+          // );
+
+          // Update the state with the new property
+          // emit(state.copyWith(
+          //   status: BaseStatus.success,
+          //   property: updatedProperty,
+          // ));
+
+          //     print(
+          //         'Successfully updated apartment with ID: ${updatedApartment.id}');
+          //     return;
+          //   } else {
+          //     print(
+          //         'Apartment with ID ${updatedApartment.id} not found in the property');
+          //   }
+          // } else {
+          //   print('Property not found or ID mismatch');
+          // }
+
+          // // If we get here, we couldn't find the apartment to update
+          // emit(state.copyWith(status: BaseStatus.error));
           // AppSnackBar.show('Failed to update apartment in local state', kind: SnackKind.error);
         },
         (failure) {
@@ -102,7 +107,8 @@ class RealEstateCubit extends Cubit<RealEstateState> {
       emit(state.copyWith(
         status: BaseStatus.error,
       ));
-      AppSnackBar.show('Failed to update apartment: ${e.toString()}', kind: SnackKind.error);
+      AppSnackBar.show('Failed to update apartment: ${e.toString()}',
+          kind: SnackKind.error);
     }
   }
 
@@ -212,7 +218,7 @@ class RealEstateCubit extends Cubit<RealEstateState> {
     final result = await getAllPropertiesUseCase(
         GetAllPropertiesUseCaseWithFilter(typeId: id));
 
-    result.when( 
+    result.when(
       (data) {
         emit(state.copyWith(
           properties: data.data ?? [],
